@@ -314,6 +314,20 @@ th{color:var(--mute);font-weight:700;font-size:12px}
 .pw.shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .lock small{display:block;margin-top:24px;opacity:.5;font-size:12px}
+/* brand & ads */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.tight{margin:6px 0 10px;padding-inline-start:18px;font-size:14px}
+#brSeg{margin-top:12px}#brSeg button{padding:0 4px}
+#v-brand .bar{cursor:default;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto}
+#v-brand .bar .n{white-space:normal;line-height:1.4}
+.adm{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:12.5px}
+.adm .t{position:relative;height:26px;border-radius:7px;background:var(--card2);overflow:hidden}.adm .t i{position:absolute;inset:0 0 0 auto;opacity:.28}.adm .t em{position:absolute;inset:0 8px;font-style:normal;font-weight:700;line-height:26px}
+#brSeg{padding-top:10px}#brSeg .chip{min-height:40px}#v-brand [hidden]{display:none}
+/* insight cards */
+.insl{display:grid;gap:10px;margin-top:10px}
+.ins{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px;line-height:1.7}
+.ins b{display:block;font-size:14.5px;line-height:1.5;margin:6px 0 2px}.ins p{margin:0 0 4px;color:var(--mute)}.ins p.do{color:var(--ink)}.ins .link{min-height:34px}
+.insm{margin-top:10px}.insm summary{cursor:pointer;font-weight:700;color:var(--brand-ink);min-height:40px;line-height:40px}
 /* products */
 .th{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none;font-weight:800;font-size:13px;color:var(--fc,var(--c6));position:relative}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
@@ -385,6 +399,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
     <button class="qa" data-report><span class="qi" style="background:var(--c5)"><svg class="i"><use href="#i-file"/></svg></span>گزارش استراتژی</button>
     <button class="qa" data-go="data"><span class="qi" style="background:var(--c7)"><svg class="i"><use href="#i-upload"/></svg></span>ورود اکسل</button>
   </div>
+  <h2 class="sec">کمپین پیشنهادی</h2><div class="pad" id="homeAds"></div>
   <h2 class="sec">شاخص‌های کلیدی <span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>محاسبه ماشین</span></h2>
   <div class="kpis scroll" id="kpis"></div>
 
@@ -486,7 +501,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
   <div class="reports scroll" id="reports"></div>
   <div class="thread" id="thread" aria-live="polite"></div>
   <div class="sugg scroll" id="sugg"></div>
-  <div class="composer"><form class="cbox" id="cform"><textarea id="q" rows="1" placeholder="مثلاً: چرا فروش شعبات شمال افت کرده؟" aria-label="پرسش از دستیار"></textarea><button class="send" aria-label="ارسال"><svg class="i"><use href="#i-send"/></svg></button></form></div>
+  <div class="composer"><form class="cbox" id="cform"><textarea id="q" rows="1" placeholder="بپرسید، یا بنویسید «بینش»" aria-label="پرسش از دستیار"></textarea><button class="send" aria-label="ارسال"><svg class="i"><use href="#i-send"/></svg></button></form></div>
 </section>
 
 <!-- STRATEGY -->
@@ -497,29 +512,78 @@ th{color:var(--mute);font-weight:700;font-size:12px}
 </section>
 
 <!-- MARKETING -->
-<section class="view" id="v-mkt">
+
+<!-- BRANDING -->
+<section class="view" id="v-brand">
   <div class="aihero">
-    <div class="row" style="justify-content:space-between"><span class="aibadge" style="background:linear-gradient(120deg,#2563eb,var(--brand))"><svg class="i"><use href="#i-mega"/></svg>مارکتینگ</span><span class="status live"><i></i>بر پایه گزارش استراتژی</span></div>
-    <h2>بازار، مشتری و کمپین</h2>
-    <p>سگمنت‌های هدف، کمپین‌های اولویت‌دار، آمیزه بازاریابی و نقشه راه ۱۲ ماهه بنیس.</p>
-    <div class="row" style="margin-top:14px"><button class="cta brand" data-report><svg class="i"><use href="#i-file"/></svg>گزارش کامل تحلیل استراتژی</button><button class="cta alt" style="background:rgb(255 255 255/.1);color:#fff;border-color:rgb(255 255 255/.15)" data-ask="بر اساس گزارش استراتژی، سه اقدام بازاریابی اولویت‌دار سه ماه آینده بنیس چیست؟"><svg class="i"><use href="#i-spark"/></svg>پیشنهاد مشاور</button></div>
+    <div class="cons" style="margin:0"><span class="rnav"><svg class="i" style="width:28px;height:28px"><use href="#i-mega"/></svg></span><div><h2>برند</h2><p>برندینگ، مارکتینگ و کمپین بر پایه داده مشتری</p></div></div>
+    <div class="result" id="crBar" style="margin-top:14px;background:rgb(255 255 255/.06);padding:14px"></div>
   </div>
-  <button class="banner" data-go="brand"><span class="bi2"><svg class="i"><use href="#i-star"/></svg></span><span style="flex:1"><b>برندینگ</b><span>جایگاه در قفسه، معماری و ریسک‌های برند</span></span><svg class="i"><use href="#i-chev"/></svg></button>
-  <h2 class="sec">سگمنت‌های بازار <span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>امتیاز جذابیت</span></h2>
-  <div class="hs scroll" id="segList"></div>
-  <h2 class="sec">کمپین‌های پیشنهادی</h2>
+  <div class="seg" id="brMain"><button data-m="b">برندینگ</button><button data-m="m">مارکتینگ</button></div>
+  <div class="chips scroll" id="brSeg"></div>
+  <div id="adDemo"></div>
+  <div id="b-now">
+    <h2 class="sec">پیشنهاد کمپین ره‌نگاشت</h2><div class="pad" id="nowCamp"></div>
+    <h2 class="sec">نیازمند تصمیم شما <span class="botbadge">پایش خودکار</span></h2><div class="alerts pad" id="nowAct"></div>
+    <h2 class="sec">زیر نظر؛ فعلاً کاری لازم نیست</h2><div class="pad"><div class="card" id="nowOk"></div>
+    <p class="note">پایش هر بار که داده فروش یا هزینه تازه‌ای وارد شود، دوباره حساب می‌شود.</p></div>
+  </div>
+  <div id="b-plan" hidden>
+    <div class="calc" style="margin-top:12px">
+      <div style="display:grid;gap:14px"><div class="card">
+        <div class="seg" id="plHow" style="margin:0 0 14px"><button type="button" data-how="ai">پیشنهاد ره‌نگاشت</button><button type="button" data-how="man">کمپین خودم</button></div>
+        <p class="sub" id="plAuto">هدف را بگویید؛ کمپین، منطقه، محصول و هزینه پیشنهاد می‌شود.</p>
+        <div id="plMan" hidden><div class="fld"><label for="mnN">نام کمپین</label><input class="inp" id="mnN" maxlength="60" autocomplete="off" placeholder="مثلاً: جشنواره یلدا"></div>
+          <div class="fld"><label>کانال‌ها</label><div class="row" id="mnCh"></div></div><div class="fld"><label for="mnF">محصول</label><select class="inp" id="mnF"></select></div></div>
+        <div class="fld"><label>هدف</label><div class="row" id="plGoal"></div></div>
+        <div class="two"><div class="fld"><label for="plR">منطقه</label><select class="inp" id="plR"></select></div><div class="fld"><label for="plD">مدت</label><select class="inp" id="plD"><option value="1">۱ ماه</option><option value="1.5" selected>۶ هفته</option><option value="2">۲ ماه</option><option value="3">۳ ماه</option></select></div></div>
+        <div class="fld"><label for="plB">بودجه مد نظر شما (میلیون تومان) <output id="plBo"></output></label><input class="inp num" id="plB" inputmode="numeric" autocomplete="off" placeholder="خالی بماند، اپ پیشنهاد می‌دهد"></div>
+        <details><summary class="link" style="min-height:32px">فرض‌های محاسبه</summary><div class="fld" style="margin-top:8px"><label for="plM">سود از هر ریال فروش خالص <output id="plMo"></output></label><input type="range" id="plM" min="5" max="40"></div><div class="fld"><label for="plT">نرخ بازگشت مشتری غیرفعال <output id="plTo"></output></label><input type="range" id="plT" min="5" max="50" step="5"><span class="hint">هر دو فرض است، نه داده بنیس. سود را از مالی و نرخ بازگشت را از نتیجه اولین کمپین بگیرید.</span></div></details>
+      </div><div class="card"><h3>کمپین‌های ثبت‌شده</h3><div id="myCamps" style="margin-top:8px"></div></div>
+      <details class="card"><summary class="link">همه ایده‌های کمپین</summary><div style="margin:8px -16px 0">
   <p class="pad mute" style="margin:-6px 0 4px;font-size:13px">هدف را انتخاب کنید؛ ماشین ۱۳ ایده کمپین را با شواهد داده امتیاز می‌دهد.</p>
   <div class="chips scroll" id="campGoal"></div>
   <div class="list" id="campList"></div>
+  </div></details></div>
+      <div style="display:grid;gap:14px" id="plOut"></div>
+    </div>
+  </div>
+  <div id="b-bud" hidden>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><h3>چه سهمی از فروش برای تبلیغات؟</h3><p class="sub">لغزنده را جابه‌جا کنید؛ بودجه ماهانه حساب می‌شود.</p><input type="range" id="bgP" min="0.1" max="3" step="0.1" aria-label="درصد فروش برای تبلیغات"><div id="bgOut"></div></div>
+      <div class="card"><h3>تبلیغات تا امروز</h3><p class="sub">هزینه ثبت‌شده در برابر سقف پیشنهادی</p><div id="bgSum"></div></div>
+      <div class="card" id="bgTrend"><h3>روند ماهانه هزینه و فروش</h3><p class="sub">هزینه تبلیغات و فروش کل شرکت</p><div id="bgHm"></div></div>
+      <div class="card" id="bgWhere"><h3>پول کجا خرج شده؟</h3><p class="sub">به تفکیک کانال تبلیغ</p><div class="bars" id="bgCh"></div><h3 style="margin-top:18px">برای کدام کمپین؟</h3><div class="bars" id="bgCa" style="margin-top:10px"></div></div>
+      <div class="card"><h3>ثبت هزینه تبلیغات</h3><p class="sub">رمزگذاری‌شده و فقط در همین مرورگر می‌ماند.</p><form id="exForm">
+        <div class="two"><div class="fld"><label for="exI">ماه</label><select class="inp" id="exI"></select></div><div class="fld"><label for="exA">مبلغ (میلیون تومان)</label><input class="inp num" id="exA" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="fld"><label for="exC">کانال</label><select class="inp" id="exC"></select></div><div class="fld"><label for="exK">کمپین</label><select class="inp" id="exK"></select></div>
+        <button class="cta brand" style="width:100%">ثبت هزینه</button><p class="note" id="exMsg" role="status"></p></form><div id="exList"></div></div>
+    </div>
+  </div>
+  <div id="b-imp" hidden>
+    <h2 class="sec">اثر هر کمپین بر فروش</h2><div class="grid" id="imList"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h3>اثر بر برند</h3><p class="sub">پایه: پرسشگری ۱٬۲۵۹ فروشگاه کرج</p><div id="bmOut"></div>
+        <form id="bmForm" class="two" style="margin-top:12px"><div class="fld"><label for="bmK">شاخص</label><select class="inp" id="bmK"></select></div><div class="fld"><label for="bmV">عدد تازه</label><input class="inp num" id="bmV" inputmode="decimal" autocomplete="off"></div><div class="fld"><label for="bmI">ماه</label><select class="inp" id="bmI"></select></div><div class="fld" style="align-content:end"><button class="cta alt">ثبت پایش</button></div></form>
+        <p class="note" id="bmMsg" role="status">فروش به‌تنهایی اثر برند را نشان نمی‌دهد. هر سه ماه همین سه شاخص را در کرج دوباره بسنجید.</p></div>
+      <div class="card"><h3>این اثر چطور حساب می‌شود؟</h3><p style="font-size:13.5px;margin:6px 0 0">میانگین فروش منطقه در ماه‌های کمپین با تا سه ماه پیش از آن مقایسه می‌شود. بعد رشد بقیه شرکت در همان مدت کم می‌شود تا رشد عمومی بازار به حساب کمپین گذاشته نشود. قیمت، موجودی و تعداد نمایندگی‌ها هم اثر دارند؛ پس نتیجه نشانه است، نه اثبات.</p></div>
+    </div>
+  </div>
+  <div id="b-crm" hidden><div class="grid" style="margin-top:12px">
+      <div class="card"><h3>داده CRM</h3><p class="sub">مشتریان، وضعیت و منبع جذب</p><div id="crFile"></div></div>
+      <div class="card"><h3>ورود فایل CRM</h3><p class="sub">خروجی اکسل یا CSV از CRM بنیس</p><label class="drop" tabindex="0"><b>انتخاب فایل مشتریان</b><span class="mute" style="font-size:13px">کد مشتری، شهر، تاریخ آخرین خرید یا وضعیت، مبلغ، منبع جذب</span><input type="file" id="crIn" accept=".xlsx,.xls,.csv" hidden></label><div id="crOut" role="status"></div><p class="note">فقط جمع‌ها رمزگذاری‌شده در همین مرورگر می‌ماند؛ نام و شماره مشتری ذخیره نمی‌شود. اتصال خودکار به CRM به سرور نیاز دارد.</p></div>
+      <div class="card"><h3>مشتری فعال ماهانه</h3><p class="sub">۱۹ شعبه‌ای که تعداد مشتری داده‌اند؛ عدد واقعی</p><div class="ch" id="crLine"></div></div>
+      <div class="card"><h3>کجا مشتری کم شده؟</h3><p class="sub">مشتری فعال مهر نسبت به بهترین ماه هر شعبه</p><div class="bars" id="crDrop"></div></div>
+    </div></div>
+  <div id="b-mkt" hidden><h2 class="sec">سگمنت‌های بازار <span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>امتیاز جذابیت</span></h2>
+  <div class="hs scroll" id="segList"></div>
   <div class="grid" style="margin-top:14px">
     <div class="card"><h3>آمیزه بازاریابی (4P)</h3><p class="sub">جهت‌گیری پیشنهادی گزارش استراتژی</p><div class="p4" id="mix4p"></div></div>
     <div class="card"><h3>قواعد تخفیف و پروموشن</h3><p class="sub">از «جایزه به مغازه‌دار» به «دلیل خرید برای مصرف‌کننده»</p><div class="alerts" id="promo"></div></div>
     <div class="card"><h3>نقشه راه ۱۲ ماهه</h3><p class="sub">میله سبز = اثر · مسئول هر اقدام</p><div class="tl" id="roadmap"></div></div>
   </div>
-</section>
-
-<!-- BRANDING -->
-<section class="view" id="v-brand">
+  <div class="pad" style="margin-top:14px"><button class="cta brand" data-report><svg class="i"><use href="#i-file"/></svg>گزارش کامل تحلیل استراتژی</button></div></div>
+  <div id="b-pos" hidden>
   <div class="hero"><div class="hero-in">
     <span class="aibadge" style="background:linear-gradient(120deg,var(--c1),#7c3aed);margin-top:8px"><svg class="i"><use href="#i-star"/></svg>برندینگ</span>
     <p class="hello">حضور بنیس در قفسه ۱٬۲۵۹ فروشگاه کرج</p>
@@ -536,6 +600,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
     <div class="card"><h3>نقش محصولات در سبد برند</h3><p class="sub">طبقه‌بندی ماشین بر اساس حجم، تخفیف و قیمت هر کیلو</p><div class="bars" id="roles"></div></div>
     <div class="card"><h3>ریسک‌های برند</h3><p class="sub">از گزارش استراتژی</p><div class="alerts" id="brRisk"></div>
       <div class="row" style="margin-top:12px"><button class="cta brand" data-ask="استراتژی برند بنیس را تحلیل کن: جایگاه در قفسه، معماری برند و زیربرندها. سه تصمیم برندینگ پیشنهاد بده"><svg class="i"><use href="#i-spark"/></svg>نظر مشاور درباره برند</button></div></div>
+  </div>
   </div>
 </section>
 
@@ -595,7 +660,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
   <button class="tb" data-go="sales"><svg class="i"><use href="#i-bars"/></svg>فروش</button>
   <button class="tb ai" data-go="ai"><span class="orb"><svg class="rn"><use href="#i-rn"/></svg></span>ره‌نگاشت</button>
   <button class="tb" data-go="prod"><svg class="i"><use href="#i-box"/></svg>محصولات</button>
-  <button class="tb" data-go="mkt"><svg class="i"><use href="#i-mega"/></svg>مارکتینگ</button>
+  <button class="tb" data-go="brand"><svg class="i"><use href="#i-mega"/></svg>برند</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -1095,6 +1160,7 @@ const setStatus = live => { st.classList.toggle('live', live); st.querySelector(
 setStatus(false);
 (async () => { try { const s = await window.claude?.use?.('sample'); if (s) { sample = s; setStatus(true); } } catch (e) {} })();
 
+const REPS0 = {t: 'بینش', s: 'همه داده‌ها را بخوان و پیشنهاد بده', c: '--c8', ic: 'cpu', q: 'بینش'};
 const REPS = [
   {t: 'خلاصه مدیریتی', s: 'وضعیت کل در یک نگاه', c: '--c4', ic: 'spark', q: 'یک گزارش مدیریتی کوتاه از وضعیت فروش بده و سه تصمیم کلیدی پیشنهاد کن'},
   {t: 'ریسک‌ها', s: 'آنچه باید نگرانش بود', c: '--c1', ic: 'alert', q: 'مهم‌ترین ریسک‌های فروش بنیس چیست؟ به ترتیب اولویت'},
@@ -1102,8 +1168,8 @@ const REPS = [
   {t: 'سیاست تخفیف', s: 'سود را کجا از دست می‌دهیم', c: '--c3', ic: 'tag', q: 'وضعیت تخفیف‌ها را تحلیل کن؛ کدام کالاها تخفیف زیان‌ده دارند و چه سقفی پیشنهاد می‌کنی؟'},
   {t: 'سبد محصول', s: 'تحلیل ABC', c: '--c5', ic: 'box', q: 'سبد محصول را با تحلیل ABC بررسی کن؛ کدام کالاها باید تقویت یا بازنگری شوند؟'}
 ];
-$('#reports').innerHTML = REPS.map((r, i) => `<button class="rep" data-ask="${esc(r.q)}"><div class="ri" style="background:${css(r.c)}">${I(r.ic)}</div><b>${r.t}</b><span>${r.s}</span></button>`).join('');
-const SUG = ['کدام شهرها بیشترین رشد را داشتند؟', 'وضعیت تهران چطور است؟', 'برای ۵۰۰ کارتن کروسان چقدر تخفیف بدهیم؟', 'پیش‌بینی فروش آبان چقدر است؟'];
+$('#reports').innerHTML = [REPS0, ...REPS].map((r, i) => `<button class="rep" data-ask="${esc(r.q)}"><div class="ri" style="background:${css(r.c)}">${I(r.ic)}</div><b>${r.t}</b><span>${r.s}</span></button>`).join('');
+const SUG = ['بینش', 'کدام شهرها بیشترین رشد را داشتند؟', 'وضعیت تهران چطور است؟', 'برای ۵۰۰ کارتن کروسان چقدر تخفیف بدهیم؟', 'پیش‌بینی فروش آبان چقدر است؟'];
 $('#sugg').innerHTML = SUG.map(s => `<button class="chip" data-ask="${esc(s)}">${esc(s)}</button>`).join('');
 
 const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split('\n').reduce((a, l) => {
@@ -1123,9 +1189,9 @@ let greeted = false;
 async function greet(fast) {
   if (greeted) return; greeted = true;
   const b = bubble('a', '<span class="typing"><i></i><i></i><i></i></span>', true).querySelector('.body');
-  const t = `**${HELLO}**\nداده فروش بنیس تا پایان مهر ۱۴۰۵ را بررسی کرده‌ام. سه موضوعی که امروز باید بدانید:\n- حجم شعبات شمال نسبت به پارسال **${pc(Math.abs(r2k), 0)} ${r2k < 0 ? 'کمتر' : 'بیشتر'}** شده و رشد ریالی آن را پنهان کرده است.\n- **${fa(heavy.length)} کالا** با تخفیفی بیش از ۸۰٪ فروش خالص فروخته می‌شوند.\n- فروش مهر **${pc(mehrUp, 0)}** بالاتر از میانگین بود و باید تثبیت شود.\nاز کدام شروع کنیم؟`;
+  const t = `**${HELLO}**\nداده فروش بنیس تا پایان مهر ۱۴۰۵ را بررسی کرده‌ام. سه موضوعی که امروز باید بدانید:\n- حجم شعبات شمال نسبت به پارسال **${pc(Math.abs(r2k), 0)} ${r2k < 0 ? 'کمتر' : 'بیشتر'}** شده و رشد ریالی آن را پنهان کرده است.\n- **${fa(heavy.length)} کالا** با تخفیفی بیش از ۸۰٪ فروش خالص فروخته می‌شوند.\n- فروش مهر **${pc(mehrUp, 0)}** بالاتر از میانگین بود و باید تثبیت شود.\nبنویسید **بینش** تا همه داده‌ها را بررسی کنم و پیشنهاد بدهم؛ یا از یکی از این‌ها شروع کنیم:`;
   if (!fast) await wait(700);
-  b.innerHTML = mdh(t) + askChips([ALERTS[0].q, REPS[3].q, ALERTS[4].q]);
+  b.innerHTML = mdh(t) + askChips(['بینش', ALERTS[0].q, REPS[3].q, ALERTS[4].q]);
 }
 
 const toEnd = d => d.scrollIntoView({behavior: 'smooth', block: 'nearest'});
@@ -1188,6 +1254,7 @@ function local(q) {
   const t = nq(q), has = (...w) => w.some(x => t.includes(' ' + nq(x).trim())), is = (...w) => w.some(x => t.includes(' ' + nq(x).trim() + ' '));
   const R = (x, ...f) => ({t: x, f});
   const us = unitsIn(t), words = t.trim().split(' ').length;
+  if (isInsight(t) && !us.length) return insightReply(t);
 
   if (t.startsWith(' سناریوی تخفیف') && CS) {
     const m = 1 - CS.cost, mx = Math.max(0, m - CS.tmin), prof = CS.price * (m - CS.d);
@@ -1198,6 +1265,17 @@ function local(q) {
 
   const camp = ST.CAMP.find(c => q.includes('«' + c.n + '»')) || (has('کمپین') && ST.CAMP.find(c => t.includes(nq(c.n))));
   if (camp) return R(`**پیش‌نویس برنامه ۶ هفته‌ای «${camp.n}»**\n- هدف: ${camp.e}؛ سطح بودجه: ${BUD[camp.b]}\n- پیام: ${camp.msg}\n- **هفته ۱:** آماده‌سازی؛ ${camp.pre}\n- **هفته ۲:** اجرای آزمایشی در یک منطقه محدود\n- **هفته ۳ تا ۵:** اجرا از مسیر ${camp.ch}\n- **هفته ۶:** سنجش با ${camp.kpi} و تصمیم ادامه یا توقف\n**چرا این کمپین؟**\n${camp.why.map(w => '- ' + w).join('\n')}\n**قدم بعدی:** یک مسئول و عدد هدف برای شاخص موفقیت تعیین کنید. مبلغ بودجه در داده نیست و باید با مالی بسته شود.`, Q0.mkt, Q0.brand);
+  if (has('تبلیغ', 'چه کمپینی', 'کدام کمپین', 'بودجه کمپین', 'بودجه برند')) {
+    const m = t.match(/(\d+(?:[.٫]\d+)?) *(میلیون|میلیارد)/), b = m ? +m[1].replace('٫', '.') * (m[2] === 'میلیارد' ? 1000 : 1) : 0, T = sum(AD.exp.map(x => x.a));
+    if (has('درصد', 'سهم', 'چقدر', 'سقف')) return R(`**پیشنهاد شروع: ${pc(AD.cfg.pct)} فروش، یعنی ماهانه حدود ${mt(capM())}**\n- برآورد فروش یک ماه: ${mt(SALEM)}\n- برای برگشت این هزینه، ماهانه **${fa(capM() / (TPC * mar()))} کارتن** فروش اضافه لازم است (فرض سود ${pc(AD.cfg.mar, 0)}).\n- این درصد فرض شروع است، نه عدد بنیس؛ با سود واقعی از واحد مالی اصلاحش کنید.\n**پیشنهاد من:** کل سقف را یک‌جا خرج نکنید؛ با ${mt(topPlan().b)} در ${rName(topPlan().r)} شروع کنید و نتیجه را بسنجید.`, 'چه کمپینی برویم؟');
+    if (has('خرج', 'هزینه', 'کجا')) return R(T ? `**هزینه تبلیغات${adDemo ? ' (داده نمونه، نه واقعی)' : ''}**\n- کل ثبت‌شده: **${mt(T)}**\n${ACH.map((n, k) => [n, sum(AD.exp.filter(x => x.ch === k).map(x => x.a))]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => `- ${x[0]}: ${mt(x[1])} (${pc(x[1] / T * 100, 0)})`).join('\n')}\nروند ماهانه و اثر هر کمپین در بخش «برند» است.` : `**هنوز هزینه تبلیغاتی ثبت نشده و حدس نمی‌زنم.**\n- این عدد در فایل‌های فروش نیست.\n- از واحد مالی بگیرید و در «برند ← بودجه» ثبت کنید.\n**پیشنهاد من:** سقف شروع را ${pc(AD.cfg.pct)} فروش بگذارید، یعنی ماهانه حدود ${mt(capM())}.`, 'چه کمپینی برویم؟');
+    if (has('اثر', 'تاثیر', 'نتیجه', 'بازگشت')) return R(AD.camps.length ? `**اثر کمپین‌ها${adDemo ? ' (داده نمونه، نه واقعی)' : ''}**\n${AD.camps.map(c => { const i = impact(c); return `- **${c.n}**، ${rName(c.r)}: ${i.wait || `${i.v[1]}؛ رشد منطقه ${sgn(i.up * 100)}${i.ref == null ? '' : ` در برابر ${sgn(i.ref * 100)} بقیه شرکت`}`}`; }).join('\n')}\nاین نشانه است، نه اثبات؛ قیمت و موجودی هم اثر دارند.` : '**هنوز کمپینی ثبت نشده است.** کمپین و هزینه‌اش را در بخش «برند» ثبت کنید تا رشد منطقه را با بقیه شرکت مقایسه کنم.', 'چه کمپینی برویم؟');
+    if (m && b < 10) return R('بودجه را حداقل ۱۰ میلیون تومان بگویید تا کمپین پیشنهاد کنم.');
+    const g = has('برند', 'آگاهی') ? 'G2' : has('تخفیف', 'سود') ? 'G3' : has('برگشت', 'مشتری') ? 'G4' : has('محصول تازه', 'محصول جدید') ? 'G5' : 'G1', x = plan(g, b);
+    return R(`**پیشنهاد من: «${x.c.n}» با ${mt(x.b)}**\n- هدف: ${GOALS.find(z => z[0] === g)[1]}\n- منطقه: **${rName(x.r)}**؛ ${x.reg.why}\n- دلیل: ${x.c.why[0]}\n- محصول: ${x.prods.map(p => p.n).join('، ') || 'اول وقفه تأمین حل شود'}\n- محدوده مناسب هزینه: ${mt(x.nb.low)} تا ${mt(x.nb.max)}، بر پایه ${x.nb.q.ina ? `${fa(x.nb.q.ina)} مشتری غیرفعال (${x.nb.q.t}) و ` : ''}فروش منطقه\n- برای برگشت هزینه: **${fa(x.need)} کارتن** فروش اضافه، با فرض سود ${pc(AD.cfg.mar, 0)}${b > x.nb.max ? '\n- **هشدار:** بودجه شما از حداکثر پیشنهادی بیشتر است.' : ''}\nتقسیم بودجه و برنامه هفتگی در «برند ← کمپین‌ها» است.`, `برای کمپین «${x.c.n}» یک برنامه اجرایی ۶ هفته‌ای با بودجه‌بندی کلی بنویس`, 'هزینه تبلیغات کجا خرج شده؟');
+  }
+  if (has('crm', 'سی ار ام', 'مشتری غیرفعال', 'مشتریان غیرفعال', 'مشتری فعال', 'مشتریان فعال', 'ریزش مشتری')) { const z = crmOf(U), dr = CB.map(u => [u.n, Math.max(...u.c) - u.c[N - 1]]).sort((a, b) => b[1] - a[1]);
+    return R(`**وضعیت مشتریان${adDemo ? ' (داده نمونه، نه واقعی)' : ''}**\n- مشتری فعال: **${fa(z.act)}**؛ قابل بازگشت: **${fa(z.ina)}**\n- خرید ماهانه هر مشتری: ${fa(z.cpc, 1)} کارتن\n- بیشترین کاهش مشتری نسبت به بهترین ماه: ${dr.slice(0, 3).map(x => `${x[0]} (${fa(x[1])})`).join('، ')}\n- منبع: ${z.t}${AD.crm ? '' : '؛ فایل CRM هنوز وارد نشده است'}\n**پیشنهاد من:** بازگرداندن مشتری غیرفعال را پیش از جذب مشتری تازه شروع کنید.`, 'چه کمپینی برویم؟', 'بینش برند'); }
   const sg = ST.SEG.find(g => q.includes('«' + g.n + '»')) || (has('سگمنت') && ST.SEG.find(g => t.includes(nq(g.n.replace(/\(.*\)/, '')).trimEnd())));
   if (sg) { const cs = [...ST.CAMP].filter(c => c.s[sg.k]).sort((a, b) => b.s[sg.k] - a.s[sg.k] || b.ev - a.ev).slice(0, 2);
     return R(`**${sg.n}** (${sg.pr}، امتیاز ${fa(sg.score, 1)} از ۵)\n- ${sg.d}\n- نیاز اصلی: ${sg.b[3]}\n- حساسیت قیمتی: ${sg.b[4]}؛ معیار انتخاب: ${sg.b[5]}\n- تصمیم‌گیر: ${sg.b[2]}\n${cs.map(c => `**کمپین مناسب: ${c.n}**\n- پیام: ${c.msg}\n- کانال: ${c.ch}`).join('\n')}\nامتیازها برداشت تحلیلی ره‌نگاشت است.`, ...cs.slice(0, 1).map(c => `برای کمپین «${c.n}» یک برنامه اجرایی ۶ هفته‌ای بنویس`), Q0.mkt); }
@@ -1251,6 +1329,57 @@ function local(q) {
   if (has('گزارش', 'خلاصه', 'وضعیت', 'تصمیم', 'فروش', 'چه خبر', 'اوضاع')) return R(`**گزارش مدیریتی، فروردین تا مهر ۱۴۰۵**\n- فروش: **${fa(TOT)} کارتن** در ${fa(U.length)} واحد؛ مهر **${sgn(mehrUp)}** نسبت به میانگین شش ماه قبل\n- بزرگ‌ترین کانال: ${DI[0].n} (${pc(DI[0].v / TOT * 100, 0)})؛ بزرگ‌ترین واحد: ${U[0].n} (${pc(U[0].sh)})\n- هشدار: شعبات شمال کارتن ${sgn(r2k)} ولی ریال ${sgn(r2r)}\n- تخفیف شمال ${pc(DISC, 0)} فروش خالص؛ تحقق هدف نمایندگی‌ها ${pc(REAL)}\n**سه تصمیم پیشنهادی من:**\n- بازبینی تخفیف ${fa(heavy.length)} کالای بالای ۸۰٪\n- پاداش بر اساس کارتن و مشتری فعال، نه ریال\n- پیگیری خرید دوم واحدهایی که در مهر جهش داشتند`, Q0.risk, Q0.opp, Q0.disc);
   return R('برای پاسخ دقیق به این پرسش، داده یا تحلیل آماده‌ای ندارم و حدس نمی‌زنم. در این موضوع‌ها می‌توانم همین حالا کمک کنم:', Q0.rep, Q0.opp, Q0.disc, Q0.mkt);
 }
+/* ---------- INSIGHT: scans every loaded dataset; an item appears only if its condition holds in the data ----------
+   s severity, w order inside severity, a area, t title, see evidence, act suggestion, q follow-up question, go view */
+const IAREA = {sale: 'فروش', prod: 'محصول', disc: 'تخفیف', net: 'نمایندگی', brand: 'برند و تبلیغات', data: 'کیفیت داده'};
+function insights() {
+  const L = [], add = (s, w, a, t, see, act, o = {}) => L.push({s, w, a, t, see, act, ...o}), names = (x, n = 3) => x.slice(0, n).map(z => z.n).join('، ');
+  const big = U.filter(u => u.tot > 15000 && u.mom != null);
+  // sales
+  if (r2k < 0 && r2r > 0) { const per = ((1 + r2k / 100) / (1 + r2c / 100) - 1) * 100;
+    add('crit', 1, 'sale', 'رشد ریالی شمال، افت واقعی را پوشانده', `در ${fa(D.hb.length)} شعبه مشترک نسبت به ۱۴۰۴: ریال ${sgn(r2r)}، کارتن ${sgn(r2k)}، مشتری ${sgn(r2c)}. خرید هر مشتری هم ${sgn(per)} شده است.`, 'پاداش این شعبات را از ریال به کارتن و مشتری فعال تغییر دهید و با مشتریان غیرفعال تماس بگیرید.', {q: Q0.north}); }
+  const dn = big.filter(u => u.mom < 0).sort((a, b) => (b.avg6 - b.m[6]) - (a.avg6 - a.m[6]));
+  if (dn.length) add('imp', 1, 'sale', `${fa(dn.length)} واحد بزرگ از رشد مهر جا مانده‌اند`, `${dn.map(u => `${u.n} ${sgn(u.mom)}`).join('، ')}؛ درحالی‌که کل شرکت ${sgn(mehrUp)} بوده. فاصله با میانگین خودشان: ${fa(sum(dn.map(u => u.avg6 - u.m[6])))} کارتن.`, `این هفته با ${dn[0].n} شروع کنید: موجودی کالاهای پرفروش و مسیر ویزیتورها.`, {q: `عملکرد واحد ${dn[0].n} را تحلیل کن`});
+  const dT = MT[6] - avg6, inc = U.map(u => ({n: u.n, d: u.m[6] - sum(u.m.slice(0, 6)) / 6})).sort((a, b) => b.d - a.d);
+  if (dT > 0) add('opp', 1, 'sale', 'جهش مهر هنوز تثبیت نشده', `مهر ${fa(dT)} کارتن بالاتر از میانگین بود و ${pc(sum(inc.slice(0, 5).map(x => x.d)) / dT * 100, 0)} این افزایش از ${names(inc, 5)} آمد. شاید بخشی از آن پر شدن انبار باشد.`, 'موجودی همین پنج واحد را بپرسید و سفارش دومشان را پیگیری کنید.', {q: Q0.mehr});
+  if (top10 > 50) add('imp', 5, 'sale', `${pc(top10, 0)} فروش به ۱۰ واحد وابسته است`, `${U[0].n} به‌تنهایی ${pc(U[0].sh)} فروش را دارد؛ یک ماه توقف خریدش حدود ${fa(U[0].tot / N)} کارتن کم می‌کند.`, 'برای ۱۰ واحد اول پیگیری هفتگی سفارش بگذارید.', {q: Q0.conc});
+  // products (monthly detail covers agencies, Tehran and Karaj)
+  const gp = P.filter(p => p.gap && p.abc === 'A').map(p => { const i0 = p.m.findIndex(x => x > 0), z = p.m.slice(i0).filter(x => !x).length, on = p.m.filter(x => x > 0); return {...p, lost: z * sum(on) / on.length}; }).sort((a, b) => b.lost - a.lost);
+  if (gp.length) add('crit', 3, 'prod', `${fa(gp.length)} کالای پرفروش، ماه بدون فروش داشته‌اند`, `${names(gp)}${gp.length > 3 ? ' و…' : ''}. اگر علت نبود کالا باشد، تا حدود ${fa(Math.round(sum(gp.map(p => p.lost)) / 100) * 100)} کارتن فروش از دست رفته است.`, 'پیش از هر تبلیغ، علت توقف را از تولید و انبار بپرسید و موجودی این کالاها را تضمین کنید.', {q: `کالای ${gp[0].n} (کد ${gp[0].c}) را تحلیل کن`});
+  const pm = P.reduce((a, p) => a + (p.m[6] || 0), 0) / (sum(P.map(p => sum(p.m.slice(0, 6)))) / 6) * 100 - 100;
+  const up = P.filter(p => p.disc != null && p.disc < 15 && p.mom > pm && !p.gap && p.tot > 5000).sort((a, b) => b.m[6] - a.m[6]);
+  if (up.length) add('opp', 2, 'prod', `${fa(up.length)} کالای کم‌تخفیف، سریع‌تر از بقیه رشد کرده‌اند`, `${up.slice(0, 3).map(p => `${p.n} (مهر ${sgn(p.mom)}، تخفیف ${pc(p.disc, 0)})`).join('، ')}. میانگین رشد محصولات ${sgn(pm)} است. رشد از داده عاملین، تهران و کرج و تخفیف از شعبات شمال آمده.`, 'سهم نمایش و تبلیغ را به همین کالاها بدهید، نه به کالاهای پرتخفیف.', {q: `کالای ${up[0].n} (کد ${up[0].c}) را تحلیل کن`});
+  const fd = FAM.filter(f => f.mom != null).sort((a, b) => a.mom - b.mom)[0];
+  if (fd && fd.mom < pm - 20) add('info', 1, 'prod', `خانواده ${fd.n} از بقیه عقب مانده`, `مهر این خانواده ${sgn(fd.mom)} و کل محصولات ${sgn(pm)} بوده است (عاملین، تهران و کرج).`, fd.k === 'F9' ? 'روشن کنید چه بخشی از این افت، انتقال نام نیلو به بنیس است؛ بعد درباره ادامه این خانواده تصمیم بگیرید.' : 'دلیل را از سه عامل بزرگ بپرسید: قیمت، موجودی یا نبود تقاضا.', {q: `خانواده ${fd.n} را تحلیل کن`});
+  if (ABC.C.length > P.length * .35) add('info', 2, 'prod', `${fa(ABC.C.length)} کالا فقط ${pc(sum(ABC.C.map(p => p.sh)), 0)} فروش را می‌سازند`, `${fa(ABC.A.length)} کالا ۸۰٪ فروش محصولی را دارند.`, 'کالاهای کلاس C را یکی‌یکی با سود و نقششان بازبینی کنید؛ فقط بر اساس حجم حذف نکنید.', {q: Q0.abc});
+  // discount (north branches only)
+  const hv = PD.filter(p => p.disc >= 50), sv = sum(hv.map(p => Math.max(0, p.dr - p.r * .5))) / 1e9;
+  if (hv.length) add('crit', 2, 'disc', `${fa(hv.length)} کالا، ${pc(sum(hv.map(p => p.dr)) / sum(PD.map(p => p.dr)) * 100, 0)} تخفیف شمال را گرفته‌اند`, `این کالاها فقط ${pc(sum(hv.map(p => p.r)) / sum(PD.map(p => p.r)) * 100, 0)} فروش خالص شمال را دارند. با سقف ۵۰٪، اگر فروش ثابت بماند، حدود ${fa(sv)} میلیارد ریال در هفت ماه آزاد می‌شد.`, `سقف را اول روی «${[...hv].sort((a, b) => b.dr - a.dr)[0].n}» و در دو شعبه، چهار هفته آزمایش کنید.`, {q: Q0.disc});
+  // agencies
+  const tg = AG.filter(u => u.tt), lo = tg.filter(u => u.tot / u.tt < .4), gs = AG.filter(u => u.gaps);
+  if (REAL < 70) add('imp', 2, 'net', 'هدف نمایندگی‌ها از واقعیت دور است', `تحقق کل ${pc(REAL)} است و ${fa(lo.length)} نمایندگی از ${fa(tg.length)} زیر ۴۰٪ مانده‌اند.`, 'هدف ماه بعد را میانگین سه ماه اخیر به‌اضافه ۱۰٪ بگذارید.', {q: Q0.tgt});
+  if (gs.length) add('imp', 4, 'net', `${fa(gs.length)} نمایندگی خرید منظم ندارند`, `پس از شروع همکاری ماه بدون خرید داشته‌اند: ${names([...gs].sort((a, b) => b.gaps - a.gaps || b.tot - a.tot), 4)}${gs.length > 4 ? ' و…' : ''}.`, 'پیش از بالا بردن هدف، برای هرکدام تقویم خرید ماهانه توافق کنید.', {q: 'وضعیت نمایندگی‌ها چطور است؟'});
+  // brand and ads
+  const x = topPlan(), T = sum(AD.exp.map(e => e.a)), dm = adDemo ? ' (داده نمونه)' : '';
+  add('opp', 3, 'brand', '۴۴۸ فروشگاه کرج آماده بازگشت‌اند', `بنیس در ${pc(bn[1])} فروشگاه‌های کرج هست و علت اول قطع خرید، نیامدن ویزیتور بوده، نه نخواستن بنیس.`, `«${x.c.n}» را با ${mt(x.b)} در ${rName(x.r)} شروع کنید؛ با ${fa(x.need)} کارتن فروش اضافه هزینه‌اش برمی‌گردد (فرض سود ${pc(AD.cfg.mar, 0)}).`, {go: 'plan'});
+  if (!T) add('imp', 3, 'data', 'اثر پول تبلیغات قابل سنجش نیست', 'هیچ هزینه تبلیغاتی ثبت نشده است؛ پس نمی‌شود گفت کدام تبلیغ فروش ساخته است.', 'هزینه هفت ماه را به تفکیک ماه و کانال از مالی بگیرید و در «برند ← بودجه» ثبت کنید.', {go: 'bud', a2: 'brand'});
+  AD.camps.forEach(c => { const i = impact(c); if (i.v && i.v[0] !== 'info') add(i.v[0], 4, 'brand', `کمپین «${c.n}»${dm}: ${i.v[1]}`, `رشد ${rName(c.r)} ${sgn(i.up * 100)}${i.ref == null ? '' : ` در برابر ${sgn(i.ref * 100)} بقیه شرکت`}؛ هزینه ${mt(i.cost)}.`, i.v[2], {go: 'imp'}); });
+  // data quality
+  const od = U.filter(u => u.odd.length); if (od.length) add('info', 3, 'data', 'چند عدد خام پیش از تصمیم باید تأیید شود', `قیمت هر کارتن در ${od.map(u => `${u.odd.map(i => MON[i]).join(' و ')} ${u.n}`).join('، ')} غیرعادی است.`, 'اصل فایل این ماه‌ها را از همان واحدها دوباره بگیرید.', {q: `وضعیت ${od[0].n} چطور است؟`});
+  add('info', 4, 'data', 'سود واقعی هنوز دیده نمی‌شود', `بهای تمام‌شده در داده نیست و ${pc(100 - PCOV, 0)} فروش شرکت تفکیک محصول ندارد.`, 'بهای تمام‌شده ۲۰ کالای اول و فروش محصولی شعبات مرکز و جنوب را بگیرید.', {q: 'کدام محصول سود بیشتری دارد؟'});
+  const o = {crit: 0, imp: 1, opp: 2, info: 3}; return L.sort((a, b) => o[a.s] - o[b.s] || a.w - b.w);
+}
+const isInsight = t => t.includes(' بینش') || t.includes(' insight');
+function insightReply(t) {
+  const w = {disc: ['تخفیف', 'جایزه'], brand: ['برند', 'تبلیغ', 'کمپین', 'مارکتینگ'], net: ['نمایندگ', 'عامل'], prod: ['محصول', 'کالا'], data: ['کیفیت داده'], sale: ['فروش', 'شعب']}, ar = Object.keys(w).find(k => w[k].some(x => t.includes(' ' + x)));
+  const all = insights(), L = ar ? all.filter(x => x.a === ar || x.a2 === ar) : all, SV = {crit: 'فوری', imp: 'مهم', opp: 'فرصت', info: 'بررسی'};
+  // first screen: best item of each kind of data first, so one topic never hides the others
+  const seen = {}, top = ar ? L : L.filter(x => x.s !== 'info' && (seen[x.a] = (seen[x.a] || 0) + 1) <= 1).slice(0, 6), rest = L.filter(x => !top.includes(x));
+  const card = (x, i) => `<div class="ins s-${x.s}"><div class="row"><span class="sev" style="margin:0">${SV[x.s]}</span><span class="tag">${IAREA[x.a]}</span></div><b>${fa(i + 1)}. ${esc(x.t)}</b><p>${esc(x.see)}</p><p class="do"><strong>پیشنهاد:</strong> ${esc(x.act)}</p><button class="link" ${x.go ? `data-insgo="${x.go}"` : `data-ask="${esc(x.q)}"`}>${x.go ? 'باز کردن در بخش برند' : 'تحلیل بیشتر'} ←</button></div>`;
+  const head = `**بینش ره‌نگاشت${ar ? '، ' + IAREA[ar] : ''}**\n${fa(U.length)} واحد فروش، ${fa(P.length)} کالا، ${fa(N)} ماه فروش، تخفیف شمال، هدف نمایندگی‌ها، پرسشگری ${fa(1259)} فروشگاه کرج و هزینه تبلیغات بررسی شد. **${fa(L.length)} بینش** پیدا شد؛ به ترتیب اولویت:`;
+  return {t: head + '\n' + L.map(x => `- ${x.t}: ${x.act}`).join('\n'), html: mdh(head) + `<div class="insl">${top.map(card).join('')}</div>${rest.length ? `<details class="insm"><summary>${fa(rest.length)} بینش دیگر</summary><div class="insl">${rest.map((x, i) => card(x, top.length + i)).join('')}</div></details>` : ''}`, f: ar ? ['بینش'] : ['بینش تخفیف', 'بینش محصولات', 'بینش برند']};
+}
+
 let busy = false;
 async function ask(q) {
   if (busy || !q.trim()) return go('ai'); greet(true); go('ai'); busy = true;
@@ -1258,7 +1387,7 @@ async function ask(q) {
   const b = bubble('a', '<span class="typing"><i></i><i></i><i></i></span>'), body = b.querySelector('.body');
   chat.push({role: 'user', content: q});
   let text = '';
-  if (sample) {
+  if (sample && !isInsight(nq(q))) {
     try {
       const msgs = [{role: 'user', content: SYS + CTX() + '\n\nپرسش: ' + chat[0].content}].concat(chat.slice(1));
       const r = await sample(msgs.length > 12 ? msgs.slice(-11) : msgs, {cache: false, tools: TOOLS, onText: ({text: t}) => { body.innerHTML = mdh(t); }});
@@ -1268,7 +1397,7 @@ async function ask(q) {
   }
   if (!text) {
     const r = local(q); text = r.t; await wait(600);
-    body.innerHTML = mdh(text) + '<div class="src">نسخه دمو · تحلیل از پیش طراحی‌شده روی داده واقعی بنیس، فروردین تا مهر ۱۴۰۵</div>' + askChips(r.f.filter(x => x !== q).slice(0, 3));
+    body.innerHTML = (r.html || mdh(text)) + '<div class="src">نسخه دمو · تحلیل از پیش طراحی‌شده روی داده واقعی بنیس، فروردین تا مهر ۱۴۰۵</div>' + askChips(r.f.filter(x => x !== q).slice(0, 3));
   }
   chat.push({role: 'assistant', content: text}); busy = false; b.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -1443,8 +1572,293 @@ $('#pFilter').addEventListener('click', e => { const b = e.target.closest('.chip
 $('#pSort').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pS = b.dataset.s; prods(); } });
 $('#pq').addEventListener('input', prods);
 
+/* ---------- BRAND & ADS: budget, campaign planner, spend ledger, impact ----------
+   Sales figures are real. Ad spend exists only if recorded here; demo spend lives in memory and is always labelled. Amounts: million toman. */
+const YM = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+const ACH = ['ویزیتور و پوشش فروشگاه', 'استند و نمایش قفسه', 'دیجیتال و شبکه اجتماعی', 'اینفلوئنسر', 'نمونه‌دهی و رویداد', 'تبلیغ محیطی و رسانه', 'مشوق شبکه فروش', 'محتوا، طراحی و پژوهش'];
+const ACC = ['--c1', '--c2', '--c5', '--c3', '--c4', '--c7', '--c8', '--c6'];
+const BMK = [['shelf', 'حضور در فروشگاه‌ها', 24.6, '٪'], ['sku', 'تنوع کالا در هر فروشگاه', 3.6, ' کالا'], ['act', 'فروشگاه فعال فعلی', 23.7, '٪']];
+// channel mix per campaign: planning assumption, last row is always measurement/production
+const MIX = {'بازگشت به قفسه': [[0, 60], [6, 25], [7, 15]], 'بلوک بنیس': [[1, 65], [6, 20], [7, 15]], 'مادرانه مطمئن': [[2, 40], [3, 40], [7, 20]], 'کشف طعم': [[4, 50], [2, 30], [7, 20]], 'میان‌وعده مدرسه و مهد': [[4, 60], [1, 20], [7, 20]], 'پذیرایی اداری': [[4, 45], [0, 40], [7, 15]], 'همسفر بنیس': [[4, 60], [0, 20], [7, 20]], 'برند اقتصادی': [[1, 35], [6, 40], [7, 25]], 'جایزه هوشمند': [[6, 70], [0, 15], [7, 15]], 'همدلی ایرانیان': [[2, 50], [5, 30], [7, 20]], 'نظرت چیه؟': [[2, 55], [6, 20], [7, 25]], 'بنیس صبحانه در زنجیره‌ای': [[1, 50], [4, 30], [7, 20]], 'بارکیک؛ انرژی متفاوت': [[4, 40], [2, 40], [7, 20]]};
+const PF = {'میان‌وعده مدرسه و مهد': p => p.f === 'F2' || p.f === 'F4', 'مادرانه مطمئن': p => p.f === 'F2' || p.f === 'F3', 'پذیرایی اداری': p => p.f === 'F6' || p.f === 'F5', 'بنیس صبحانه در زنجیره‌ای': p => p.f === 'F3' || p.f === 'F6', 'بارکیک؛ انرژی متفاوت': p => p.n.includes('بارکیک'), 'برند اقتصادی': p => p.disc >= 50, 'جایزه هوشمند': p => p.disc >= 50, 'کشف طعم': p => p.roles.includes('رشد'), 'نظرت چیه؟': p => p.roles.includes('رشد'), 'همسفر بنیس': p => p.roles.includes('ممتاز')};
+const TPC = RPC * 100, FCAST = (MT[6] + MT[5]) / 2 * .6 + avg6 * .4, SALEM = FCAST * TPC; // million toman per carton; next-month sales estimate, cartons and million toman
+const mt = v => Math.abs(v) >= 1000 ? fa(v / 1000, 1) + ' میلیارد تومان' : fa(v) + ' میلیون تومان';
+const blank = () => ({cfg: {pct: 1, mar: 15, ret: 20}, camps: [], exp: [], bm: [], crm: null});
+let AD = Object.assign(blank(), window.ADS.data || {}), adDemo = false; AD.cfg = {...blank().cfg, ...AD.cfg}; let plG = 'G1', plB = 0, plR = 'auto', plPick = null;
+const mar = () => AD.cfg.mar / 100, capM = () => SALEM * AD.cfg.pct / 100;
+const DEMO = () => ({cfg: {...AD.cfg}, camps: [{id: 1, n: 'بازگشت به قفسه', r: 'u:کرج', s: 4, e: 6, bud: 900}, {id: 2, n: 'میان‌وعده مدرسه و مهد', r: 'u:تهران غرب', s: 5, e: 6, bud: 1400}, {id: 3, n: 'بلوک بنیس', r: 'u:بابل', s: 4, e: 6, bud: 500}],
+  exp: [[0, 0, 5, 700], [1, 0, 5, 650], [2, 0, 2, 420], [3, 0, 2, 380], [4, 1, 0, 260], [4, 3, 1, 220], [5, 1, 0, 300], [5, 2, 4, 520], [5, 3, 1, 180], [6, 1, 6, 240], [6, 2, 4, 610], [6, 2, 3, 350], [6, 3, 7, 150]].map(([i, c, ch, a], k) => ({id: k + 1, i, c, ch, a})), bm: [{k: 'shelf', v: 26, i: 6}],
+  crm: {f: 'فایل نمونه', at: 'مهر', n: 6100, a: 4270, win: 60, byDate: true, top: 61, lost: 14, u: {'کرج': {n: 1300, a: 780}, 'تهران غرب': {n: 1500, a: 1110}, 'رشت': {n: 1400, a: 1000}, 'اصفهان': {n: 1900, a: 1380}}, src: {'ویزیتور': {n: 3600, a: 2700}, 'معرفی مغازه‌دار': {n: 1150, a: 850}, 'تماس تلفنی': {n: 750, a: 400}, 'اینستاگرام': {n: 600, a: 320}}}});
+async function adSave(d) { // real records only; leaving demo mode first
+  if (adDemo) throw new Error('ابتدا از نمایش نمونه خارج شوید.');
+  await window.ADS.save(d); AD = d; adAll();
+}
+const newId = L => Math.max(0, ...L.map(x => x.id)) + 1;
+const inR = r => r === 'all' ? U : r.startsWith('c:') ? U.filter(u => u.ch === r.slice(2)) : r.startsWith('l:') ? U.filter(u => r.slice(2).split('|').includes(u.n)) : U.filter(u => u.n === r.slice(2));
+const rName = r => r === 'all' ? 'کل شرکت' : r.startsWith('c:') ? CH[r.slice(2)].n : r.slice(2).split('|').join('، ');
+const mons = (L, a, b) => { let s = 0; for (let i = a; i <= b; i++) s += sum(L.map(u => u.m[i])); return s / (b - a + 1); };
+
+/* effect = change in the region minus change in the rest of the company */
+function impact(c) {
+  const cost = sum(AD.exp.filter(x => x.c === c.id).map(x => x.a)), L = inR(c.r), e = Math.min(c.e, N - 1);
+  if (c.s >= N) return {cost, wait: `فروش ${YM[c.s]} هنوز وارد نشده است.`};
+  if (c.s < 1) return {cost, wait: 'ماهی پیش از شروع برای مقایسه وجود ندارد.'};
+  const a = Math.max(0, c.s - 3), b0 = mons(L, a, c.s - 1), b1 = mons(L, c.s, e), rest = U.filter(u => !L.includes(u)), n = e - c.s + 1;
+  if (!b0) return {cost, wait: 'این منطقه پیش از کمپین فروش ثبت‌شده ندارد.'};
+  const up = b1 / b0 - 1, ref = rest.length ? mons(rest, c.s, e) / mons(rest, a, c.s - 1) - 1 : null, net = up - (ref || 0), extra = b0 * net * n, gain = extra * TPC * mar();
+  const v = ref == null ? ['imp', 'فقط مقایسه قبل و بعد', 'همه شرکت در کمپین بوده و گروه مقایسه‌ای نیست؛ درباره اثر قضاوت قطعی نکنید.'] : !cost ? ['info', 'هزینه ثبت نشده', 'برای محاسبه بازگشت، هزینه‌های این کمپین را ثبت کنید.'] : net <= 0 ? ['crit', 'متوقف یا بازنگری شود', 'رشد این منطقه از بقیه شرکت بیشتر نبوده است.'] : gain >= cost ? ['opp', 'ادامه و گسترش محتاطانه', 'سود برآوردی فروش اضافه، از هزینه بیشتر است.'] : ['imp', 'اصلاح شود', 'فروش بهتر شده، ولی سود برآوردی هنوز هزینه را پوشش نمی‌دهد.'];
+  return {cost, b0, b1, up, ref, net, extra, gain, n, v, part: c.e > e};
+}
+
+/* where to run it: chosen from sales gaps, with the reason shown */
+function regionFor(g) {
+  const big = U.filter(u => u.mom != null && u.tot > 15000), gap = u => u.avg6 * (1 + mehrUp / 100) - u.m[6], G = [...big].sort((a, b) => gap(b) - gap(a));
+  if (g === 'G3') { const L = U.filter(u => D.hb.includes(u.n)).slice(0, 2); return {L, why: 'دو شعبه بزرگ شمال؛ داده تخفیف فقط برای شعبات شمال و شمال‌غرب موجود است.'}; }
+  if (g === 'G4') { const k = U.find(u => u.n === 'کرج'); return {L: k ? [k] : G.slice(0, 1), why: '۴۴۸ فروشگاه غیرفعال کرج گفته‌اند مایل به بازگشت‌اند و شاخص برند هم همان‌جا قابل سنجش است.'}; }
+  if (g === 'G2' || g === 'G5') return {L: U.slice(0, 2), why: 'بزرگ‌ترین واحدهای فروش؛ اثر آگاهی و محصول تازه زودتر دیده می‌شود.'};
+  return {L: G.slice(0, 2), why: `مهر این واحدها نسبت به رشد ${pc(mehrUp, 0)} کل شرکت، بیشترین کارتن عقب‌ماندگی را دارد.`};
+}
+const lvl = b => b < 500 ? 1 : b < 2000 ? 2 : 3;
+const rank = (g, b) => ST.CAMP.map(c => ({...c, over: c.b > lvl(b), sc: Math.max(0, Math.round(((c.g[g] || 0) / 5 * .5 + c.ev / 5 * .3 + (c.b <= 2 ? .1 : .05) + (c.t <= 2 ? .1 : .05)) * 100) - (c.b > lvl(b) ? 25 * (c.b - lvl(b)) : 0))})).sort((x, y) => y.sc - x.sc);
+/* ---------- CRM: customer base behind campaign budgets ----------
+   Priority: imported CRM file > active customers in branch sales files > Karaj shelf survey. Only aggregates are kept, never names or phones. */
+const CB = U.filter(u => u.c), CTOT = MON.map((_, i) => sum(CB.map(u => u.c[i])));
+const kpc = L => { let k = 0, c = 0; L.forEach(u => { for (let i = N - 3; i < N; i++) if (u.c[i] > 0 && !u.odd.includes(i)) { k += u.m[i]; c += u.c[i]; } }); return c ? k / c : 0; };
+const CPC0 = kpc(CB);
+function crmOf(L) { // active / inactive customers and cartons per active customer per month
+  const own = L.filter(u => u.c), cpc = kpc(own) || CPC0, C = AD.crm;
+  if (C) { const R = L.length === U.length ? Object.values(C.u) : L.map(u => C.u[u.n]).filter(Boolean); if (R.length) return {src: 'crm', act: sum(R.map(r => r.a)), ina: sum(R.map(r => r.n - r.a)), cpc, t: 'فایل CRM', part: L.length < U.length && R.length < L.length}; }
+  const kj = L.some(u => u.n === 'کرج') ? 448 : 0;
+  if (!own.length) return kj ? {src: 'survey', act: null, ina: kj, cpc, t: 'پرسشگری کرج'} : {src: null, act: null, ina: 0, cpc, t: 'فقط فروش'};
+  return {src: 'sales', act: sum(own.map(u => u.c[N - 1])), ina: sum(own.map(u => Math.max(0, Math.max(...u.c) - u.c[N - 1]))) + kj, cpc, t: 'مشتری فعال در فایل فروش شعبات' + (kj ? ' و پرسشگری کرج' : ''), part: own.length + (kj ? 1 : 0) < L.length};
+}
+/* campaign budget = share of the profit the campaign could return. GK: [customer return, sales uplift] per goal, planning assumptions */
+const GK = {G1: [.75, .05], G2: [.25, .03], G3: [0, 0], G4: [1, .02], G5: [.25, .04]}, r10 = v => Math.floor(v / 10) * 10;
+function costOf(g, L, d) {
+  const H = Math.max(3, d), [kr, ku] = GK[g], q = crmOf(L), base = mons(L, N - 3, N - 1), back = Math.round(q.ina * AD.cfg.ret / 100 * kr);
+  let kb = back * q.cpc * H, ks = base * ku * H, gain = (kb + ks) * TPC * mar(), save = 0;
+  if (g === 'G3') { const r2 = U.filter(u => u.ch === 'r2'), sh = sum(L.filter(u => u.ch === 'r2').map(u => u.tot)) / sum(r2.map(u => u.tot)); gain = save = sum(PD.map(p => p.dg)) / 1e7 / N * sh * .1 * H; }
+  const cap = capM() * d, max = r10(Math.min(gain, cap)), rec = r10(Math.min(gain * .75, cap)), low = r10(Math.min(gain * .5, cap));
+  return {H, q, base, back, kb, ks, gain, save, cap, max, rec, low, up: ku, capped: gain * .75 > cap, ok: rec >= 10};
+}
+const MODE = {how: 'ai', d: 1.5}, MAN = {n: '', msg: '', ch: [2], fam: 'all'};
+const topPlan = () => { const t = AD; if (adDemo) AD = adDemo; try { return plan('G1', 0); } finally { AD = t; } }; // home and "today" always use real records
+
+/* file -> aggregates */
+const dayNo = v => { // comparable day number from a Jalali or Gregorian date, or an Excel serial
+  if (v instanceof Date) return v.getTime() / 864e5;
+  const s = String(v ?? '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim(); if (/^\d{5}(\.\d+)?$/.test(s) && +s > 30000 && +s < 60000) return +s - 25569;
+  const m = s.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/) || s.match(/^(1[34]\d\d)(\d\d)(\d\d)$/); if (!m) return null;
+  const [y, mo, d] = [+m[1], +m[2], +m[3]]; if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  if (y > 1700) return Date.UTC(y, mo - 1, d) / 864e5;
+  const j = (y, m, d) => y * 365.2422 + (m <= 6 ? (m - 1) * 31 : 186 + (m - 7) * 30) + d; return j(y, mo, d) - j(1348, 10, 11);
+};
+const CUQ = U.map(u => [u.n, nq(u.n.replace('استان ', '')).trim()]);
+const unitOf = v => { const t = nq(v ?? '').trim(); const h = CUQ.find(x => x[1] === t) || CUQ.find(x => x[1].length > 3 && (' ' + t + ' ').includes(' ' + x[1] + ' ')); return h ? h[0] : 'سایر'; };
+function crmAgg(rows, map, win) {
+  const C = new Map(); let bad = 0;
+  rows.forEach(r => { const id = String(r[map.id] ?? '').trim(); if (!id) { bad++; return; }
+    const g = (k, f) => map[k] === '' ? null : f(r[map[k]]), x = C.get(id) || {u: 'سایر', d: null, amt: 0, st: null, src: '', n: 0};
+    if (map.city !== '') { const u = unitOf(r[map.city]); if (u !== 'سایر') x.u = u; }
+    const d = g('date', dayNo); if (d != null && (x.d == null || d > x.d)) x.d = d;
+    x.amt += g('amt', num) || 0; const s = g('st', v => String(v ?? '').trim()); if (s) x.st = !/غیر|ریزش|قطع|راکد|ازدست|از دست|inactive|lost|churn/i.test(s); const o = g('src', v => String(v ?? '').trim()); if (o) x.src = o.slice(0, 30); x.n++; C.set(id, x); });
+  const L = [...C.values()], ds = L.map(x => x.d).filter(d => d != null), ref = ds.length ? Math.max(...ds) : null, u = {}, src = {}; let no = 0, lostAmt = 0;
+  L.forEach(x => { const a = x.st != null ? x.st : x.d != null ? ref - x.d <= win : null; if (a == null) no++; const z = u[x.u] = u[x.u] || {n: 0, a: 0}; z.n++; if (a) z.a++; else lostAmt += x.amt; if (x.src) { const s = src[x.src] = src[x.src] || {n: 0, a: 0}; s.n++; if (a) s.a++; } });
+  const am = L.map(x => x.amt).sort((a, b) => b - a), AT = sum(am), S = Object.entries(src).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+  return {n: L.length, a: sum(Object.values(u).map(z => z.a)), u, src: Object.fromEntries(S), top: AT ? sum(am.slice(0, Math.ceil(L.length * .2))) / AT * 100 : null, lost: AT ? lostAmt / AT * 100 : null, bad, no, win, byDate: L.some(x => x.st == null && x.d != null), other: u['سایر']?.n || 0};
+}
+let CF = null;
+const CCOL = [['id', 'کد یا نام مشتری', /کد.*مشتری|مشتری|customer|طرف حساب/i, 1], ['city', 'شهر یا شعبه', /شهر|شعبه|استان|منطقه|city|branch/i], ['date', 'تاریخ آخرین خرید', /تاریخ|آخرین|date|last/i], ['st', 'وضعیت مشتری', /وضعیت|status/i], ['amt', 'مبلغ یا مقدار خرید', /مبلغ|خرید|فروش|ریال|تومان|amount|total/i], ['src', 'منبع آشنایی یا جذب', /منبع|آشنایی|جذب|معرف|source|lead/i]];
+async function crmFile(f) {
+  const O = $('#crOut'), no = t => O.innerHTML = `<div class="warnbox">${I('alert')}<div>${t}</div></div>`;
+  try {
+    let rows; const csv = /\.csv$/i.test(f.name);
+    if (window.XLSX) { const wb = csv ? XLSX.read(await f.text(), {type: 'string', raw: true}) : XLSX.read(await f.arrayBuffer(), {type: 'array', cellDates: true}); rows = wb.SheetNames.map(n => XLSX.utils.sheet_to_json(wb.Sheets[n], {header: 1, defval: ''})).sort((a, b) => b.length - a.length)[0]; }
+    else if (csv) rows = (await f.text()).split(/\r?\n/).map(l => l.split(/[,;\t]/)); else return no('خواندن اکسل به اینترنت نیاز دارد. فایل را با قالب CSV وارد کنید.');
+    const h = rows.findIndex(r => r.filter(c => String(c).trim()).length >= 2); if (h < 0 || rows.length < h + 2) return no('در این فایل ردیف مشتری پیدا نشد.');
+    CF = {name: f.name, head: rows[h].map(String), rows: rows.slice(h + 1).filter(r => r.some(c => String(c).trim()))}; const used = [];
+    O.innerHTML = `<h3 style="margin-top:16px">ستون‌ها را تأیید کنید</h3><p class="sub">${esc(f.name)} · ${fa(CF.rows.length)} ردیف</p><div class="two">${CCOL.map(([k, n, re, rq]) => { let g = CF.head.findIndex((x, i) => !used.includes(i) && re.test(x)); if (g >= 0) used.push(g); return `<div class="fld"><label for="cc_${k}">${n}${rq ? '' : ' <span class="mute">اختیاری</span>'}</label><select class="inp" id="cc_${k}" data-cc="${k}"><option value="">—</option>${CF.head.map((x, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>${esc(x || 'ستون ' + fa(i + 1))}</option>`).join('')}</select></div>`; }).join('')}</div><div class="fld"><label for="ccW">مشتری بعد از چند روز بدون خرید، غیرفعال است؟</label><select class="inp" id="ccW">${[30, 45, 60, 90].map(d => `<option value="${d}" ${d === 60 ? 'selected' : ''}>${fa(d)} روز</option>`).join('')}</select></div><div id="ccP"></div>`;
+    crmPrev();
+  } catch (e) { no('خواندن فایل ممکن نشد: ' + esc(e.message || e)); }
+}
+function crmPrev() {
+  const m = {}; $$('[data-cc]').forEach(s => m[s.dataset.cc] = s.value === '' ? '' : +s.value); const P0 = $('#ccP'); CF.agg = null;
+  if (m.id === '' || (m.date === '' && m.st === '')) { P0.innerHTML = '<p class="note">ستون مشتری و یکی از دو ستون «تاریخ آخرین خرید» یا «وضعیت» لازم است.</p>'; return; }
+  const g = crmAgg(CF.rows, m, +$('#ccW').value); if (!g.n || g.no === g.n) { P0.innerHTML = '<p class="note">از ستون‌های انتخابی، وضعیت هیچ مشتری‌ای خوانده نشد. ستون یا قالب تاریخ را بررسی کنید.</p>'; return; }
+  CF.agg = g; P0.innerHTML = `<div class="stats">${kv('مشتری یکتا', fa(g.n))}${kv('فعال', fa(g.a))}${kv('غیرفعال', fa(g.n - g.a))}</div>${g.other ? `<p class="note">${fa(g.other)} مشتری به هیچ واحد فروشی وصل نشد و در «سایر» می‌ماند.</p>` : ''}${g.no ? `<p class="note">${fa(g.no)} مشتری تاریخ یا وضعیت خوانا نداشت و غیرفعال حساب شد.</p>` : ''}${g.bad ? `<p class="note">${fa(g.bad)} ردیف بدون کد مشتری کنار رفت.</p>` : ''}<button class="cta brand" id="ccSave" style="width:100%">ثبت داده CRM</button>`;
+}
+function crmUI() {
+  const C = AD.crm, q = crmOf(U), dc = CB.map(u => ({n: u.n, d: u.c[N - 1] - Math.max(...u.c), v: u.c[N - 1], pk: Math.max(...u.c)})).filter(x => x.d < 0).sort((a, b) => a.d - b.d);
+  $('#crBar').innerHTML = `<div class="row" style="justify-content:space-between"><span class="status ${C ? 'live' : ''}"><i></i>${C ? `CRM${adDemo ? ' نمونه' : ''}: ${esc(C.at)}` : 'فایل CRM هنوز وارد نشده'}</span><button class="link" data-bt="crm" style="color:var(--brand)">${C ? 'مشتریان' : 'ورود فایل CRM'} ←</button></div><div class="rgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="rg"><div class="l">مشتری فعال</div><div class="v num">${fa(q.act)}</div></div><div class="rg"><div class="l">قابل بازگشت</div><div class="v num">${fa(q.ina)}</div></div><div class="rg"><div class="l">خرید ماهانه هر مشتری</div><div class="v num">${fa(q.cpc, 1)} کارتن</div></div></div><p style="font-size:12px;opacity:.7;margin:8px 0 0">${C ? 'خرید هر مشتری از فایل فروش شعبات حساب شده است.' : `از فایل فروش ${fa(CB.length)} شعبه و پرسشگری کرج؛ تهران و نمایندگی‌ها داده مشتری ندارند.`}</p>`;
+  $('#crFile').innerHTML = C ? `<div class="stats">${kv('مشتری یکتا', fa(C.n))}${kv('فعال', pc(C.a / C.n * 100, 0))}${C.top == null ? '' : kv('سهم ۲۰٪ مشتری برتر', pc(C.top, 0), 'از خرید')}${C.lost == null ? '' : kv('سهم غیرفعال‌ها', pc(C.lost, 0), 'از خرید گذشته')}</div><h3 style="margin:14px 0 8px">مشتری غیرفعال در هر واحد</h3><div class="bars">${(L => bars(L.map(([n, z]) => ({n, v: z.n - z.a, c: css('--c1'), l: `${fa(z.n - z.a)} از ${fa(z.n)}`})), Math.max(1, L[0][1].n - L[0][1].a)))(Object.entries(C.u).sort((a, b) => (b[1].n - b[1].a) - (a[1].n - a[1].a)).slice(0, 8))}</div>${Object.keys(C.src).length ? `<h3 style="margin:16px 0 8px">مشتری از کجا آمده؟</h3><div class="bars">${bars(Object.entries(C.src).map(([n, z]) => ({n, v: z.n, c: css('--c2'), l: `${fa(z.n)} · ${pc(z.a / z.n * 100, 0)} فعال`})), Math.max(...Object.values(C.src).map(z => z.n)))}</div>` : ''}<p class="note">${C.byDate ? `غیرفعال یعنی بیش از ${fa(C.win)} روز بدون خرید، نسبت به آخرین تاریخ فایل. ` : ''}فایل: ${esc(C.f)}</p>${adDemo ? '' : '<button class="link" id="crDel">حذف داده CRM</button>'}` : `<p style="font-size:14px;margin:0">هنوز فایلی وارد نشده است. تا آن زمان، بودجه کمپین‌ها با مشتری فعال شعبات و فروش حساب می‌شود.</p>`;
+  line($('#crLine'), [{n: 'مشتری فعال', c: css('--c4'), d: CTOT, area: true}], {labels: MON, h: 180});
+  $('#crDrop').innerHTML = dc.length ? bars(dc.slice(0, 8).map(x => ({n: x.n, v: -x.d, c: css('--c1'), l: `−${fa(-x.d)}`})), -dc[0].d) : '<p class="mute">هیچ شعبه‌ای از بهترین ماه خود پایین‌تر نیست.</p>';
+}
+
+function plan(g, b, r = 'auto', name, d = 1.5) { // b = 0: use the suggested budget
+  const R = rank(g, b || capM() * d), c = R.find(x => x.n === name) || R[0], bc = c.n === 'بازگشت به قفسه', reg = r === 'auto' ? regionFor(bc ? 'G4' : g) : {L: inR(r), why: 'منطقه انتخابی شما'};
+  const nb = costOf(bc ? 'G4' : g, reg.L, d); b = b || nb.rec;
+  return {R, c, reg, nb, d, b, g, r: r === 'auto' ? (reg.L.length === 1 ? 'u:' + reg.L[0].n : 'l:' + reg.L.map(u => u.n).join('|')) : r, ...prodFor(c.n), ...backOf(b, nb)};
+}
+const backOf = (b, nb) => { const need = b / (TPC * mar()); return {need, lift: nb.base ? need / (nb.base * nb.H) * 100 : Infinity}; };
+function prodFor(n, fam) {
+  const f = fam && fam !== 'all' ? p => p.f === fam : PF[n] || (p => p.roles.includes('قهرمان') && !(p.disc >= 50)), cheap = n === 'برند اقتصادی' || n === 'جایزه هوشمند', all = P.filter(f);
+  return {prods: all.filter(p => !p.gap && p.m[N - 1] > 0 && (cheap || !(p.disc >= 50))).slice(0, 3), gap: all.filter(p => p.gap && p.tot > 5000).slice(0, 3)};
+}
+const meter = (l, v, c) => `<div class="score" style="margin-top:6px"><span style="width:6.5em">${l}</span><span class="t"><i style="width:${v / 5 * 100}%;background:${css(c)}"></i></span>${fa(v)} از ۵</div>`;
+const kv = (l, v, s = '') => `<div class="stat"><div class="l">${l}</div><div class="v num" style="font-size:15.5px">${v}</div>${s ? `<div class="l">${s}</div>` : ''}</div>`;
+const act = (s, ic, t, p, at) => `<button class="al s-${s}" ${at}><div class="ic">${I(ic)}</div><div><b>${esc(t)}</b><p>${esc(p)}</p></div></button>`;
+const dName = d => d === 1.5 ? '۶ هفته' : fa(d) + ' ماه';
+/* why this budget: every step visible */
+function budWhy(nb, g) {
+  const q = nb.q, st = (t, v) => `<div class="step"><span>${t}</span><b class="num">${v}</b></div>`;
+  const rows = g === 'G3' && nb.save ? st('کاهش ۱۰٪ جایزه کالایی این منطقه، در ۳ ماه', mt(nb.save)) : `${st(`مشتری غیرفعال<br><span class="mute">منبع: ${q.t}${q.part ? '؛ بخشی از منطقه' : ''}</span>`, q.ina ? fa(q.ina) : 'داده ندارد')}${nb.back ? st('مشتری که احتمالاً برمی‌گردد (فرض)', fa(nb.back)) + st(`خرید آن‌ها در ${fa(nb.H)} ماه، ماهی ${fa(q.cpc, 1)} کارتن`, fa(nb.kb) + ' کارتن') : ''}${st(`${pc(nb.up * 100, 0)} رشد فروش فعلی منطقه (فرض)`, fa(nb.ks) + ' کارتن')}${st(`سود این فروش، با فرض سود ${pc(AD.cfg.mar, 0)}`, mt(nb.gain))}`;
+  return `<div class="card"><h3>این بودجه چطور حساب شد؟</h3><p class="sub">پیشنهاد = ۷۵٪ سودی که کمپین می‌تواند برگرداند، زیر سقف ماهانه شما</p><div class="ladder">${rows}</div>${nb.capped ? `<p class="note">سقف تبلیغات شما (${pc(AD.cfg.pct)} فروش) این عدد را محدود کرده است.</p>` : ''}</div>`;
+}
+const budBox = (nb, b) => `<div class="card"><h3>چقدر هزینه کنیم؟</h3><div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${kv('محتاطانه', mt(nb.low))}${kv('پیشنهادی', mt(nb.rec))}${kv('حداکثر', mt(nb.max))}</div>${plB ? (b > nb.max ? `<div class="warnbox">${I('alert')}<div><b>${mt(b)} زیاد است.</b> با این فرض‌ها، بیشتر از ${mt(nb.max)} برنمی‌گردد. بودجه را کم یا منطقه را بزرگ‌تر کنید.</div></div>` : b < nb.low ? `<div class="warnbox">${I('alert')}<div><b>${mt(b)} کم است.</b> برای این تعداد مشتری، از ${mt(nb.low)} شروع کنید یا منطقه را کوچک‌تر بگیرید.</div></div>` : `<div class="warnbox okbox">${I('check')}<div><b>${mt(b)} مناسب است</b> و در بازه پیشنهادی قرار دارد.</div></div>`) : ''}</div>`;
+
+function planUI() {
+  const man = MODE.how === 'man', d = MODE.d; let x;
+  $$('#plHow button').forEach(b => { b.classList.toggle('on', b.dataset.how === MODE.how); b.setAttribute('aria-pressed', b.dataset.how === MODE.how); }); $('#plMan').hidden = !man; $('#plAuto').hidden = man;
+  $('#plGoal').innerHTML = GOALS.map(([k, n]) => `<button type="button" class="chip ${plG === k ? 'on' : ''}" aria-pressed="${plG === k}" data-pg="${k}">${n}</button>`).join('');
+  $('#mnCh').innerHTML = ACH.map((n, k) => `<button type="button" class="chip ${MAN.ch.includes(k) ? 'on' : ''}" aria-pressed="${MAN.ch.includes(k)}" data-mch="${k}">${n}</button>`).join('');
+  $('#plMo').textContent = pc(AD.cfg.mar, 0); $('#plTo').textContent = pc(AD.cfg.ret, 0); $('#plBo').textContent = plB ? mt(plB) : '';
+  if (man) { const reg = plR === 'auto' ? regionFor(plG) : {L: inR(plR), why: ''}, nb = costOf(plG, reg.L, d), b = plB || nb.rec, S = MAN.ch.length ? MAN.ch : [2], w = S.includes(7) && S.length > 1 ? S.filter(k => k !== 7) : S;
+    x = {c: {n: MAN.n || 'کمپین شما', e: GOALS.find(z => z[0] === plG)[1]}, reg, nb, b, mix: w[0] === 7 ? [[7, 100]] : [...w.map(k => [k, 85 / w.length]), [7, 15]], r: plR === 'auto' ? (reg.L.length === 1 ? 'u:' + reg.L[0].n : 'l:' + reg.L.map(u => u.n).join('|')) : plR, ...prodFor('', MAN.fam), ...backOf(b, nb)};
+  } else { x = plan(plG, plB, plR, plPick, d); x.mix = MIX[x.c.n] || [[2, 80], [7, 20]]; }
+  const c = x.c, nb = x.nb, b = x.b, gE = !man && c.n === 'بازگشت به قفسه' ? 'G4' : plG;
+  if (!nb.ok && !plB) { $('#plOut').innerHTML = `<div class="card"><h3>برای این منطقه بودجه‌ای پیشنهاد نمی‌شود</h3><p style="font-size:14px;margin:6px 0 0">${plG === 'G3' ? 'داده تخفیف فقط برای شعبات شمال و شمال‌غرب موجود است. یکی از آن‌ها را انتخاب کنید.' : 'فروش یا مشتری ثبت‌شده کافی نیست. منطقه بزرگ‌تری انتخاب کنید یا فایل CRM را وارد کنید.'}</p></div>`; return; }
+  const w = [['آماده‌سازی', c.pre || 'پیام، طراحی و موجودی محصول', 10], ['اجرای آزمایشی', 'بخشی از منطقه؛ اندازه‌گیری مشتری و کارتن', 20], ['اجرای کامل', 'فقط اگر آزمایش خوب بود', 60], ['سنجش و تصمیم', 'مقایسه با بقیه شرکت؛ ادامه یا توقف', 10]];
+  $('#plOut').innerHTML = `<div class="result"><div class="row" style="justify-content:space-between"><span class="status live"><i></i>${man ? 'کمپین شما' : 'پیشنهاد ره‌نگاشت'}${adDemo ? ' · داده نمونه' : ''}</span>${man ? '' : `<b>امتیاز ${fa(c.sc)} از ۱۰۰</b>`}</div>
+    <h2 style="margin:12px 0 2px;font-size:23px">${esc(c.n)}</h2><p style="margin:0;opacity:.8;font-size:14px">${esc(c.e)}</p>
+    <div class="rgrid"><div class="rg"><div class="l">${plB ? 'بودجه شما' : 'بودجه پیشنهادی'}، ${dName(d)}</div><div class="v">${mt(b)}</div></div><div class="rg"><div class="l">کجا</div><div class="v">${esc(rName(x.r))}</div></div><div class="rg"><div class="l">فروش اضافه لازم</div><div class="v num">${fa(x.need)} کارتن</div></div><div class="rg"><div class="l">یعنی رشد منطقه در ${fa(nb.H)} ماه</div><div class="v num">${isFinite(x.lift) ? pc(x.lift, x.lift < 10 ? 1 : 0) : '—'}</div></div></div>
+    <p style="font-size:12.5px;opacity:.75;margin:10px 0 0">${plG === 'G3' ? 'بودجه این هدف از کاهش جایزه کالایی تأمین می‌شود. ' : ''}این مقدار فروش فقط هزینه را برمی‌گرداند؛ پیش‌بینی نتیجه نیست.</p></div>
+  ${budBox(nb, b)}${budWhy(nb, gE)}
+  ${man ? '' : `<div class="card"><h3>چرا این کمپین؟</h3><ul class="tight">${c.why.map(t => `<li>${esc(t)}</li>`).join('')}<li>منطقه: ${esc(x.reg.why)}</li></ul>${c.n === 'بازگشت به قفسه' && !x.reg.L.some(u => u.n === 'کرج') ? `<div class="warnbox">${I('alert')}<div>شواهد این کمپین از کرج است. در منطقه شما اول کوچک آزمایش شود.</div></div>` : ''}${meter('اثر بر فروش', c.g.G1, '--c4')}${meter('اثر بر برند', c.g.G2, '--c5')}<p class="note">پیام: ${esc(c.msg)}</p></div>`}
+  <div class="card"><h3>با کدام محصول؟</h3><p class="sub">پرفروش‌های متناسب، بدون وقفه فروش و بدون تخفیف سنگین</p>${x.prods.length ? prow(x.prods, p => ({v: p.tot, c: css(famOf(p.f)?.c || '--c6'), l: `${fa(p.tot)} <small>کارتن</small>`})) : '<p class="mute" style="font-size:13.5px">محصول مناسبی پیدا نشد.</p>'}${x.gap.length ? `<div class="warnbox">${I('alert')}<div>اول تأمین را حل کنید: ${x.gap.map(p => esc(p.n)).join('، ')} در این هفت ماه وقفه فروش داشته‌اند.</div></div>` : ''}</div>
+  <div class="card"><h3>بودجه کجا خرج شود؟</h3><p class="sub">${man ? 'تقسیم مساوی بین کانال‌های شما؛ ۱۵٪ برای محتوا و سنجش' : 'تقسیم پیشنهادی ره‌نگاشت'}</p><div class="bars">${bars(x.mix.map(([k, v]) => ({n: ACH[k], v, c: css(ACC[k]), l: mt(Math.round(b * v / 100))})), Math.max(...x.mix.map(m => m[1])))}</div></div>
+  <div class="card"><h3>برنامه اجرا در ${dName(d)}</h3><div class="ladder">${w.map(([t, e, q]) => `<div class="step"><span><b>${t}</b><br><span class="mute">${esc(e)}</span></span><b class="num">${mt(Math.round(b * q / 100))}</b></div>`).join('')}</div>${c.kpi ? `<p class="note"><b>شاخص موفقیت:</b> ${esc(c.kpi)}</p>` : ''}</div>
+  <div class="card"><div class="two"><div class="fld"><label for="plS">ماه شروع</label><select class="inp" id="plS">${YM.map((m, i) => `<option value="${i}" ${i === MODE.s ? 'selected' : ''}>${m}</option>`).join('')}</select></div><div class="fld" style="align-content:end"><button class="cta brand" id="plAdd">ثبت کمپین</button></div></div><p class="note" id="plMsg" role="status" style="margin:0">پس از ثبت، هزینه و اثرش در «بودجه» و «اثر» دنبال می‌شود.</p></div>
+  ${man ? '' : `<div class="card"><h3>گزینه‌های دیگر</h3><div style="display:grid;gap:8px;margin-top:10px">${x.R.filter(q => q.n !== c.n).slice(0, 3).map(q => `<button class="camp" data-pick="${esc(q.n)}"><span class="cs" style="background:var(--c6)">${fa(q.sc)}</span><span><b>${esc(q.n)}</b><span>${esc(q.e)}</span></span>${I('chev', 'color:var(--mute)')}</button>`).join('')}</div></div>`}`;
+}
+function campsUI() {
+  $('#myCamps').innerHTML = AD.camps.length ? AD.camps.map(c => { const m = impact(c); return `<div class="unit"><span class="badge ${m.wait ? 'b-wait' : 'b-ok'}">${YM[c.s]}</span><span><b>${esc(c.n)}</b>${c.man ? ' <span class="tag">دستی</span>' : ''}<br><span class="mute" style="font-size:12px">${esc(rName(c.r))} · خرج‌شده ${mt(m.cost)} از ${mt(c.bud)}</span></span>${adDemo ? '<span class="tag warn">نمونه</span>' : `<button class="link" data-cadel="${c.id}">حذف</button>`}</div>`; }).join('') : '<p class="mute" style="font-size:13.5px;margin:0">هنوز کمپینی ثبت نشده است.</p>';
+}
+
+function budUI() {
+  const cap = capM(), spent = MON.map((_, i) => sum(AD.exp.filter(x => x.i === i).map(x => x.a))), T = sum(AD.exp.map(x => x.a)), sal = MT.map(k => k * TPC), inS = sum(spent), act = spent.map((v, i) => v ? i : -1).filter(i => i >= 0);
+  const gift = sum(PD.map(p => p.dg)) / 1e7, gm = gift / N; // rial -> million toman
+  $('#bgP').value = AD.cfg.pct;
+  $('#bgOut').innerHTML = `<div class="stats">${kv('سهم از فروش', pc(AD.cfg.pct))}${kv('بودجه ماهانه', mt(cap))}${kv('فروش اضافه لازم', fa(cap / (TPC * mar())) + ' کارتن', 'در ماه، برای برگشت هزینه')}</div>
+    <p class="note">پایه: برآورد فروش یک ماه، ${fa(Math.round(FCAST / 1000) * 1000)} کارتن یا حدود ${mt(SALEM)}، با میانگین قیمت شعباتی که ریال داده‌اند. درصد، تصمیم شماست؛ ۱٪ فقط نقطه شروع است.</p>
+    <div class="warnbox okbox">${I('coin')}<div><b>از کجا تأمین شود؟</b><br>شعبات شمال ماهانه حدود ${mt(gm)} جایزه کالایی می‌دهند. انتقال ۱۰٪ آن، ${mt(gm * .1)} بودجه تبلیغات می‌سازد، بدون هزینه تازه.</div></div>`;
+  $('#bgSum').innerHTML = T ? `<div class="stats">${kv('کل هزینه ثبت‌شده', mt(T))}${kv('سهم از فروش', act.length ? pc(sum(act.map(i => spent[i])) / sum(act.map(i => sal[i])) * 100, 2) : '—', 'ماه‌های دارای هزینه')}${kv('ماه بالای سقف', fa(spent.filter((v, i) => v > sal[i] * AD.cfg.pct / 100).length))}</div>` : `<p style="font-size:14px;margin:0 0 12px">هنوز هزینه‌ای ثبت نشده است. این عدد در فایل‌های فروش بنیس نیست و باید از واحد مالی یا بازاریابی وارد شود.</p>${adDemo ? '' : '<button class="cta alt" data-addemo>دیدن با داده نمونه</button>'}`;
+  $('#bgTrend').hidden = $('#bgWhere').hidden = !T;
+  const mx = Math.max(...spent, 1), ms = Math.max(...MT);
+  $('#bgHm').innerHTML = `<div class="adm"><span></span><b>هزینه</b><b>فروش</b><b>سهم</b>${MON.map((m, i) => `<span>${m}</span><span class="t"><i style="width:${spent[i] / mx * 100}%;background:var(--c1)"></i><em class="num">${spent[i] ? fa(spent[i]) : '—'}</em></span><span class="t"><i style="width:${MT[i] / ms * 100}%;background:var(--c4)"></i><em class="num">${short(MT[i])}</em></span><b class="num" ${spent[i] > sal[i] * AD.cfg.pct / 100 ? 'style="color:var(--red)"' : ''}>${spent[i] ? pc(spent[i] / sal[i] * 100, 2) : '—'}</b>`).join('')}</div><p class="note">هزینه به میلیون تومان، فروش به کارتن. همراه شدن این دو، به‌تنهایی اثر تبلیغ را ثابت نمی‌کند.</p>`;
+  const by = (L, f) => L.map(x => ({...x, v: sum(AD.exp.filter(f(x)).map(e => e.a))})).filter(x => x.v).sort((a, b) => b.v - a.v), B = L => bars(L.map(x => ({...x, l: `${fa(x.v)} · ${pc(x.v / T * 100, 0)}`})), L[0]?.v || 1);
+  if (T) { $('#bgCh').innerHTML = B(by(ACH.map((n, k) => ({n, k, c: css(ACC[k])})), x => e => e.ch === x.k)); $('#bgCa').innerHTML = B(by([...AD.camps.map(c => ({n: c.n, k: c.id, c: css('--c2')})), {n: 'بدون کمپین', k: 0, c: css('--c6')}], x => e => e.c === x.k)); }
+  $('#exK').innerHTML = `<option value="0">بدون کمپین</option>` + AD.camps.map(c => `<option value="${c.id}">${esc(c.n)} · ${esc(rName(c.r))}</option>`).join('');
+  $('#exList').innerHTML = [...AD.exp].sort((a, b) => b.i - a.i || b.id - a.id).map(x => `<div class="unit"><span class="badge b-ok">${YM[x.i]}</span><span><b class="num">${mt(x.a)}</b><br><span class="mute" style="font-size:12px">${ACH[x.ch]} · ${esc(AD.camps.find(c => c.id === x.c)?.n || 'بدون کمپین')}</span></span>${adDemo ? '' : `<button class="link" data-exdel="${x.id}">حذف</button>`}</div>`).join('');
+}
+
+function impUI() {
+  $('#imList').innerHTML = AD.camps.length ? AD.camps.map(c => { const m = impact(c), per = c.s === c.e ? YM[c.s] : YM[c.s] + ' تا ' + YM[c.e]; return `<div class="card"><div class="hd"><div><h3>${esc(c.n)}</h3><p class="sub" style="margin:0">${esc(rName(c.r))} · ${per}</p></div>${adDemo ? '<span class="tag warn">نمونه</span>' : `<button class="link" data-cadel="${c.id}">حذف</button>`}</div>
+    <div class="score" style="margin-top:10px"><span>هزینه</span><span class="t"><i style="width:${Math.min(100, m.cost / c.bud * 100)}%;background:${m.cost > c.bud ? css('--red') : css('--c4')}"></i></span>${mt(m.cost)} از ${mt(c.bud)}</div>
+    ${m.wait ? `<div class="warnbox okbox">${I('bell')}<div>${m.wait}</div></div>` : `<div class="stats">${kv('رشد منطقه', sgn(m.up * 100), 'نسبت به پیش از کمپین')}${m.ref == null ? '' : kv('رشد بقیه شرکت', sgn(m.ref * 100))}${m.ref == null ? '' : kv('اختلاف', (m.extra >= 0 ? '+' : '−') + fa(Math.abs(m.extra)) + ' کارتن')}${m.ref == null || m.net <= 0 ? '' : kv('سود برآوردی', mt(m.gain), `با فرض سود ${pc(AD.cfg.mar, 0)}`)}</div><div class="al s-${m.v[0]}" style="cursor:default"><div class="ic">${I(m.v[0] === 'opp' ? 'check' : m.v[0] === 'crit' ? 'alert' : 'target')}</div><div><b>${m.v[1]}</b><p>${m.v[2]}${m.part ? ' کمپین هنوز ادامه دارد.' : ''}</p></div></div>`}</div>`; }).join('')
+    : `<div class="card wide"><h3>هنوز کمپینی ثبت نشده است</h3><p class="sub">از «کمپین» یک پیشنهاد بگیرید و در برنامه ثبت کنید. برای کمپین‌های گذشته هم ماه شروع را عقب ببرید تا اثرشان روی فروش واقعی حساب شود.</p><div class="row"><button class="cta brand" data-bt="plan">ساخت کمپین</button>${adDemo ? '' : '<button class="cta alt" data-addemo>دیدن با داده نمونه</button>'}</div></div>`;
+  $('#bmOut').innerHTML = BMK.map(([k, n, v0, un]) => { const L = AD.bm.filter(b => b.k === k).sort((a, b) => a.i - b.i), z = L[L.length - 1], d = z ? z.v - v0 : 0; return `<div class="unit" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${n}</b><br><span class="mute" style="font-size:12px">پایه ${fa(v0, 1)}${un}${z ? ` · آخرین پایش: ${YM[z.i]}` : ' · پایش تازه‌ای ثبت نشده'}</span></span><span style="text-align:end"><b class="num">${fa(z ? z.v : v0, 1)}${un}</b>${z ? `<br><span class="pill ${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${fa(Math.abs(d), 1)}</span>` : ''}${z && !adDemo ? ` <button class="link" data-bmdel="${k}">حذف</button>` : ''}</span></div>`; }).join('');
+}
+
+/* one-glance monitor */
+function watch() {
+  const A = [], O = [], T = sum(AD.exp.map(x => x.a)), g = P.filter(p => p.gap && p.abc === 'A'), over = MON.map((_, i) => i).filter(i => sum(AD.exp.filter(x => x.i === i).map(x => x.a)) > MT[i] * TPC * AD.cfg.pct / 100);
+  if (!T) A.push(['imp', 'coin', 'هزینه تبلیغات ثبت نشده است', 'تا هزینه وارد نشود، نمی‌شود گفت پول کجا رفته و چه برگردانده است.', 'data-bt="bud"']);
+  over.length ? A.push(['crit', 'coin', `هزینه ${over.map(i => MON[i]).join('، ')} از سقف گذشته`, `سقف شما ${pc(AD.cfg.pct)} فروش هر ماه است.`, 'data-bt="bud"']) : T && O.push('هزینه ماهانه تبلیغات زیر سقف است');
+  AD.camps.forEach(c => { const m = impact(c); if (m.cost > c.bud) A.push(['crit', 'alert', `«${c.n}» از بودجه گذشته`, `${mt(m.cost)} خرج شده؛ مصوب ${mt(c.bud)}.`, 'data-bt="imp"']); if (m.v && (m.v[0] === 'crit' || m.v[0] === 'imp' && m.cost)) A.push([m.v[0], 'target', `«${c.n}»: ${m.v[1]}`, m.v[2], 'data-bt="imp"']); else if (m.v && m.v[0] === 'opp') O.push(`«${c.n}» هزینه‌اش را برگردانده است (برآورد)`); });
+  const un = sum(AD.exp.filter(x => !x.c).map(x => x.a)); if (T && un / T > .3) A.push(['imp', 'tag', `${pc(un / T * 100, 0)} هزینه به هیچ کمپینی وصل نیست`, 'اثر این بخش قابل سنجش نیست؛ هزینه‌ها را به کمپین وصل کنید.', 'data-bt="bud"']);
+  A.push(['imp', 'tag', `جایزه کالایی، ${pc(GIFTS, 0)} کل تخفیف شمال است`, 'بخشی از آن می‌تواند به تبلیغ قابل سنجش تبدیل شود.', 'data-bt="bud"']);
+  if (g.length) A.push(['imp', 'box', `${fa(g.length)} کالای کلاس A وقفه فروش داشته`, `پیش از تبلیغ، تأمین ${g.slice(0, 2).map(p => p.n).join(' و ')} را قطعی کنید.`, 'data-go="prod"']);
+  A.push(['info', 'star', `بنیس در ${pc(bn[1])} فروشگاه‌های کرج هست`, `رتبه ${fa(BRS.indexOf(bn) + 1)} از ${fa(BRS.length)} برند؛ جزئیات در «جایگاه».`, 'data-bt="pos"']);
+  if (mehrUp > 0) O.push(`فروش مهر ${pc(mehrUp, 0)} بالاتر از میانگین شش ماه قبل است`);
+  const lo = U.filter(u => u.tot > 15000 && u.mom != null && u.mom < 0); O.push(`${fa(U.filter(u => u.tot > 15000 && u.mom >= 0).length)} واحد بزرگ در مهر بالاتر از میانگین خود فروخته‌اند`);
+  if (lo.length) A.push(['imp', 'down', `فروش مهر ${fa(lo.length)} واحد بزرگ زیر میانگین خودشان است`, lo.map(u => `${u.n} (${sgn(u.mom)})`).join('، '), 'data-go="sales"']);
+  const o = {crit: 0, imp: 1, opp: 2, info: 3}; return {A: A.sort((a, b) => o[a[0]] - o[b[0]]), O};
+}
+function nowUI() {
+  const x = topPlan(), w = watch();
+  $('#nowCamp').innerHTML = `<div class="result"><span class="status live"><i></i>هدف: افزایش فروش</span><h2 style="margin:12px 0 2px;font-size:23px">${esc(x.c.n)}</h2><p style="margin:0;font-size:14px;opacity:.85">${esc(x.c.why[0])}</p><div class="rgrid"><div class="rg"><div class="l">بودجه پیشنهادی</div><div class="v">${mt(x.b)}</div></div><div class="rg"><div class="l">منطقه</div><div class="v">${esc(rName(x.r))}</div></div></div><p style="font-size:12.5px;opacity:.75;margin:10px 0 0">بر پایه ${fa(x.nb.q.ina)} مشتری غیرفعال (${x.nb.q.t}) و فروش منطقه؛ محدوده مناسب ${mt(x.nb.low)} تا ${mt(x.nb.max)}.</p><div class="row" style="margin-top:12px"><button class="cta brand" data-openplan>برنامه کامل کمپین</button></div></div>`;
+  $('#nowAct').innerHTML = w.A.map(a => act(...a)).join('');
+  $('#nowOk').innerHTML = w.O.map(t => `<div class="unit" style="grid-template-columns:auto minmax(0,1fr)">${I('check', 'color:var(--green)')}<span>${esc(t)}</span></div>`).join('');
+  $('#homeAds').innerHTML = `<div class="card"><div class="hd"><div><h3>${esc(x.c.n)}</h3><p class="sub">${mt(x.b)} · ${esc(rName(x.r))}</p></div><button class="link" data-go="brand">بخش برند ←</button></div><p style="margin:0 0 12px;font-size:14px">${esc(x.c.why[0])}</p><div class="row"><button class="cta brand" data-openplan>برنامه کمپین</button><button class="cta alt" data-gobud>بودجه تبلیغات</button></div></div>`;
+}
+let brT = 'now';
+const BT = {b: [['now', 'امروز'], ['plan', 'کمپین‌ها'], ['bud', 'بودجه'], ['imp', 'اثر'], ['pos', 'جایگاه برند']], m: [['crm', 'مشتریان و CRM'], ['mkt', 'بازار و برنامه']]};
+function btab(t) {
+  brT = t; const m = BT.m.some(x => x[0] === t) ? 'm' : 'b';
+  $$('#brMain button').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.setAttribute('aria-pressed', b.dataset.m === m); });
+  $('#brSeg').innerHTML = BT[m].map(([k, n]) => `<button class="chip ${k === t ? 'on' : ''}" aria-pressed="${k === t}" data-b="${k}">${n}</button>`).join('');
+  [...BT.b, ...BT.m].forEach(([k]) => $('#b-' + k).hidden = k !== t);
+  $$('#b-' + t + ' .ch').forEach(c => c._draw && c._draw());
+}
+function adAll() {
+  $('#adDemo').innerHTML = adDemo ? `<div class="warnbox pad" style="margin:12px 16px 0">${I('alert')}<div><b>داده نمونه:</b> هزینه‌ها، کمپین‌ها، CRM و پایش برند ساختگی‌اند. فقط اعداد فروش واقعی است.<br><button class="link" id="adExit" style="min-height:36px">خروج از نمونه</button></div></div>` : window.ADS.locked ? `<div class="warnbox" style="margin:12px 16px 0">${I('alert')}<div>هزینه‌های قبلی با رمز دیگری ذخیره شده‌اند و باز نشدند.<br><button class="link" id="adClear">پاک کردن هزینه‌های قبلی</button></div></div>` : '';
+  nowUI(); planUI(); campsUI(); crmUI(); budUI(); impUI();
+}
+const opt = L => L.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join('');
+$('#plR').innerHTML = opt([['auto', 'پیشنهاد ره‌نگاشت'], ['all', 'کل شرکت'], ...Object.keys(CH).map(k => ['c:' + k, CH[k].n]), ...U.map(u => ['u:' + u.n, u.n])]);
+$('#exI').innerHTML = $('#bmI').innerHTML = opt(YM.map((m, i) => [i, m])); $('#exI').value = $('#bmI').value = 9;
+$('#exC').innerHTML = opt(ACH.map((n, i) => [i, n])); $('#bmK').innerHTML = opt(BMK.map(b => [b[0], b[1]]));
+MODE.s = Math.max(0, Math.min(11, (+new Intl.DateTimeFormat('en-u-ca-persian', {month: 'numeric'}).format(new Date()).replace(/\D/g, '') || 10) - 1)); $('#exI').value = $('#bmI').value = MODE.s;
+$('#mnF').innerHTML = opt([['all', 'پیشنهاد ره‌نگاشت'], ...FAM.map(f => [f.k, f.n])]); $('#plM').value = AD.cfg.mar; $('#plT').value = AD.cfg.ret;
+const planReset = () => { plG = 'G1'; plR = 'auto'; plPick = null; plB = 0; MODE.how = 'ai'; MODE.d = 1.5; $('#plB').value = ''; $('#plR').value = 'auto'; $('#plD').value = '1.5'; planUI(); };
+$('#brMain').addEventListener('click', e => { const b = e.target.closest('button'); if (b) btab(BT[b.dataset.m][0][0]); });
+$('#brSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) btab(b.dataset.b); });
+$('#plB').addEventListener('input', e => { plB = Math.min(num(e.target.value), 1e6); plPick = null; planUI(); });
+$('#plB').addEventListener('blur', e => { e.target.value = plB ? fa(plB) : ''; });
+$('#plD').addEventListener('change', e => { MODE.d = +e.target.value; planUI(); });
+$('#mnN').addEventListener('input', e => { MAN.n = e.target.value.trim(); planUI(); });
+$('#mnF').addEventListener('change', e => { MAN.fam = e.target.value; planUI(); });
+$('#crIn').addEventListener('change', e => { const f = e.target.files[0]; if (f) crmFile(f); e.target.value = ''; });
+$('#crOut').addEventListener('change', crmPrev);
+$('#plR').addEventListener('change', e => { plR = e.target.value; planUI(); });
+const cfgSet = (k, v) => { AD.cfg[k] = v; nowUI(); planUI(); crmUI(); budUI(); impUI(); };
+const cfgKeep = () => { if (!adDemo && !window.ADS.locked) window.ADS.save(AD).catch(() => {}); };
+$('#plM').addEventListener('input', e => cfgSet('mar', +e.target.value)); $('#plT').addEventListener('input', e => cfgSet('ret', +e.target.value)); $('#bgP').addEventListener('input', e => cfgSet('pct', +e.target.value));
+['#plM', '#plT', '#bgP'].forEach(s => $(s).addEventListener('change', cfgKeep));
+$('#exForm').addEventListener('submit', async e => { e.preventDefault(); const a = num($('#exA').value), M = $('#exMsg');
+  if (!(a > 0)) { M.textContent = 'مبلغ را به میلیون تومان وارد کنید.'; $('#exA').focus(); return; }
+  try { await adSave({...AD, exp: [...AD.exp, {id: newId(AD.exp), i: +$('#exI').value, c: +$('#exK').value, ch: +$('#exC').value, a}]}); $('#exA').value = ''; M.textContent = `${mt(a)} ثبت شد.`; } catch (x) { M.textContent = x.message; } });
+$('#bmForm').addEventListener('submit', async e => { e.preventDefault(); const v = num($('#bmV').value), k = $('#bmK').value, i = +$('#bmI').value, M = $('#bmMsg');
+  if (!(v > 0) || (k !== 'sku' && v > 100)) { M.textContent = 'عدد درست را وارد کنید؛ درصد باید بین ۰ تا ۱۰۰ باشد.'; return; }
+  try { await adSave({...AD, bm: [...AD.bm.filter(b => !(b.k === k && b.i === i)), {k, v, i}]}); $('#bmV').value = ''; M.textContent = 'پایش ثبت شد.'; } catch (x) { M.textContent = x.message; } });
+document.addEventListener('click', async e => {
+  const q = s => e.target.closest(s); let b;
+  if (b = q('[data-pg]')) { plG = b.dataset.pg; plPick = null; planUI(); }
+  else if (b = q('[data-pick]')) { plPick = b.dataset.pick; planUI(); $('#plOut').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  else if (b = q('[data-bt]')) { btab(b.dataset.bt); scrollTo({top: 0}); }
+  else if (q('[data-openplan]')) { planReset(); go('brand'); btab('plan'); }
+  else if (b = q('[data-insgo]')) { if (b.dataset.insgo === 'plan') { planReset(); } go('brand'); btab(b.dataset.insgo); }
+  else if (q('[data-gobud]')) { go('brand'); btab('bud'); }
+  else if (q('[data-addemo]')) { adDemo = AD; AD = DEMO(); adAll(); }
+  else if (q('#adExit')) { AD = adDemo; adDemo = false; adAll(); }
+  else if (q('#adClear')) { if (confirm('هزینه‌ها و کمپین‌های قبلی این مرورگر برای همیشه پاک شوند؟')) { window.ADS.clear(); adAll(); } }
+  else if (b = q('[data-how]')) { MODE.how = b.dataset.how; planUI(); }
+  else if (b = q('[data-mch]')) { const k = +b.dataset.mch; MAN.ch = MAN.ch.includes(k) ? MAN.ch.filter(x => x !== k) : [...MAN.ch, k]; planUI(); }
+  else if (q('#plAdd')) {
+    const man = MODE.how === 'man', M = $('#plMsg'), s = +$('#plS').value; if (man && !MAN.n) { M.textContent = 'اول نام کمپین را بنویسید.'; $('#mnN').focus(); return; }
+    const reg = plR === 'auto' ? regionFor(plG).L : inR(plR), x = man ? {n: MAN.n, r: plR === 'auto' ? (reg.length === 1 ? 'u:' + reg[0].n : 'l:' + reg.map(u => u.n).join('|')) : plR, b: plB || costOf(plG, reg, MODE.d).rec} : (z => ({n: z.c.n, r: z.r, b: z.b}))(plan(plG, plB, plR, plPick, MODE.d));
+    MODE.s = s; try { await adSave({...AD, camps: [...AD.camps, {id: newId(AD.camps), n: x.n, r: x.r, s, e: Math.min(11, s + Math.ceil(MODE.d) - 1), bud: x.b, ...(man ? {man: 1} : {})}]}); $('#plMsg').textContent = `«${x.n}» از ${YM[s]} با ${mt(x.b)} ثبت شد.`; } catch (z) { M.textContent = z.message; } }
+  else if (q('#ccSave')) { if (CF && CF.agg) try { const {bad, no, other, ...g} = CF.agg; await adSave({...AD, crm: {...g, f: CF.name.slice(0, 80), at: new Date().toLocaleDateString('fa-IR')}}); CF = null; $('#crOut').innerHTML = `<div class="warnbox okbox">${I('check')}<div>داده CRM ثبت شد و بودجه کمپین‌ها دوباره حساب شد.</div></div>`; } catch (z) { $('#ccP').insertAdjacentHTML('beforeend', `<p class="note">${esc(z.message)}</p>`); } }
+  else if (q('#crDel')) { if (confirm('داده CRM از این مرورگر حذف شود؟')) adSave({...AD, crm: null}).catch(() => {}); }
+  else if (b = q('[data-exdel]')) { if (confirm('این هزینه حذف شود؟')) adSave({...AD, exp: AD.exp.filter(x => x.id !== +b.dataset.exdel)}).catch(z => $('#exMsg').textContent = z.message); }
+  else if (b = q('[data-cadel]')) { if (confirm('این کمپین حذف شود؟ هزینه‌هایش بدون کمپین می‌مانند.')) adSave({...AD, camps: AD.camps.filter(x => x.id !== +b.dataset.cadel), exp: AD.exp.map(x => x.c === +b.dataset.cadel ? {...x, c: 0} : x)}).catch(() => {}); }
+  else if (b = q('[data-bmdel]')) { const L = AD.bm.filter(x => x.k === b.dataset.bmdel).sort((x, y) => y.i - x.i); if (confirm('آخرین پایش این شاخص حذف شود؟')) adSave({...AD, bm: AD.bm.filter(x => x !== L[0])}).catch(() => {}); }
+});
+btab('now'); adAll();
+
 /* ---------- menu + report viewer ---------- */
-const MENU = [['home', 'home', 'داشبورد مدیرعامل', 'نمای کلی و هشدارها'], ['sales', 'bars', 'فروش', 'واحدها، استان‌ها، روند'], ['prod', 'box', 'محصولات', 'فروش، تخفیف، قیمت و استراتژی هر محصول'], ['calc', 'calc', 'ماشین‌حساب تخفیف', 'تخفیف، حاشیه سود و سربه‌سر'], ['ai', 'spark', 'مشاور ره‌نگاشت', 'پرسش، تحلیل و قدم بعدی'], ['mkt', 'mega', 'مارکتینگ', 'سگمنت، کمپین، نقشه راه'], ['brand', 'star', 'برندینگ', 'قفسه، معماری و ستون‌های برند'], ['report', 'file', 'گزارش تحلیل استراتژی', 'سند کامل استراتژی یکپارچه'], ['data', 'upload', 'ورود داده عاملین', 'دریافت فایل اکسل']];
+const MENU = [['home', 'home', 'داشبورد مدیرعامل', 'نمای کلی و هشدارها'], ['sales', 'bars', 'فروش', 'واحدها، استان‌ها، روند'], ['prod', 'box', 'محصولات', 'فروش، تخفیف، قیمت و استراتژی هر محصول'], ['calc', 'calc', 'ماشین‌حساب تخفیف', 'تخفیف، حاشیه سود و سربه‌سر'], ['ai', 'spark', 'مشاور ره‌نگاشت', 'پرسش، تحلیل و قدم بعدی'], ['brand', 'mega', 'برند', 'برندینگ، مارکتینگ، کمپین و CRM'], ['report', 'file', 'گزارش تحلیل استراتژی', 'سند کامل استراتژی یکپارچه'], ['data', 'upload', 'ورود داده عاملین', 'دریافت فایل اکسل']];
 $('#menuBtn').addEventListener('click', () => openSheet(`<div class="hd"><h2>منوی بنیس</h2><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div><div class="alerts" style="margin-top:12px">${MENU.map(([v, ic, t, p]) => `<button class="al s-info" ${v === 'report' ? 'data-report' : `data-go="${v}"`}><div class="ic">${I(ic)}</div><div><b>${t}</b><p>${p}</p></div></button>`).join('')}</div>`));
 let stCh = 's1', stList = [];
 const isDark = () => { const h = document.documentElement.dataset.theme; return h ? h === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
@@ -1465,13 +1879,14 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => $('#v
 document.addEventListener('click', e => { if (e.target.closest('[data-report]')) report(); });
 
 /* ---------- routing ---------- */
-const VIEWS = ['home', 'sales', 'prod', 'ai', 'mkt', 'brand', 'calc', 'data', 'strat'];
+const VIEWS = ['home', 'sales', 'prod', 'ai', 'brand', 'calc', 'data', 'strat'];
 function go(v) {
+  if (v === 'mkt') { btab('mkt'); v = 'brand'; } // marketing lives inside brand
   if (!VIEWS.includes(v)) v = 'home';
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $$('.tb').forEach(b => b.classList.toggle('on', b.dataset.go === (v === 'strat' ? 'prod' : v === 'brand' ? 'mkt' : v)));
+  $$('.tb').forEach(b => b.classList.toggle('on', b.dataset.go === (v === 'strat' ? 'prod' : v)));
   if (location.hash.slice(1) !== v) history[location.hash ? 'pushState' : 'replaceState'](null, '', '#' + v); // back button moves inside the app
-  $('#topsub').textContent = {home: 'نمای مدیرعامل · ۷ ماه نخست ۱۴۰۵', sales: 'کاوش فروش', prod: 'محصولات، تخفیف و قیمت', ai: 'مشاور کسب‌وکار شما', strat: 'تحلیل استراتژی یکپارچه', calc: 'ماشین‌حساب تخفیف و حاشیه سود', data: 'دریافت فایل عاملین', mkt: 'مارکتینگ و استراتژی بازار', brand: 'برندینگ و جایگاه در قفسه'}[v];
+  $('#topsub').textContent = {home: 'نمای مدیرعامل · ۷ ماه نخست ۱۴۰۵', sales: 'کاوش فروش', prod: 'محصولات، تخفیف و قیمت', ai: 'مشاور کسب‌وکار شما', strat: 'تحلیل استراتژی یکپارچه', calc: 'ماشین‌حساب تخفیف و حاشیه سود', data: 'دریافت فایل عاملین', mkt: 'مارکتینگ و استراتژی بازار', brand: 'برندینگ، مارکتینگ و کمپین'}[v];
   if (UPS.length) $('#topsub').textContent += ' · با فایل ورودی شما';
   closeSheet();
   scrollTo({top: 0});
@@ -1506,6 +1921,16 @@ hero(); go(location.hash.slice(1) || 'home');
     let raw = null; try { raw = localStorage.getItem(KEY); } catch (e) {}
     if (raw) try { U.list = await open(p, JSON.parse(raw)); } catch (e) { U.locked = true; }
   }
+  async function ads(p) { // ad spend, campaigns and brand checks; same encryption, own key
+    const K = 'benis-ads', A = window.ADS = {data: null, locked: false, clear: () => { localStorage.removeItem(K); A.locked = false; }, save: async d => {
+      if (A.locked) throw new Error('ابتدا هزینه‌های قبلی را پاک کنید.');
+      const s = crypto.getRandomValues(new Uint8Array(16)), i = crypto.getRandomValues(new Uint8Array(12));
+      const c = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv: i}, await keyOf(p, s), enc.encode(JSON.stringify(d))));
+      localStorage.setItem(K, JSON.stringify({s: to64(s), i: to64(i), c: to64(c)}));
+    }};
+    let raw = null; try { raw = localStorage.getItem(K); } catch (e) {}
+    if (raw) try { A.data = await open(p, JSON.parse(raw)); } catch (e) { A.locked = true; }
+  }
   let busy = false;
   async function login(p) {
     if (busy) return; busy = true; msg.textContent = 'در حال بررسی…';
@@ -1515,7 +1940,7 @@ hero(); go(location.hash.slice(1) || 'home');
       msg.textContent = 'رمز اشتباه است'; inp.value = ''; inp.focus(); busy = false; return;
     }
     window.BENIS = d.BENIS; window.STRAT = d.STRAT; window.REPORT_URL = URL.createObjectURL(new Blob([d.report], {type: 'text/html'}));
-    await uploads(p);
+    await uploads(p); await ads(p);
     try { sessionStorage.setItem('benis-pin', p); } catch (e) {}
     lk.classList.add('out'); setTimeout(() => lk.remove(), 450); window.startApp();
   }
