@@ -14,6 +14,9 @@ if (pin.length < 12) { console.error('Password must be at least 12 characters.')
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 (async () => {
   const w = {}; require('vm').runInNewContext(read('data.js') + '\n' + read('strategy_data.js'), {window: w});
+  const v = require('./verify.js')(w.BENIS, w.STRAT, read('strategy.html'));
+  if (v.bad.length) { console.error('DATA CHECK FAILED, vault not written:\n' + v.bad.join('\n')); process.exit(1); }
+  console.log('data check ok:', v.n, 'comparisons');
   const payload = JSON.stringify({BENIS: w.BENIS, STRAT: w.STRAT, report: read('strategy.html')});
   const salt = C.getRandomValues(new Uint8Array(16)), iv = C.getRandomValues(new Uint8Array(12));
   const base = await C.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);

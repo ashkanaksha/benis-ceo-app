@@ -6,6 +6,14 @@
 <title>بنیس | دستیار هوشمند مدیریت</title>
 <meta name="claude:search" content="اپلیکیشن موبایلی دمو برای مدیرعامل یک شرکت کیک و بیسکویت: داشبورد فروش ماهانه، واحدهای فروش، محصولات و تخفیف‌ها. دستیار هوش مصنوعی برای پرسش و پاسخ و گزارش مدیریتی، ماشین‌حساب سریع تخفیف و حاشیه سود، و بخش دریافت فایل اکسل از عاملین فروش. ظاهر اپ موبایل با نوار پایین، رنگ سرمه‌ای و فیروزه‌ای و نمودارهای تعاملی.">
 <meta name="theme-color" content="#1d1434">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بنیس">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -180,6 +188,16 @@ main{max-width:1240px;margin:0 auto;padding:0 0 calc(110px + var(--safe-b))}
 .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgb(255 255 255/.1);padding:3px 10px;border-radius:99px}
 .status i{width:7px;height:7px;border-radius:50%;background:#fbbf24}
 .status.live i{background:#34d399;box-shadow:0 0 0 3px rgb(52 211 153/.25)}
+.cons{display:flex;align-items:center;gap:12px;margin-bottom:10px}.cons h2{margin:0}.cons p{margin:0;font-size:13.5px;opacity:.8}
+.rnav{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--brand),#7c3aed);display:grid;place-items:center;flex:none}
+svg.rn{width:15px;height:13px;fill:currentColor;flex:none}.rnav svg.rn{width:34px;height:30px;color:#fff}.tb.ai .orb svg.rn{width:32px;height:28px}
+.fu{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fu .chip{flex:0 1 auto;max-width:100%;white-space:normal;text-align:start;min-height:38px;padding:6px 12px;font-size:12.5px;line-height:1.5;border-color:var(--brand);color:var(--brand-ink)}
+.msg{scroll-margin:72px 0 170px}
+main:has(#v-strat.on){padding-bottom:0}
+#v-strat.on{display:flex;flex-direction:column;height:calc(100dvh - 62px - var(--safe-t));animation:none}
+.sthd{display:flex;align-items:center;gap:8px;padding:10px 16px 0}.sthd b{flex:1;font-size:15.5px;font-weight:800;line-height:1.35}.sthd b small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.sthd button{width:40px;height:40px;border-radius:13px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}.sthd button:disabled{opacity:.35}
+#stFrame{flex:1;width:100%;border:0;background:transparent;opacity:0;transition:opacity .25s;color-scheme:normal}#stFrame.on{opacity:1}
 .pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .pst{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.1);border-radius:14px;padding:10px;font-size:12px;line-height:1.5}
 .pst b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px}
@@ -188,7 +206,7 @@ main{max-width:1240px;margin:0 auto;padding:0 0 calc(110px + var(--safe-b))}
 .rep{flex:0 0 min(62vw,210px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:start;box-shadow:var(--sh)}
 .rep .ri{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;color:#fff}
 .rep b{display:block;font-size:14.5px}.rep span{font-size:12.5px;color:var(--mute)}
-.thread{display:grid;gap:12px;padding:10px 16px 8px;max-width:820px;margin:0 auto}
+.thread{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 16px 8px;max-width:820px;margin:0 auto}
 .msg{max-width:92%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.75;word-wrap:break-word}
 .msg.u{justify-self:start;background:var(--navy);color:#fff;border-end-start-radius:6px}
 .msg.a{justify-self:end;background:var(--card);border:1px solid var(--line);border-end-end-radius:6px;box-shadow:var(--sh)}
@@ -283,12 +301,6 @@ th{color:var(--mute);font-weight:700;font-size:12px}
 .pl{padding:14px;border-radius:16px;background:var(--card2);border:1px solid var(--line);text-align:center;font-weight:800;font-size:14px}
 .pl svg.i{display:block;margin:0 auto 6px;color:var(--brand-ink);width:26px;height:26px}
 .hero .bar{color:#fff}.hero .bar .t{background:rgb(255 255 255/.1)}
-.viewer{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
-.viewer.on{display:flex}
-.vbar{display:flex;align-items:center;gap:10px;padding:calc(8px + var(--safe-t)) 12px 8px;background:var(--navy);color:#fff}
-.vbar b{flex:1;font-size:14.5px}
-.vbar a{color:var(--brand);font-size:13px;font-weight:700;text-decoration:none}
-.viewer iframe{flex:1;border:0;width:100%;background:#fff}
 .lock{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 80% 0,rgb(22 190 207/.35),transparent 50%),radial-gradient(circle at 0 100%,rgb(124 58 237/.35),transparent 50%),var(--navy);color:#fff;display:grid;place-items:center;padding:24px 16px calc(24px + var(--safe-b));transition:opacity .4s,transform .4s}
 .lock.out{opacity:0;transform:scale(1.04);pointer-events:none}
 .lkin{width:min(100%,320px);text-align:center}
@@ -364,7 +376,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
     <div class="hd"><div><span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>محاسبه ماشین</span><h3 style="margin-top:8px">خلاصه مدیریتی</h3></div>
     <button class="link" data-go="ai">گفتگو ←</button></div>
     <ul id="brief"></ul>
-    <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="یک گزارش مدیریتی کوتاه از وضعیت فروش بده و سه تصمیم کلیدی پیشنهاد کن"><svg class="i"><use href="#i-spark"/></svg>گزارش کامل از دستیار</button></div>
+    <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="یک گزارش مدیریتی کوتاه از وضعیت فروش بده و سه تصمیم کلیدی پیشنهاد کن"><svg class="i"><use href="#i-spark"/></svg>گزارش کامل از مشاور</button></div>
   </div></div>
 
   <div class="quick">
@@ -468,19 +480,20 @@ th{color:var(--mute);font-weight:700;font-size:12px}
 <!-- AI -->
 <section class="view" id="v-ai">
   <div class="aihero">
-    <div class="row" style="justify-content:space-between"><span class="aibadge"><svg class="i"><use href="#i-spark"/></svg>دستیار هوشمند بنیس</span><span class="status" id="aiStatus"><i></i><span>در حال اتصال…</span></span></div>
-    <h2>از داده‌های فروش بپرسید</h2>
-    <p>جمع‌آوری و محاسبه با ربات و ماشین؛ تفسیر، پیش‌بینی و پیشنهاد تصمیم با هوش مصنوعی.</p>
-    <div class="pipe">
-      <div class="pst"><b><svg class="i"><use href="#i-bot"/></svg>ربات</b>دریافت اکسل عاملین، پاک‌سازی، یکپارچه‌سازی</div>
-      <div class="pst"><b><svg class="i"><use href="#i-cpu"/></svg>ماشین</b>محاسبه شاخص، ABC، حاشیه سود، هشدار</div>
-      <div class="pst"><b><svg class="i"><use href="#i-spark"/></svg>هوش مصنوعی</b>تفسیر، ریشه‌یابی، پیشنهاد تصمیم</div>
-    </div>
+    <div class="cons"><span class="rnav"><svg class="rn"><use href="#i-rn"/></svg></span><div><h2>ره‌نگاشت</h2><p>مشاور مارکتینگ و توسعه کسب‌وکار هوشمند شما</p></div></div>
+    <span class="status" id="aiStatus"><i></i><span></span></span>
   </div>
   <div class="reports scroll" id="reports"></div>
   <div class="thread" id="thread" aria-live="polite"></div>
   <div class="sugg scroll" id="sugg"></div>
   <div class="composer"><form class="cbox" id="cform"><textarea id="q" rows="1" placeholder="مثلاً: چرا فروش شعبات شمال افت کرده؟" aria-label="پرسش از دستیار"></textarea><button class="send" aria-label="ارسال"><svg class="i"><use href="#i-send"/></svg></button></form></div>
+</section>
+
+<!-- STRATEGY -->
+<section class="view" id="v-strat">
+  <div class="sthd"><button id="stPrev" aria-label="فصل قبل"><svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button><b><span id="stT"></span><small id="stN"></small></b><button id="stNext" aria-label="فصل بعد"><svg class="i"><use href="#i-chev"/></svg></button></div>
+  <div class="chips scroll" id="stChips"></div>
+  <iframe id="stFrame" title="تحلیل استراتژی"></iframe>
 </section>
 
 <!-- MARKETING -->
@@ -489,7 +502,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
     <div class="row" style="justify-content:space-between"><span class="aibadge" style="background:linear-gradient(120deg,#2563eb,var(--brand))"><svg class="i"><use href="#i-mega"/></svg>مارکتینگ</span><span class="status live"><i></i>بر پایه گزارش استراتژی</span></div>
     <h2>بازار، مشتری و کمپین</h2>
     <p>سگمنت‌های هدف، کمپین‌های اولویت‌دار، آمیزه بازاریابی و نقشه راه ۱۲ ماهه بنیس.</p>
-    <div class="row" style="margin-top:14px"><button class="cta brand" data-report><svg class="i"><use href="#i-file"/></svg>گزارش کامل تحلیل استراتژی</button><button class="cta alt" style="background:rgb(255 255 255/.1);color:#fff;border-color:rgb(255 255 255/.15)" data-ask="بر اساس گزارش استراتژی، سه اقدام بازاریابی اولویت‌دار سه ماه آینده بنیس چیست؟"><svg class="i"><use href="#i-spark"/></svg>پیشنهاد AI</button></div>
+    <div class="row" style="margin-top:14px"><button class="cta brand" data-report><svg class="i"><use href="#i-file"/></svg>گزارش کامل تحلیل استراتژی</button><button class="cta alt" style="background:rgb(255 255 255/.1);color:#fff;border-color:rgb(255 255 255/.15)" data-ask="بر اساس گزارش استراتژی، سه اقدام بازاریابی اولویت‌دار سه ماه آینده بنیس چیست؟"><svg class="i"><use href="#i-spark"/></svg>پیشنهاد مشاور</button></div>
   </div>
   <button class="banner" data-go="brand"><span class="bi2"><svg class="i"><use href="#i-star"/></svg></span><span style="flex:1"><b>برندینگ</b><span>جایگاه در قفسه، معماری و ریسک‌های برند</span></span><svg class="i"><use href="#i-chev"/></svg></button>
   <h2 class="sec">سگمنت‌های بازار <span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>امتیاز جذابیت</span></h2>
@@ -522,7 +535,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
     <div class="card"><h3>ستون‌های برند بنیس</h3><p class="sub">آنچه بنیس باید در ذهن مشتری باشد</p><div class="pillars" id="pillars"></div><p class="note"><b>آنچه بنیس نیست:</b> ارزان‌ترین گزینه قفسه (این نقش به برند اقتصادی جدا می‌رسد) و برند لوکس.</p></div>
     <div class="card"><h3>نقش محصولات در سبد برند</h3><p class="sub">طبقه‌بندی ماشین بر اساس حجم، تخفیف و قیمت هر کیلو</p><div class="bars" id="roles"></div></div>
     <div class="card"><h3>ریسک‌های برند</h3><p class="sub">از گزارش استراتژی</p><div class="alerts" id="brRisk"></div>
-      <div class="row" style="margin-top:12px"><button class="cta brand" data-ask="استراتژی برند بنیس را تحلیل کن: جایگاه در قفسه، معماری برند و زیربرندها. سه تصمیم برندینگ پیشنهاد بده"><svg class="i"><use href="#i-spark"/></svg>تحلیل برند با AI</button></div></div>
+      <div class="row" style="margin-top:12px"><button class="cta brand" data-ask="استراتژی برند بنیس را تحلیل کن: جایگاه در قفسه، معماری برند و زیربرندها. سه تصمیم برندینگ پیشنهاد بده"><svg class="i"><use href="#i-spark"/></svg>نظر مشاور درباره برند</button></div></div>
   </div>
 </section>
 
@@ -548,7 +561,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
       </div>
       <div class="card"><h3>پلکان تخفیف بر اساس حجم</h3><p class="sub">برای همین کالا با حاشیه فعلی</p><div class="ladder" id="ladder"></div><div id="cwarn"></div></div>
       <div class="card"><h3>سود کل در برابر درصد تخفیف</h3><p class="sub">با فرض اثر تخفیف بر حجم · نقطه بهینه مشخص است</p><div class="ch" id="chProfit"></div><div class="legend"><span><i style="background:var(--c4)"></i>سود کل</span><span><i style="background:var(--c1)"></i>تخفیف پیشنهادی</span><span><i style="background:var(--c3)"></i>بیشینه سود</span></div>
-      <div class="row" style="margin-top:12px"><button class="cta alt" id="askCalc"><svg class="i"><use href="#i-spark"/></svg>تحلیل این سناریو با AI</button></div></div>
+      <div class="row" style="margin-top:12px"><button class="cta alt" id="askCalc"><svg class="i"><use href="#i-spark"/></svg>نظر مشاور درباره این سناریو</button></div></div>
     </div>
   </div>
 </section>
@@ -570,7 +583,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
       <div class="alerts" style="margin-top:10px">
         <div class="al s-info"><div class="ic"><svg class="i"><use href="#i-bot"/></svg></div><div><b>ربات: دریافت خودکار</b><p>فایل‌ها از تلگرام، ایمیل یا همین صفحه می‌رسند؛ ارقام فارسی، سرستون‌های ناهمسان و فایل تکراری خودکار اصلاح می‌شوند.</p></div></div>
         <div class="al s-opp"><div class="ic"><svg class="i"><use href="#i-cpu"/></svg></div><div><b>ماشین: محاسبه و هشدار</b><p>هر شب شاخص‌ها، تحقق هدف، ABC، حاشیه سود و هشدارها دوباره حساب می‌شوند.</p></div></div>
-        <div class="al s-imp"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><b>هوش مصنوعی: تفسیر و پیشنهاد</b><p>خلاصه هفتگی برای مدیرعامل، ریشه‌یابی افت فروش و پاسخ به پرسش‌ها به زبان فارسی.</p></div></div>
+        <div class="al s-imp"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><b>مشاور: تفسیر و پیشنهاد</b><p>خلاصه هفتگی برای مدیرعامل، ریشه‌یابی افت فروش و پاسخ به پرسش‌ها به زبان فارسی.</p></div></div>
       </div>
     </div>
   </div>
@@ -580,12 +593,11 @@ th{color:var(--mute);font-weight:700;font-size:12px}
 <nav class="tabbar" id="tabbar">
   <button class="tb" data-go="home"><svg class="i"><use href="#i-home"/></svg>خانه</button>
   <button class="tb" data-go="sales"><svg class="i"><use href="#i-bars"/></svg>فروش</button>
-  <button class="tb ai" data-go="ai"><span class="orb"><svg class="i"><use href="#i-spark"/></svg></span>دستیار AI</button>
+  <button class="tb ai" data-go="ai"><span class="orb"><svg class="rn"><use href="#i-rn"/></svg></span>ره‌نگاشت</button>
   <button class="tb" data-go="prod"><svg class="i"><use href="#i-box"/></svg>محصولات</button>
   <button class="tb" data-go="mkt"><svg class="i"><use href="#i-mega"/></svg>مارکتینگ</button>
 </nav>
 
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="گزارش استراتژی"><div class="vbar"><button class="ibtn" data-closev aria-label="بستن"><svg class="i"><use href="#i-x"/></svg></button><b>تحلیل استراتژی یکپارچه بنیس</b><a id="vfull" target="_blank" rel="noopener">تمام‌صفحه ↗</a></div><iframe id="vframe" title="تحلیل استراتژی یکپارچه بنیس"></iframe></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
 
@@ -618,6 +630,7 @@ th{color:var(--mute);font-weight:700;font-size:12px}
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="i-rn" viewBox="440 252 720 625"><path d="M690 445L799 257L1155 872L882 872L733 669L832 669A42.5 42.5 0 0 0 832 584L660 584L518 830L742 830L775 872L444 872L635 541L832 541A85.5 85.5 0 0 1 832 712L817 712L903 830L1081 830L799 342L739 445Z"/></symbol>
 </svg>
 
 <script src="vault.js"></script>
@@ -691,7 +704,7 @@ const FAM = Object.entries(D.fam).map(([k, f]) => ({k, ...f})).sort((a, b) => b.
 const FC = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c7', '--c8', '--c6', '--c9'];
 FAM.forEach((f, i) => f.c = FC[i]);
 const famOf = k => FAM.find(f => f.k === k);
-const leaders = U.filter(u => u.mom !== null && u.tot > 15000).sort((a, b) => b.mom - a.mom);
+const leaders = U.filter(u => u.mom !== null && u.tot > 15000 && u.m.slice(0, 6).filter(x => x > 0).length >= 4).sort((a, b) => b.mom - a.mom);
 
 const ALERTS = [
   {s: 'crit', ic: 'down', t: `شعبات شمال: حجم ${sgn(r2k)}، ریال ${sgn(r2r)}`, p: `${fa(D.hb.length)} شعبه مشترک، ۷ ماه ۱۴۰۵ نسبت به ۱۴۰۴؛ مشتری فعال ${sgn(r2c)}. رشد ریالی، افت حجم را پنهان کرده است.`, q: 'چرا فروش شعبات شمال از نظر کارتن افت کرده ولی ریالی رشد داشته؟ ریشه‌یابی کن و پیشنهاد بده', go: 'trend'},
@@ -867,7 +880,7 @@ function trend() {
   $('#trTitle').textContent = 'روند ماهانه سه سال · ' + t[0];
   line($('#chTrend'), [{n: '۱۴۰۳', c: css('--c6'), d: H['1403'][trK], dash: true, w: 2, dots: false}, {n: '۱۴۰۴', c: css('--c3'), d: H['1404'][trK], w: 2.2}, {n: '۱۴۰۵', c: css('--c1'), d: H['1405'][trK], area: true}], {labels: MON, h: 220, fmt: trK === 'r' ? v => fa(v, 0) : short, tfmt: t[1]});
   $('#trStats').innerHTML = [['کارتن', r2k], ['ریال', r2r], ['مشتری فعال', r2c], ['ریال هر کارتن', ((h5('r') / h5('k')) / (h4('r') / h4('k')) - 1) * 100]].map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num" style="color:${v >= 0 ? 'var(--green)' : 'var(--red)'}">${sgn(v)}</div></div>`).join('');
-  $('#trWarn').innerHTML = `${I('alert')}<div><b>تشخیص ماشین:</b> رشد ریالی از افزایش قیمت هر کارتن آمده، نه فروش بیشتر. حجم و تعداد مشتری هر دو کم شده‌اند. <button class="link" data-ask="چرا فروش شعبات شمال از نظر کارتن افت کرده ولی ریالی رشد داشته؟ ریشه‌یابی کن و پیشنهاد بده">تحلیل با AI ←</button></div>`;
+  $('#trWarn').innerHTML = `${I('alert')}<div><b>تشخیص ماشین:</b> رشد ریالی از افزایش قیمت هر کارتن آمده، نه فروش بیشتر. حجم و تعداد مشتری هر دو کم شده‌اند. <button class="link" data-ask="چرا فروش شعبات شمال از نظر کارتن افت کرده ولی ریالی رشد داشته؟ ریشه‌یابی کن و پیشنهاد بده">نظر مشاور ←</button></div>`;
 }
 $('#trSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; trK = b.dataset.t; $$('#trSeg button').forEach(x => x.classList.toggle('on', x === b)); trend(); });
 
@@ -888,7 +901,7 @@ function unitSheet(n) {
   <div class="stats">${st.map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('')}</div>
   ${u.odd.length ? `<div class="warnbox">${I('alert')}<div><b>داده خام ${u.odd.map(i => MON[i]).join(' و ')} مشکوک است:</b> ${u.odd.map(i => `${fa(u.m[i])} کارتن با ${fa(u.r[i], 1)} میلیارد ریال`).join('؛ ')}. ریال هر کارتن با ماه‌های دیگر نمی‌خواند؛ احتمالاً خطای ورود. در میانگین قیمت حساب نشده است.</div></div>` : ''}
   <div class="ch" id="shChart"></div>
-  <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="عملکرد واحد ${esc(u.n)} را تحلیل کن و پیشنهاد بده">${I('spark')}تحلیل این واحد با AI</button></div>`);
+  <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="عملکرد واحد ${esc(u.n)} را تحلیل کن و پیشنهاد بده">${I('spark')}نظر مشاور درباره این واحد</button></div>`);
   const ser = [{n: 'فروش', c: css(CH[u.ch].c), d: u.m, area: true}]; if (u.tt) ser.unshift({n: 'هدف', c: css('--c6'), d: u.t, dash: true, w: 2});
   line($('#shChart'), ser, {labels: MON, h: 190});
 }
@@ -904,13 +917,13 @@ function prodSheet(c) {
   ${p.roles.length ? `<p style="font-size:13px">نقش راهبردی: ${p.roles.map(r => `<span class="tag">${esc(r)}</span>`).join(' ')}</p>` : ''}
   <h3 style="margin:14px 0 0;font-size:15px">فروش ماهانه (عاملین، تهران و کرج)</h3><div class="ch" id="shChart"></div>
   ${dd.length ? `<h3 style="margin:14px 0 8px;font-size:15px">ترکیب تخفیف، درصد از خالص (شعبات شمال)</h3><div class="bars">${bars(dd.map(([n, v, cc]) => ({n, v, c: css(cc), l: pc(v / p.r * 100, 0)})), Math.max(...dd.map(d => d[1])))}</div>` : ''}
-  <div class="row" style="margin-top:14px"><button class="cta" data-calc="${esc(p.c)}">${I('calc')}محاسبه تخفیف</button><button class="cta brand" data-ask="کالای ${esc(p.n)} را از نظر فروش، تخفیف و سودآوری تحلیل کن">${I('spark')}تحلیل با AI</button></div>`);
+  <div class="row" style="margin-top:14px"><button class="cta" data-calc="${esc(p.c)}">${I('calc')}محاسبه تخفیف</button><button class="cta brand" data-ask="کالای ${esc(p.n)} (کد ${esc(p.c)}) را از نظر فروش، تخفیف و سودآوری تحلیل کن">${I('spark')}نظر مشاور</button></div>`);
   line($('#shChart'), [{n: 'فروش', c: css(famOf(p.f)?.c || '--c6'), d: p.m, area: true}], {labels: MON, h: 180});
 }
 function alertSheet(a) {
   openSheet(`<div class="hd"><div><span class="botbadge">${I('bot')}هشدار ربات پایش</span><h2 style="margin-top:8px">${esc(a.t)}</h2></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div>
   <p style="font-size:15px">${esc(a.p)}</p>
-  <div class="row"><button class="cta brand" data-ask="${esc(a.q)}">${I('spark')}ریشه‌یابی با AI</button>${a.go ? `<button class="cta alt" data-seg="${a.go}">نمایش داده</button>` : ''}${a.calc ? `<button class="cta alt" data-calc="${esc(a.calc)}">${I('calc')}ماشین‌حساب</button>` : ''}</div>`);
+  <div class="row"><button class="cta brand" data-ask="${esc(a.q)}">${I('spark')}ریشه‌یابی با مشاور</button>${a.go ? `<button class="cta alt" data-seg="${a.go}">نمایش داده</button>` : ''}${a.calc ? `<button class="cta alt" data-calc="${esc(a.calc)}">${I('calc')}ماشین‌حساب</button>` : ''}</div>`);
 }
 $('#bell').addEventListener('click', () => openSheet(`<div class="hd"><div><span class="botbadge">${I('bot')}ربات پایش</span><h2 style="margin-top:8px">همه هشدارها</h2></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div><div class="alerts" style="margin-top:12px">${ALERTS.map(alertHTML).join('')}</div>`));
 document.addEventListener('click', e => {
@@ -1075,8 +1088,10 @@ $('#demoFile').addEventListener('click', () => {
 
 /* ---------- AI assistant ---------- */
 let sample = null, chat = [];
+const HELLO = 'سلام، من ره‌نگاشت هستم؛ مشاور مارکتینگ و توسعه کسب‌وکار هوشمند شما.';
+const RN = '<svg class="rn"><use href="#i-rn"/></svg>';
 const st = $('#aiStatus');
-const setStatus = live => { st.classList.toggle('live', live); st.querySelector('span').textContent = live ? 'متصل به Claude' : 'پاسخ قاعده‌محور · بدون AI'; };
+const setStatus = live => { st.classList.toggle('live', live); st.querySelector('span').textContent = live ? 'متصل به هوش مصنوعی' : 'نسخه دمو · داده تا مهر ۱۴۰۵'; };
 setStatus(false);
 (async () => { try { const s = await window.claude?.use?.('sample'); if (s) { sample = s; setStatus(true); } } catch (e) {} })();
 
@@ -1097,13 +1112,23 @@ const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split('\n').reduce
   return a;
 }, {h: '', inL: 0});
 const mdh = t => { const r = md(t); return r.h + (r.inL ? '</ul>' : ''); };
-function bubble(role, html) {
+function bubble(role, html, still) {
   const d = document.createElement('div'); d.className = 'msg ' + role;
-  d.innerHTML = role === 'a' ? `<div class="who">${sample ? I('spark') + 'دستیار هوشمند بنیس' : I('cpu') + 'پاسخ ماشین (قاعده‌محور)'}</div><div class="body">${html}</div>` : html;
-  $('#thread').appendChild(d); d.scrollIntoView({behavior: 'smooth', block: 'end'}); return d;
+  d.innerHTML = role === 'a' ? `<div class="who">${RN}ره‌نگاشت</div><div class="body">${html}</div>` : html;
+  $('#thread').appendChild(d); if (!still) toEnd(d); return d;
 }
-if (!$('#thread').children.length) bubble('a', mdh(`سلام! من دستیار هوشمند بنیس هستم. به داده فروش **${fa(U.length)} واحد** در ۷ ماه ۱۴۰۵ (**${fa(TOT)} کارتن**) و **${fa(P.length)} کالا** دسترسی دارم.\nهر سؤالی درباره فروش، شهرها، محصولات، تخفیف یا تصمیم‌های پیش رو دارید بپرسید.`));
+const askChips = f => f.length ? `<div class="fu">${f.map(x => `<button class="chip" data-ask="${esc(x)}">${esc(QL[x] || x.replace(/ \(کد \d+\)/, ''))}</button>`).join('')}</div>` : '';
+const QL = {[REPS[0].q]: 'گزارش مدیریتی کوتاه', [REPS[1].q]: 'ریسک‌های اصلی', [REPS[2].q]: 'مسیرهای رشد فروش', [REPS[3].q]: 'تحلیل تخفیف‌ها', [REPS[4].q]: 'تحلیل سبد محصول', [ALERTS[0].q]: 'چرا حجم شمال افت کرد؟', [ALERTS[2].q]: 'هدف‌گذاری نمایندگی‌ها', [ALERTS[3].q]: 'ریسک تمرکز فروش', [ALERTS[4].q]: 'جهش مهر از کجا آمد؟'};
+let greeted = false;
+async function greet(fast) {
+  if (greeted) return; greeted = true;
+  const b = bubble('a', '<span class="typing"><i></i><i></i><i></i></span>', true).querySelector('.body');
+  const t = `**${HELLO}**\nداده فروش بنیس تا پایان مهر ۱۴۰۵ را بررسی کرده‌ام. سه موضوعی که امروز باید بدانید:\n- حجم شعبات شمال نسبت به پارسال **${pc(Math.abs(r2k), 0)} ${r2k < 0 ? 'کمتر' : 'بیشتر'}** شده و رشد ریالی آن را پنهان کرده است.\n- **${fa(heavy.length)} کالا** با تخفیفی بیش از ۸۰٪ فروش خالص فروخته می‌شوند.\n- فروش مهر **${pc(mehrUp, 0)}** بالاتر از میانگین بود و باید تثبیت شود.\nاز کدام شروع کنیم؟`;
+  if (!fast) await wait(700);
+  b.innerHTML = mdh(t) + askChips([ALERTS[0].q, REPS[3].q, ALERTS[4].q]);
+}
 
+const toEnd = d => d.scrollIntoView({behavior: 'smooth', block: 'nearest'});
 /* compact context for the model */
 const CTX = () => JSON.stringify({
   دوره: 'فروردین تا مهر ۱۴۰۵، واحد کارتن', کل: TOT, ماهانه: Object.fromEntries(MON.map((m, i) => [m, MT[i]])),
@@ -1121,72 +1146,115 @@ const CTX = () => JSON.stringify({
   نقشه_راه: ST.RM.map(r => ({اقدام: r[0], افق: r[1], مسئول: r[5]})),
   معماری_برند: 'نردبان ۴ پله: اقتصادی (برند جدا)، هسته (بنیس)، ممتاز (بنیس + حداکثر ۳ زیربرند: بارکیک، بومبا، سوملی)، تجربه/فصلی. ستون‌ها: تازگی و کیفیت ثابت، لذت خوش‌خوراک، خانواده و روزمره، دسترس‌پذیری.'
 });
-const SYS = `تو «دستیار هوشمند بنیس» هستی؛ مشاور تحلیلی مدیرعامل شرکت بنیس (کیک و بیسکویت). همیشه فارسی، کوتاه، مدیریتی و عدد-محور پاسخ بده (حداکثر حدود ۱۸۰ کلمه مگر گزارش خواسته شود). از تیتر کوتاه، فهرست با «- » و **پررنگ** استفاده کن. هر عدد باید از داده زیر یا ابزارها بیاید؛ اگر برداشت یا فرض است بگو «برداشت». بهای تمام‌شده در داده نیست؛ برای سود از ابزار discount_calc با فرض اعلام‌شده استفاده کن. در پایان یک «اقدام پیشنهادی» مشخص بده. داده‌ها:\n`;
+const SYS = `تو «ره‌نگاشت» هستی؛ مشاور مارکتینگ و توسعه کسب‌وکار مدیرعامل شرکت بنیس (کیک و بیسکویت). به زبان یک مشاور باتجربه حرف بزن، از داده به تصمیم برس و جایی که داده نیست حدس نزن. همیشه فارسی، کوتاه، مدیریتی و عدد-محور پاسخ بده (حداکثر حدود ۱۸۰ کلمه مگر گزارش خواسته شود). از تیتر کوتاه، فهرست با «- » و **پررنگ** استفاده کن. هر عدد باید از داده زیر یا ابزارها بیاید؛ اگر برداشت یا فرض است بگو «برداشت». بهای تمام‌شده در داده نیست؛ برای سود از ابزار discount_calc با فرض اعلام‌شده استفاده کن. در پایان یک «اقدام پیشنهادی» مشخص بده. داده‌ها:\n`;
 const TOOLS = [
   {name: 'discount_calc', description: 'محاسبه تخفیف پیشنهادی، حاشیه و سربه‌سر برای یک کالا و حجم سفارش. قیمت به تومان.', inputSchema: {type: 'object', properties: {product: {type: 'string'}, volume: {type: 'number'}, cost_pct: {type: 'number', description: 'بهای تمام‌شده درصد قیمت فهرست (پیش از تخفیف)، پیش‌فرض ۷۲'}, min_margin_pct: {type: 'number', description: 'پیش‌فرض ۱۰'}}, required: ['product', 'volume']},
     execute: i => discountFor(i.product, i.volume, i.cost_pct, i.min_margin_pct)},
   {name: 'product_lookup', description: 'جزئیات یک کالا با نام یا کد', inputSchema: {type: 'object', properties: {q: {type: 'string'}}, required: ['q']},
     execute: i => { const p = findProd(i.q); return p ? {نام: p.fn, کارتن: p.tot, ماهانه: p.m, ABC: p.abc, تخفیف: p.disc, جایزه: p.gift, ریال_خالص_هر_کارتن: p.rpk, ریال_فهرست_هر_کارتن: p.list && Math.round(p.list), نقش: p.roles} : 'یافت نشد'; }}
 ];
-function findProd(q) { q = String(q).replace(/ي/g, 'ی'); return P.find(p => String(p.c) === q) || P.find(p => p.fn.includes(q)) || P.find(p => q.split(/\s+/).filter(w => w.length > 2).some(w => p.n.includes(w))); }
+function findProd(q) { q = String(q).trim().replace(/ي/g, 'ی'); return P.find(p => String(p.c) === q) || P.find(p => p.fn.includes(q)) || P.find(p => q.split(/\s+/).filter(w => w.length > 2).some(w => p.n.includes(w))); }
 function discountFor(q, V, cost = 72, tmin = 10) {
   const p = findProd(q); if (!p || !p.rpk) return 'کالا یا قیمت آن یافت نشد';
   const price = Math.round(p.list / 10), m = 1 - cost / 100, dmax = Math.max(0, m - tmin / 100), t = TIERS.find(t => V >= t[0] && V < t[1]), d = dmax * t[2];
-  return {کالا: p.n, قیمت_فهرست_تومان: price, حجم: V, تخفیف_پیشنهادی_درصد: +(d * 100).toFixed(1), سقف_مجاز_درصد: +(dmax * 100).toFixed(1), افزایش_حجم_لازم_سربه‌سر_درصد: d ? Math.round(d / (m - d) * 100) : 0, سود_هر_کارتن_تومان: Math.round(price * (m - d)), جایزه_معادل: d ? `۱ کارتن به ازای ${Math.round(1 / d - 1)}` : '—', تخفیف_فعلی_در_داده: p.disc, فرض: `بهای تمام‌شده ${cost}٪`};
+  return {کالا: p.n, قیمت_فهرست_تومان: price, حجم: V, تخفیف_پیشنهادی_درصد: +(d * 100).toFixed(1), سقف_مجاز_درصد: +(dmax * 100).toFixed(1), افزایش_حجم_لازم_سربه‌سر_درصد: d ? Math.round(d / (m - d) * 100) : 0, سود_هر_کارتن_تومان: Math.round(price * (m - d)), جایزه_معادل: d ? `۱ کارتن به ازای ${fa(Math.round(1 / d - 1))}` : '—', تخفیف_فعلی_در_داده: p.disc, فرض: `بهای تمام‌شده ${cost}٪`};
 }
 
-/* offline demo brain (rule-based over the same data) */
+/* consultant engine for the demo: every number is computed from the loaded data, wording is prepared by Rahnegasht */
+const nq = s => ' ' + String(s).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/آ/g, 'ا').replace(/ئ/g, 'ی').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/(\d)[٬,](?=\d)/g, '$1').replace(/[\u200c\u200f\u200e()«»"'؟?!.،؛:,\-–_/]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+const uKeys = U.map(u => ({u, k: nq(u.n.replace('استان ', '')).trim()}));
+function unitsIn(t) {
+  let L = uKeys.filter(x => t.includes(' ' + x.k + ' ')).map(x => x.u);
+  if (!L.length) L = uKeys.filter(x => x.k.includes(' و ') && x.k.split(' و ').some(a => t.includes(' ' + a + ' '))).map(x => x.u);
+  if (t.includes(' تهران ') && !L.some(u => u.n.startsWith('تهران'))) L = L.concat(U.filter(u => u.n.startsWith('تهران')));
+  if (!L.length) { const p = Object.keys(PROV).find(p => t.includes(' ' + nq(p).trim() + ' ')); if (p) L = U.filter(u => u.p === p); }
+  return L;
+}
+const GEN = new Set(nq('بنیس با کرم روکش مغزی مغزدار شفاف معمولی سنتی طعم تکی عددی و کیک رول مینی فله پذیرایی کاکائو کاکائویی شکلات شکلاتی وانیل وانیلی پرتقال پرتقالی').trim().split(' '));
+const pTok = P.map(p => ({p, k: nq(p.n.replace(/\s*بنیس\s*$/, '')).trim(), t: nq(p.n).trim().split(' ').filter(w => w.length > 2 && !GEN.has(w))}));
+function prodsIn(t) {
+  const code = t.match(/ کد (\d+) /); if (code) { const p = P.find(p => String(p.c) === code[1]); if (p) return [p]; }
+  const full = pTok.filter(x => x.k.length > 3 && t.includes(' ' + x.k + ' ')).sort((a, b) => b.k.length - a.k.length); if (full.length) return [full[0].p];
+  const two = pTok.map(x => ({p: x.p, n: x.t.filter(w => t.includes(' ' + w + ' ')).length, m: x.t.length})).filter(x => x.n).sort((a, b) => b.n - a.n || b.n / b.m - a.n / a.m || b.p.tot - a.p.tot);
+  if (!two.length) return [];
+  return two.filter(x => x.n === two[0].n).map(x => x.p);
+}
+const FKEY = {F1: ['لایه ای', 'دولایه'], F2: ['کاپ کیک', 'کیک تکی'], F3: ['صبحانه', 'عصرانه'], F4: ['ویفر', 'شوکورول', 'شوکو رول'], F5: ['کلوچه'], F6: ['کروسان'], F7: ['بیسکوییت', 'بیسکویت'], F8: ['بیسکوشکلات', 'شکلات'], F9: ['نیلو', 'درکیت']};
+const famIn = t => FAM.find(f => (FKEY[f.k] || []).some(w => t.includes(' ' + w)));
+const BUD = ['', 'کم', 'متوسط', 'زیاد'];
+const Q0 = {rep: REPS[0].q, risk: REPS[1].q, opp: REPS[2].q, disc: REPS[3].q, abc: REPS[4].q, north: ALERTS[0].q, tgt: ALERTS[2].q, conc: ALERTS[3].q, mehr: ALERTS[4].q, mkt: 'سه کمپین اولویت‌دار کدام‌اند؟', brand: 'جایگاه برند بنیس در قفسه چطور است؟', fc: 'پیش‌بینی فروش آبان چقدر است؟', lead: 'کدام شهرها بیشترین رشد را داشتند؟'};
+
 function local(q) {
-  const has = (...w) => w.some(x => q.includes(x));
-  const pq = q.startsWith('کالای ') && P.find(p => q.includes(p.n));
-  if (pq) { const f = famOf(pq.f); return `**${pq.n}**\n- فروش ۷ ماه: **${fa(pq.tot)} کارتن** (${pc(pq.sh)} محصولات، کلاس ${pq.abc})${pq.mom == null ? '' : `\n- مهر نسبت به میانگین ۶ ماه قبل: **${sgn(pq.mom)}**`}${pq.rpk ? `\n- تخفیف: **${pc(pq.disc)}** فروش خالص، ${fa(pq.dr / 1e9, 1)} میلیارد ریال؛ میانگین خانواده ${pc(f.disc)}\n- قیمت خالص هر کارتن: ${fa(pq.rpk / 1000)} هزار ریال از فهرست ${fa(pq.list / 1000)}` : '\n- داده قیمت و تخفیف ندارد'}\n**اقدام پیشنهادی:** ${pq.disc >= 50 ? 'جایزه کالایی این کالا مرحله‌ای کم شود و اثرش روی حجم سنجیده شود.' : pq.gap ? 'علت ماه‌های بدون فروش و وضعیت تأمین بررسی شود.' : 'تخفیف در محدوده فعلی بماند و پوشش آن در واحدها بیشتر شود.'} سودآوری بدون بهای تمام‌شده قابل قضاوت نیست.`; }
-  const u = U.find(x => q.includes(x.n.replace('استان ', ''))) || (q.includes('تهران') ? null : null);
-  if (has('تخفیف') && /\d|[۰-۹]/.test(q)) {
-    const V = num((q.match(/[\d۰-۹٬,]+/) || ['300'])[0]) || 300, pn = P.find(p => q.includes(p.n.split(' ')[0]) && p.rpk) || P.find(p => p.rpk);
-    const r = discountFor(pn.n, V);
-    return `**پیشنهاد برای ${V.toLocaleString('fa-IR')} کارتن ${pn.n}**\n- تخفیف پیشنهادی: **${fa(r.تخفیف_پیشنهادی_درصد, 1)}٪** (سقف مجاز ${fa(r.سقف_مجاز_درصد, 1)}٪)\n- معادل جایزه: **${r.جایزه_معادل}**\n- سود هر کارتن پس از تخفیف: ${fa(r.سود_هر_کارتن_تومان)} تومان\n- برای سربه‌سر، حجم باید **${fa(r.افزایش_حجم_لازم_سربه‌سر_درصد)}٪** بیشتر از حالت بدون تخفیف باشد.\n- تخفیف فعلی این کالا در داده: ${fa(pn.disc, 1)}٪ فروش خالص${pn.disc > 50 ? ' ← **بسیار بالاتر از سقف**' : ''}.\n**اقدام پیشنهادی:** تخفیف را پلکانی و فقط از ۲۰۰ کارتن به بالا بدهید. (فرض: بهای تمام‌شده ۷۲٪)`;
+  const t = nq(q), has = (...w) => w.some(x => t.includes(' ' + nq(x).trim())), is = (...w) => w.some(x => t.includes(' ' + nq(x).trim() + ' '));
+  const R = (x, ...f) => ({t: x, f});
+  const us = unitsIn(t), words = t.trim().split(' ').length;
+
+  if (t.startsWith(' سناریوی تخفیف') && CS) {
+    const m = 1 - CS.cost, mx = Math.max(0, m - CS.tmin), prof = CS.price * (m - CS.d);
+    return R(`**سناریوی ${CS.p.n}، ${fa(CS.V)} کارتن**\n- تخفیف پیشنهادی: **${pc(CS.d * 100)}**؛ سقف مجاز با فرض‌های شما ${pc(mx * 100)}\n- سود هر کارتن پس از تخفیف: **${fa(prof)} تومان**؛ کل سفارش ${fa(prof * CS.V)} تومان\n${CS.d > 0 ? `- برای جبران این تخفیف، حجم باید **${pc(CS.d / (m - CS.d) * 100, 0)}** بیشتر از حالت بدون تخفیف باشد.\n` : '- این حجم به پله تخفیف نمی‌رسد.\n'}- تخفیف فعلی این کالا در داده ${pc(CS.p.disc)} فروش خالص است.\n**پیشنهاد من:** تخفیف را مشروط به خرید تکراری بدهید و بهای تمام‌شده را پیش از ابلاغ با مالی قطعی کنید؛ عدد ${pc(CS.cost * 100, 0)} فرض است.`, Q0.disc);
   }
-  if (u || has('تهران')) {
-    const L = u ? [u] : U.filter(x => x.n.startsWith('تهران'));
-    const t = sum(L.map(x => x.tot));
-    return `**${u ? u.n : 'تهران (۴ ناحیه)'}**\n- فروش ۷ ماه: **${fa(t)} کارتن** (${pc(t / TOT * 100)} شرکت)\n` + L.map(x => `- ${x.n}: ${fa(x.tot)} کارتن، مهر ${x.mom == null ? 'تازه' : sgn(x.mom)}${x.tt ? '، تحقق هدف ' + pc(x.tot / x.tt * 100, 0) : ''}${x.rt ? '، ' + fa(x.rt, 0) + ' میلیارد ریال' : ''}`).join('\n') + `\n**اقدام پیشنهادی:** ${L.some(x => x.mom < 0) ? 'علت افت مهر در ناحیه‌های منفی بررسی شود؛ مسیر ویزیتورها و موجودی کالاهای کلاس A کنترل شود.' : 'روند مثبت است؛ سهم کالاهای کلاس A در این واحد را بالا ببرید.'}`;
+  if (words <= 6 && has('سلام', 'درود', 'صبح بخیر', 'وقت بخیر') || has('کی هستی', 'چه کسی هستی', 'خودت را معرفی', 'خودتو معرفی', 'چه کمکی', 'چه کار می', 'چیکار می', 'راهنما')) return R(`${HELLO}\nدر این کارها کنار شما هستم:\n- **رصد فروش:** هر شهر، شعبه، محصول و ماه\n- **سود و تخفیف:** کجا تخفیف بیش از حد می‌دهیم\n- **بازار و برند:** سگمنت، کمپین و جایگاه در قفسه\n- **توسعه:** ریسک‌ها، فرصت‌ها و قدم بعدی\nاز کدام شروع کنیم؟`, Q0.rep, Q0.opp, Q0.disc);
+  if (words <= 5 && has('ممنون', 'مرسی', 'تشکر', 'دستت درد')) return R('در خدمت شما هستم. اگر بخواهید، سراغ موضوع بعدی برویم.', Q0.risk, Q0.opp);
+
+  const camp = ST.CAMP.find(c => q.includes('«' + c.n + '»')) || (has('کمپین') && ST.CAMP.find(c => t.includes(nq(c.n))));
+  if (camp) return R(`**پیش‌نویس برنامه ۶ هفته‌ای «${camp.n}»**\n- هدف: ${camp.e}؛ سطح بودجه: ${BUD[camp.b]}\n- پیام: ${camp.msg}\n- **هفته ۱:** آماده‌سازی؛ ${camp.pre}\n- **هفته ۲:** اجرای آزمایشی در یک منطقه محدود\n- **هفته ۳ تا ۵:** اجرا از مسیر ${camp.ch}\n- **هفته ۶:** سنجش با ${camp.kpi} و تصمیم ادامه یا توقف\n**چرا این کمپین؟**\n${camp.why.map(w => '- ' + w).join('\n')}\n**قدم بعدی:** یک مسئول و عدد هدف برای شاخص موفقیت تعیین کنید. مبلغ بودجه در داده نیست و باید با مالی بسته شود.`, Q0.mkt, Q0.brand);
+  const sg = ST.SEG.find(g => q.includes('«' + g.n + '»')) || (has('سگمنت') && ST.SEG.find(g => t.includes(nq(g.n.replace(/\(.*\)/, '')).trimEnd())));
+  if (sg) { const cs = [...ST.CAMP].filter(c => c.s[sg.k]).sort((a, b) => b.s[sg.k] - a.s[sg.k] || b.ev - a.ev).slice(0, 2);
+    return R(`**${sg.n}** (${sg.pr}، امتیاز ${fa(sg.score, 1)} از ۵)\n- ${sg.d}\n- نیاز اصلی: ${sg.b[3]}\n- حساسیت قیمتی: ${sg.b[4]}؛ معیار انتخاب: ${sg.b[5]}\n- تصمیم‌گیر: ${sg.b[2]}\n${cs.map(c => `**کمپین مناسب: ${c.n}**\n- پیام: ${c.msg}\n- کانال: ${c.ch}`).join('\n')}\nامتیازها برداشت تحلیلی ره‌نگاشت است.`, ...cs.slice(0, 1).map(c => `برای کمپین «${c.n}» یک برنامه اجرایی ۶ هفته‌ای بنویس`), Q0.mkt); }
+
+  const ps = has('تخفیف‌ها', 'تخفیف ها') ? [] : prodsIn(t), fm = famIn(t), nums = (t.replace(/ کد \d+ /, ' ').match(/\d+/g) || []).map(Number);
+  const pick = ps[0] || (fm && P.find(p => p.f === fm.k && p.rpk));
+  if (has('تخفیف') && nums.length && pick && pick.rpk && !t.startsWith(' کالای ')) {
+    const V = +(t.match(/(\d+) (?:تا )?(?:کارتن|عدد)/) || [])[1] || nums[0], r = discountFor(pick.c, V);
+    return R(`**${pick.n}، سفارش ${fa(V)} کارتن**\n- تخفیف پیشنهادی: **${fa(r.تخفیف_پیشنهادی_درصد, 1)}٪** (سقف مجاز ${fa(r.سقف_مجاز_درصد, 1)}٪)\n- معادل جایزه: **${r.جایزه_معادل}**\n- سود هر کارتن پس از تخفیف: ${fa(r.سود_هر_کارتن_تومان)} تومان\n- حجم سربه‌سر: ${fa(r.افزایش_حجم_لازم_سربه‌سر_درصد)}٪ بیشتر از حالت بدون تخفیف\n- تخفیف فعلی این کالا: ${fa(pick.disc, 1)}٪ فروش خالص${pick.disc > 50 ? '؛ **بسیار بالاتر از سقف**' : ''}\n**پیشنهاد من:** تخفیف پلکانی و از ۵۰ کارتن به بالا. این محاسبه با **فرض بهای تمام‌شده ۷۲٪** است؛ عدد واقعی را مالی باید بدهد.`, Q0.disc);
   }
-  if (has('پیش‌بینی', 'پیش بینی', 'آبان', 'آینده')) {
+  const brandQ = has('برند', 'قفسه', 'رقیب', 'رقبا', 'رقابت', 'شیرین عسل', 'درنا', 'پرسشگری');
+  if (brandQ && !ps.length) return R(`**جایگاه برند بنیس**\n- حضور در قفسه کرج: **${pc(bn[1])}** در برابر شیرین عسل ${pc(BRS[0][1])} و درنا ${pc(BRS[1][1])}\n- تنوع در هر فروشگاه: **${fa(bn[2], 1)} کالا** در برابر ${fa(BSK[0][2], 1)} برای ${BSK[0][0]}\n- ${fa(heavy.length)} کالا با تخفیف بالای ۸۰٪ عملاً یک «برند اقتصادی پنهان» ساخته‌اند\n**سه تصمیم برندینگ:**\n- معماری ۴ پله: برند اقتصادی جدا، بنیس هسته، حداکثر ۳ زیربرند ممتاز، محصول فصلی\n- «بلوک بنیس» با حداقل ۵ کالا در هر فروشگاه\n- پایان مهاجرت نیلو و بسته‌بندی یکدست\nداده قفسه فقط از کرج است و به کل کشور تعمیم داده نمی‌شود.`, Q0.mkt, 'وضعیت کرج چطور است؟');
+  if (has('شمال') && !us.length) return R(`**چرا حجم شعبات شمال افت کرده؟**\n- ۷ ماه ۱۴۰۵ نسبت به ۱۴۰۴ (${fa(D.hb.length)} شعبه مشترک): کارتن **${sgn(r2k)}**، ریال **${sgn(r2r)}**، مشتری فعال **${sgn(r2c)}**\n- رشد ریالی از **بالا رفتن ریال هر کارتن** آمده، نه فروش بیشتر.\n- تخفیف ${pc(DISC, 0)} فروش خالص است و ${pc(GIFTS, 0)} آن جایزه کالایی.\n**برداشت من:** قیمت بالا رفته و بخشی از مشتریان خرید را کم کرده‌اند؛ برای اطمینان باید از مشتریان ازدست‌رفته پرسید.\n**پیشنهاد من:**\n- هدف و پاداش بر اساس **کارتن و تعداد مشتری**، نه ریال\n- تماس با مشتریان غیرفعال هر شعبه در دو هفته\n- سنجش اثر هر افزایش قیمت تا ۶۰ روز بعد`, Q0.disc, Q0.risk);
+  if (has('هدف گذاری', 'هدفگذاری', 'هدف نمایندگ', 'تارگت', 'تحقق', 'هدف')) {
+    const L = AG.filter(u => u.tt).map(u => ({n: u.n, r: u.tot / u.tt * 100, l3: sum(u.m.slice(4)) / 3})).sort((a, b) => b.r - a.r);
+    return R(`**هدف‌گذاری نمایندگی‌ها**\n- هدف ۷ ماه ${fa(sum(AGT))} کارتن، فروش ${fa(sum(AGS))}؛ تحقق **${pc(REAL)}**\n- بهترین: ${L.slice(0, 3).map(x => `${x.n} (${pc(x.r, 0)})`).join('، ')}\n- ضعیف‌ترین: ${L.slice(-3).map(x => `${x.n} (${pc(x.r, 0)})`).join('، ')}\n**برداشت من:** وقتی کمتر از نیمی از هدف محقق می‌شود، هدف دیگر انگیزه نمی‌سازد.\n**روش پیشنهادی:** هدف ماه بعد = میانگین فروش ۳ ماه اخیر هر نمایندگی به‌اضافه ۱۰٪. جمع این هدف حدود **${fa(sum(L.map(x => x.l3)) * 1.1)} کارتن** در ماه می‌شود، در برابر هدف مهر ${fa(AGT[6])} و فروش مهر ${fa(AGS[6])}.`, Q0.mehr, Q0.opp);
+  }
+  if (us.length && !(has('شهر') && has('کدام'))) {
+    const tt = sum(us.map(x => x.tot)), one = us.length === 1 ? us[0] : null, neg = us.filter(x => x.mom != null && x.mom < 0);
+    const ln = x => `- ${x.n}: **${fa(x.tot)} کارتن**، رتبه ${fa(x.rank)}، مهر ${x.mom == null ? 'بدون سابقه قبلی' : sgn(x.mom)}${x.tt ? `، تحقق هدف ${pc(x.tot / x.tt * 100, 0)}` : ''}${x.rt ? `، ${fa(x.rt, 0)} میلیارد ریال` : ''}`;
+    const best = one && one.m.indexOf(Math.max(...one.m));
+    return R(`**${one ? one.n : us.every(x => x.n.startsWith('تهران')) ? 'تهران (۴ ناحیه)' : 'مقایسه ' + us.map(x => x.n).join('، ')}**\n${one ? '' : `- جمع ۷ ماه: ${fa(tt)} کارتن (${pc(tt / TOT * 100)} شرکت)\n`}${us.map(ln).join('\n')}${one ? `\n- سهم از شرکت: ${pc(one.sh)}؛ بهترین ماه ${MON[best]} با ${fa(one.m[best])} کارتن${one.gaps ? `\n- ${fa(one.gaps)} ماه بدون فروش پس از شروع همکاری` : ''}${one.odd.length ? `\n- هشدار داده: عدد ${one.odd.map(i => MON[i]).join(' و ')} در فایل خام مشکوک است` : ''}` : ''}\n**پیشنهاد من:** ${neg.length ? `علت افت مهر در ${neg.map(x => x.n).join('، ')} بررسی شود؛ اول موجودی کالاهای پرفروش و مسیر ویزیتورها.` : one && one.tt && one.tot / one.tt < .5 ? 'هدف این واحد با ظرفیت واقعی‌اش بازنویسی و ترتیب خرید ماهانه ثابت شود.' : 'مهر از میانگین بالاتر است؛ خرید آبان را زود قطعی کنید تا این سطح تثبیت شود.'}`, Q0.lead, Q0.conc);
+  }
+  if (ps.length === 1 || ps.length && !fm) {
+    const p = ps[0], f = famOf(p.f), more = ps.slice(1, 5);
+    return R(`**${p.n}** (کد ${String(p.c).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])})\n- فروش ۷ ماه: **${fa(p.tot)} کارتن**، رتبه ${fa(P.indexOf(p) + 1)} از ${fa(P.length)}، کلاس ${p.abc}${p.mom == null ? '' : `\n- مهر نسبت به میانگین ۶ ماه قبل: **${sgn(p.mom)}** (عاملین، تهران و کرج)`}${p.rpk ? `\n- تخفیف: **${pc(p.disc)}** فروش خالص، برابر ${pc(p.disc / (100 + p.disc) * 100, 0)} قیمت فهرست؛ میانگین خانواده ${pc(f.disc)}\n- قیمت خالص هر کارتن: ${fa(p.rpk / 1000)} هزار ریال؛ فهرست برآوردی ${fa(p.list / 1000)}` : '\n- قیمت و تخفیف این کالا در داده نیست'}\n**پیشنهاد من:** ${p.disc >= 50 ? 'جایزه کالایی این کالا مرحله‌ای کم شود و اثرش روی حجم هر دو هفته سنجیده شود.' : p.gap ? 'علت ماه‌های بدون فروش و وضعیت تأمین بررسی شود.' : p.abc === 'C' ? 'پیش از هر هزینه تبلیغ، سود و دلیل ماندن این کالا در سبد بررسی شود.' : 'تخفیف در همین محدوده بماند و پوشش کالا در واحدها بیشتر شود.'} درباره سود واقعی، بدون بهای تمام‌شده نظر قطعی نمی‌دهم.${more.length ? `\nهم‌نام‌ها: ${more.map(x => `${x.n} (${fa(x.tot)})`).join('، ')}` : ''}`, `برای ۵۰۰ کارتن ${p.n} (کد ${p.c}) چقدر تخفیف بدهیم؟`, Q0.abc);
+  }
+  if (fm) { const L = P.filter(p => p.f === fm.k), c = ST.CARD && ST.CARD[fm.k];
+    return R(`**خانواده ${fm.n}**\n- فروش ۷ ماه: **${fa(fm.tot)} کارتن**، ${pc(fm.sh)} محصولات، ${fa(L.length)} کالا\n- تخفیف: ${pc(fm.disc)} فروش خالص، در برابر میانگین ${pc(DISC)}\n- مهر نسبت به میانگین: ${sgn(fm.mom)}\n- پرفروش‌ها: ${L.slice(0, 3).map(p => `${p.n} (${fa(p.tot)})`).join('، ')}${c ? `\n- نقش: ${c.role}\n- ریسک: ${c.risk}\n**پیشنهاد من:** ${c.act}` : ''}`, `کالای ${L[0].n} (کد ${L[0].c}) را تحلیل کن`, Q0.abc); }
+  if (has('مارکتینگ', 'بازاریاب', 'کمپین', 'تبلیغ', 'سگمنت', 'مشتری هدف', 'اینستاگرام', 'مخاطب')) {
+    const top = [...ST.CAMP].sort((a, b) => b.ev - a.ev || a.t - b.t || a.b - b.b).slice(0, 3);
+    return R(`**سه اولویت بازاریابی**\n${top.map((c, i) => `- **${c.n}** (بودجه ${BUD[c.b]}): ${c.msg}`).join('\n')}\n- سگمنت‌های اولویت ۱: ${SEGS.filter(g => g.pr === 'اولویت ۱').map(g => g.n.replace(/\s*\(.*\)/, '')).join('، ')}\n**پیشنهاد من:** از «${top[0].n}» شروع کنید؛ ${top[0].why[0]}.`, ...top.slice(0, 2).map(c => `برای کمپین «${c.n}» یک برنامه اجرایی ۶ هفته‌ای بنویس`), Q0.brand);
+  }
+  if (has('پیش بینی', 'پیشبینی', 'ابان', 'اذر', 'ماه بعد', 'ماه اینده', 'اینده')) {
     const tr = (MT[6] + MT[5]) / 2, f = Math.round((tr * .6 + avg6 * .4) / 1000) * 1000;
-    return `**پیش‌بینی آبان ۱۴۰۵ (برآورد ساده ماشین)**\n- میانگین دو ماه اخیر: ${short(tr)} کارتن؛ میانگین ۶ ماه اول: ${short(avg6)}\n- برآورد آبان: حدود **${short(f)} کارتن** (بازه ${short(f * .85)} تا ${short(f * 1.12)})\n- عامل بالابر: ادامه فعال شدن نمایندگی‌های تازه؛ عامل پایین‌بر: خرید یک‌ماه‌درمیان و انبار شدن مهر\n**اقدام پیشنهادی:** برای ۱۰ واحد بزرگ سفارش آبان را تا هفته دوم ماه پیگیری کنید. (برداشت؛ مدل ساده روند)`;
+    return R(`**برآورد فروش آبان**\n- حدود **${fa(f)} کارتن**، بازه ${fa(Math.round(f * .85 / 1000) * 1000)} تا ${fa(Math.round(f * 1.12 / 1000) * 1000)}\n- پایه: میانگین شهریور و مهر ${fa(tr)} با وزن ۶۰٪ و میانگین شش ماه اول ${fa(avg6)} با وزن ۴۰٪\n- ریسک: اگر مهر انبار شدن عامل‌ها باشد، آبان پایین‌تر می‌آید.\nاین یک برآورد ساده روند است، نه پیش‌بینی قطعی؛ فقط ۷ ماه داده داریم.\n**پیشنهاد من:** سفارش آبان ۱۰ واحد بزرگ را هفته‌به‌هفته با این عدد مقایسه کنید.`, Q0.mehr, Q0.conc);
   }
-  if (has('رشد', 'بهترین', 'شهر')) {
-    return `**بیشترین شتاب مهر (واحدهای بالای ۱۵ هزار کارتن)**\n` + leaders.slice(0, 5).map(x => `- ${x.n}: مهر **${sgn(x.mom)}** نسبت به میانگین، ${short(x.tot)} کارتن`).join('\n') + `\n**عقب‌مانده‌ها:** ${leaders.slice(-3).map(x => x.n + ' (' + sgn(x.mom) + ')').join('، ')}\n**اقدام پیشنهادی:** الگوی پیشتازها (سبد کلاس A و سیکل خرید ثابت) را به عقب‌مانده‌ها منتقل کنید.`;
+  if (has('تمرکز', 'وابستگی', 'بیشترین خرید', 'بیشترین فروش', 'بزرگترین واحد', 'بزرگ ترین واحد', 'بزرگترین مشتری', 'بزرگ ترین مشتری')) return R(`**بزرگ‌ترین واحدها و ریسک تمرکز**\n- ۱۰ واحد از ${fa(U.length)} واحد، **${pc(top10, 0)}** فروش را می‌سازند.\n- سه واحد اول: ${U.slice(0, 3).map(u => `${u.n} (${pc(u.sh)})`).join('، ')}\n- ${fa(tail)} واحد هرکدام زیر ۱٪ سهم دارند.\n- اگر ${U[0].n} یک ماه خرید نکند، حدود ${fa(U[0].tot / 7)} کارتن از فروش ماهانه کم می‌شود.\n**پیشنهاد من:**\n- پیگیری هفتگی سفارش و موجودی ۱۰ واحد اول\n- انتخاب ۵ واحد میانی با رشد مثبت برای توسعه: ${U.slice(10).filter(u => u.mom > 0 && u.tot > 15000).slice(0, 5).map(u => u.n).join('، ')}`, Q0.lead, Q0.risk);
+  if (has('ریسک', 'خطر', 'نگران', 'تهدید', 'مشکل')) return R(`**ریسک‌ها به ترتیب اولویت**\n- **افت حجم پنهان** در شعبات شمال: کارتن ${sgn(r2k)}، مشتری ${sgn(r2c)}، درحالی‌که ریال ${sgn(r2r)} است\n- **تخفیف سنگین:** ${pc(DISC, 0)} فروش خالص؛ ${fa(heavy.length)} کالا بالای ۸۰٪\n- **تمرکز:** ۱۰ واحد = ${pc(top10, 0)} فروش\n- **هدف غیرواقعی:** تحقق نمایندگی‌ها ${pc(REAL)}\n- **نقطه کور:** بهای تمام‌شده و فروش عامل به مغازه در داده نیست\n**پیشنهاد من:** اول تخفیف کالاهای بالای ۸۰٪ را بازبینی کنید؛ سریع‌ترین تصمیم با اثر مستقیم روی سود است.`, Q0.disc, Q0.north, Q0.conc);
+  if (has('فرصت', 'توسعه', 'رشد کنیم', 'رشد بدهیم', 'رشد فروش', 'افزایش', 'بیشتر کنیم', 'بیشتر بفروش', 'زیاد', 'بالا ببر', 'چه کار کن', 'چیکار کن', 'از کجا شروع')) return R(`**چهار مسیر رشد، به ترتیبی که من شروع می‌کنم**\n- **بازگشت مشتری کرج:** ۴۴۸ فروشگاه غیرفعال گفته‌اند حاضرند برگردند؛ علت اول قطع خرید، نیامدن ویزیتور بوده است.\n- **تثبیت جهش مهر:** مهر ${pc(mehrUp, 0)} بالاتر از میانگین بود؛ خرید دوم واحدهای تازه را قطعی کنید.\n- **پوشش کالاهای پرفروش:** ${fa(ABC.A.length)} کالا ۸۰٪ فروش را می‌سازند؛ حضورشان در همه واحدها کامل شود.\n- **آزاد کردن بودجه تخفیف:** بخشی از ${fa(sum(PD.map(p => p.dr)) / 1e9)} میلیارد ریال تخفیف شمال به کمپین هدفمند منتقل شود.\n**قدم این هفته:** یک مسئول برای کرج تعیین کنید و فهرست ۴۴۸ فروشگاه را بین ویزیتورها تقسیم کنید.`, 'برای کمپین «بازگشت به قفسه» یک برنامه اجرایی ۶ هفته‌ای بنویس', Q0.mehr, Q0.disc);
+  if (has('تخفیف', 'جایزه')) return R(`**تخفیف در شعبات شمال و شمال‌غرب**\n- کل تخفیف: **${pc(DISC)} فروش خالص**، یعنی ${fa(sum(PD.map(p => p.dr)) / 1e9)} میلیارد ریال؛ ${pc(GIFTS, 0)} آن جایزه کالایی\n${heavy.map(p => `- ${p.n}: **${pc(p.disc, 0)}** فروش خالص (${pc(p.disc / (100 + p.disc) * 100, 0)} قیمت فهرست)`).join('\n')}\n**برداشت من:** این ${fa(heavy.length)} کالا به احتمال زیاد زیان‌ده‌اند؛ تأیید قطعی به بهای تمام‌شده نیاز دارد.\n**پیشنهاد من:**\n- سقف تخفیف ۱۰ تا ۱۵٪ و پلکانی بر اساس حجم\n- کاهش مرحله‌ای جایزه، اول روی یک کالا و دو شعبه\nاین اعداد فقط از ۹ شعبه است و به کل کشور تعمیم داده نمی‌شود.`, `کالای ${heavy[0].n} (کد ${heavy[0].c}) را تحلیل کن`, 'برای ۵۰۰ کارتن کروسان چقدر تخفیف بدهیم؟');
+  if (has('سود', 'حاشیه', 'بهای تمام', 'زیان', 'ضرر')) return R(`**درباره سود عدد قطعی نمی‌دهم؛ بهای تمام‌شده در داده نیست.**\nآنچه از داده روشن است:\n- تخفیف ${pc(DISC)} فروش خالص شعبات شمال را می‌گیرد.\n- ${fa(heavy.length)} کالا با تخفیف بالای ۸۰٪ بیشترین احتمال زیان را دارند.\n- میانگین ریال خالص هر کارتن در شعبات دارای ریال: ${fa(RPC * 1e6)} هزار ریال\n**پیشنهاد من:** از مالی بهای تمام‌شده ۲۰ کالای اول را بگیرید؛ با همان می‌شود سود هر محصول و سقف درست تخفیف را حساب کرد.`, Q0.disc, Q0.abc);
+  if (is('مهر') || has('جهش')) {
+    const av = a => sum(a.slice(0, 6)) / 6, dT = MT[6] - avg6, ch = Object.keys(CH).map(k => ({n: CH[k].n, d: CHM[k][6] - av(CHM[k])})).sort((a, b) => b.d - a.d), un = U.map(u => ({n: u.n, d: u.m[6] - av(u.m)})).sort((a, b) => b.d - a.d);
+    return R(`**جهش مهر از کجا آمد؟**\n- مهر **${fa(MT[6])} کارتن**؛ ${fa(dT)} کارتن (${pc(mehrUp, 0)}) بالاتر از میانگین شش ماه قبل\n- سهم کانال‌ها از این افزایش: ${ch.map(c => `${c.n} ${pc(c.d / dT * 100, 0)}`).join('، ')}\n- بیشترین افزایش: ${un.slice(0, 4).map(u => `${u.n} (${u.d > 0 ? '+' : ''}${fa(u.d)})`).join('، ')}\n**برداشت من:** بخشی از این جهش می‌تواند فصل مدرسه و پر شدن انبار عامل‌ها باشد؛ با یک ماه نمی‌شود روند را قطعی دانست.\n**پیشنهاد من:** موجودی همین واحدها را بپرسید و سفارش دوم آن‌ها را پیگیری کنید.`, Q0.fc, Q0.lead);
   }
-  if (has('شمال', 'ریالی', 'افت')) {
-    return `**ریشه‌یابی افت حجم در شعبات شمال**\n- ۷ ماه ۱۴۰۵ نسبت به ۱۴۰۴: کارتن **${sgn(r2k)}**، ریال **${sgn(r2r)}**، مشتری فعال **${sgn(r2c)}**\n- یعنی رشد ریالی از **افزایش قیمت** آمده، نه فروش بیشتر؛ با گران شدن، بخشی از مشتریان خرید را کم کرده‌اند.\n- تخفیف این شعبات ${pc(DISC, 0)} فروش خالص است و ${pc(GIFTS, 0)} آن جایزه کالایی؛ پس قیمت واقعی پایین‌تر از فاکتور است.\n**اقدام پیشنهادی:**\n- هدف و پاداش را بر اساس **کارتن و تعداد مشتری** بگذارید نه ریال\n- برای اردبیل، بابل و ارومیه جلسه ریشه‌یابی بگذارید\n- اثر هر افزایش قیمت را ۶۰ روز روی تعداد مشتری پایش کنید`;
-  }
-  if (has('تخفیف', 'حاشیه', 'سود')) {
-    return `**تخفیف، بزرگ‌ترین نشتی سود**\n- کل تخفیف: **${pc(DISC)} فروش خالص**؛ ${pc(GIFTS, 0)} آن جایزه کالایی است.\n` + heavy.slice(0, 4).map(p => `- ${p.n}: تخفیف **${pc(p.disc, 0)}** فروش خالص`).join('\n') + `\n- این کالاها بیش از ارزش فروش خالص‌شان تخفیف گرفته‌اند؛ با هر بهای تمام‌شده معقولی زیان‌ده‌اند.\n**اقدام پیشنهادی:** سقف تخفیف کالایی ۱۰ تا ۱۵٪ و تخفیف پلکانی بر اساس حجم (ماشین‌حساب تخفیف). روش ارزش‌گذاری جایزه با مالی تأیید شود.`;
-  }
-  if (has('برند', 'قفسه')) {
-    return `**جایگاه برند بنیس**\n- حضور در قفسه کرج: **${pc(bn[1])}** در برابر شیرین عسل ${pc(BRS[0][1])} و درنا ${pc(BRS[1][1])}\n- تنوع کالا در هر فروشگاه: **${fa(bn[2], 1)} SKU** در برابر ${fa(BSK[0][2], 1)} برای ${BSK[0][0]}\n- ${fa(heavy.length)} کالا با تخفیف بالای ۸۰٪ یک «برند اقتصادی پنهان» ساخته‌اند\n- حدود ۲۰ نام فرعی بدون پشتوانه؛ نیلو و بنیس روی یک محصول\n**سه تصمیم برندینگ:**\n- معماری ۴ پله: برند اقتصادی جدا، بنیس هسته، حداکثر ۳ زیربرند ممتاز\n- «بلوک بنیس» با حداقل ۵ SKU در هر فروشگاه\n- پایان مهاجرت نیلو و یکسان‌سازی بسته‌بندی با کد رنگ خانواده`;
-  }
-  if (has('مارکتینگ', 'بازاریابی', 'کمپین', 'سگمنت')) {
-    const top = [...ST.CAMP].sort((a, b) => b.ev - a.ev).slice(0, 3);
-    return `**اولویت‌های بازاریابی ۳ ماه آینده**\n` + top.map(c => `- **${c.n}**: ${c.msg}`).join('\n') + `\n- سگمنت‌های اولویت ۱: ${SEGS.filter(g => g.pr === 'اولویت ۱').map(g => g.n.replace(/\s*\(.*\)/, '')).join('، ')}\n**اقدام پیشنهادی:** از کمپین بازگشت ۴۴۸ فروشگاه کرج شروع کنید؛ کم‌هزینه‌ترین و پرشواهدترین است.`;
-  }
-  if (has('ریسک')) {
-    return `**ریسک‌ها به ترتیب اولویت**\n- **افت حجم پنهان** در شعبات شمال (کارتن ${sgn(r2k)}، مشتری ${sgn(r2c)})\n- **تخفیف سنگین**: ${pc(DISC, 0)} فروش خالص؛ ${fa(heavy.length)} کالا بالای ۸۰٪\n- **تمرکز**: ۱۰ واحد = ${pc(top10, 0)} فروش\n- **هدف‌گذاری غیرواقعی**: تحقق نمایندگی‌ها ${pc(REAL)}\n- **خرید نامنظم**: فروش ثبت‌شده فروش به عامل است، نه فروش به مغازه\n**اقدام پیشنهادی:** داشبورد ریسک هفتگی برای ۱۰ واحد بزرگ و سقف تخفیف از ماه آینده.`;
-  }
-  if (has('فرصت')) {
-    return `**بزرگ‌ترین فرصت‌ها**\n- **جهش مهر** (${sgn(mehrUp)}): واحدهای تازه شبکه را بزرگ کرده‌اند؛ تضمین خرید دوم آن‌ها مهم‌ترین اهرم است.\n- **تهران و کرج**: ${pc(CHT.mz / TOT * 100, 0)} فروش؛ در کرج ۷۵٪ فروشگاه‌ها مشتری سابق‌اند و ۴۴۸ فروشگاه مایل به بازگشت.\n- **کالاهای کلاس A** (${fa(ABC.A.length)} کالا = ۸۰٪ فروش): حضور کامل آن‌ها در همه واحدها\n- **${fa(tail)} واحد کوچک** زیر ۱٪: بسته ورود به بازار برای رشد\n**اقدام پیشنهادی:** کمپین بازگشت مشتری کرج (۶ هفته) و برنامه ۹۰ روزه نمایندگی جدید.`;
-  }
-  if (has('ABC', 'سبد', 'محصول', 'کالا')) {
-    return `**سبد محصول (تحلیل ABC)**\n- **${fa(ABC.A.length)} کالا** (کلاس A) = ۸۰٪ فروش؛ **${fa(ABC.C.length)} کالا** کلاس C\n- ستون‌ها: ${P.slice(0, 4).map(p => p.n + ' (' + short(p.tot) + ')').join('، ')}\n- بزرگ‌ترین خانواده‌ها: ${FAM.slice(0, 3).map(f => f.n + ' ' + pc(f.sh, 0)).join('، ')}\n**اقدام پیشنهادی:** سبد حداقل ۲۰ کالای کلاس A برای همه واحدها؛ بازبینی کلاس C بر اساس سودآوری، نه فقط حجم.`;
-  }
-  if (!has('گزارش', 'خلاصه', 'وضعیت', 'تصمیم')) return `**برای این پرسش پاسخ آماده ندارم.**\nدر این حالت (بدون هوش مصنوعی) فقط به این موضوع‌ها پاسخ می‌دهم:\n- گزارش مدیریتی، ریسک‌ها و فرصت‌ها\n- فروش یک شهر یا شعبه، رشد مهر، پیش‌بینی آبان\n- تخفیف یک کالا با حجم مشخص، سبد محصول\n- برند، سگمنت و کمپین`;
-  return `**گزارش مدیریتی کوتاه**\n- فروش ۷ ماه: **${fa(TOT)} کارتن** در ${fa(U.length)} واحد؛ مهر **${sgn(mehrUp)}** بالاتر از میانگین\n- بزرگ‌ترین کانال: ${DI[0].n} (${pc(DI[0].v / TOT * 100, 0)})؛ بزرگ‌ترین واحد: ${U[0].n}\n- هشدار: شعبات شمال کارتن ${sgn(r2k)} ولی ریال ${sgn(r2r)}\n- تخفیف ${pc(DISC, 0)} فروش خالص؛ تحقق هدف نمایندگی‌ها ${pc(REAL)}\n**سه تصمیم کلیدی:**\n- سقف تخفیف کالایی و تخفیف پلکانی حجمی\n- هدف و پاداش بر اساس کارتن و مشتری فعال\n- تثبیت نمایندگی‌های تازه با تضمین خرید دوم`;
+  if (has('رشد', 'بهترین', 'شهر', 'پیشتاز', 'بدترین', 'ضعیف', 'کمترین', 'افت', 'عقب')) return R(`**شتاب مهر در واحدهای بالای ۱۵ هزار کارتن**\n${leaders.slice(0, 5).map(x => `- ${x.n}: **${sgn(x.mom)}** نسبت به میانگین، ${fa(x.tot)} کارتن در ۷ ماه`).join('\n')}${(z => z.length ? `\n- تازه فعال‌شده با فروش بالا: ${z.map(x => `${x.n} (${fa(x.m[6])} کارتن در مهر)`).join('، ')}` : '')(U.filter(u => u.tot > 15000 && !leaders.includes(u)))}\n**پایین‌ترین‌ها:** ${leaders.slice(-3).reverse().map(x => `${x.n} (${sgn(x.mom)})`).join('، ')}\n**پیشنهاد من:** با سه واحد پایین فهرست همین هفته تماس بگیرید و موجودی کالاهای پرفروش را کنترل کنید.`, `عملکرد واحد ${leaders[leaders.length - 1].n} را تحلیل کن`, Q0.mehr);
+  if (has('قیمت', 'گران', 'ارزان')) return R(`**قیمت**\n- میانگین ریال خالص هر کارتن در شعبات دارای ریال: **${fa(RPC * 1e6)} هزار ریال**\n- در شعبات شمال ریال هر کارتن نسبت به ۱۴۰۴ **${sgn(((1 + r2r / 100) / (1 + r2k / 100) - 1) * 100)}** و کارتن ${sgn(r2k)} شده است.\n- قیمت بالاتر رفته، ولی حجم و مشتری کمتر شده است.\n**پیشنهاد من:** پیش از افزایش قیمت بعدی، آن را روی دو شعبه و ۶۰ روز آزمایش کنید و کم کردن جایزه را به گران کردن فهرست ترجیح دهید.`, Q0.north, Q0.disc);
+  if (has('abc', 'سبد', 'محصول', 'کالا', 'پرفروش')) return R(`**سبد محصول**\n- **${fa(ABC.A.length)} کالا** از ${fa(P.length)} کالا ۸۰٪ فروش محصولی را می‌سازند؛ ${fa(ABC.C.length)} کالا کلاس C هستند.\n- پرفروش‌ها: ${P.slice(0, 5).map(p => `${p.n} (${fa(p.tot)})`).join('، ')}\n- بزرگ‌ترین خانواده‌ها: ${FAM.slice(0, 3).map(f => `${f.n} ${pc(f.sh, 0)}`).join('، ')}\n**پیشنهاد من:**\n- تقویت: حضور ۲۰ کالای اول در همه واحدها\n- بازنگری: کلاس C بر اساس سود و نقش، نه فقط حجم\nاین تحلیل ${pc(PT / TOT * 100, 0)} فروش شرکت را پوشش می‌دهد؛ ۱۰ شعبه تفکیک محصول نفرستاده‌اند.`, Q0.disc, `کالای ${P[0].n} (کد ${P[0].c}) را تحلیل کن`);
+  if (has('نمایندگ', 'عامل')) return R(`**نمایندگی‌های استانی**\n- ۲۹ عامل در ${fa(AG.length)} شهر و استان، ${fa(CHT.ag)} کارتن، ${pc(CHT.ag / TOT * 100)} فروش شرکت\n- بزرگ‌ترین‌ها: ${AG.slice(0, 3).map(u => `${u.n} (${fa(u.tot)})`).join('، ')}\n- تحقق هدف: ${pc(REAL)}\n**پیشنهاد من:** اول ترتیب خرید ماهانه منظم شود، بعد هدف بالا برود.`, Q0.tgt, Q0.lead);
+  if (has('گزارش', 'خلاصه', 'وضعیت', 'تصمیم', 'فروش', 'چه خبر', 'اوضاع')) return R(`**گزارش مدیریتی، فروردین تا مهر ۱۴۰۵**\n- فروش: **${fa(TOT)} کارتن** در ${fa(U.length)} واحد؛ مهر **${sgn(mehrUp)}** نسبت به میانگین شش ماه قبل\n- بزرگ‌ترین کانال: ${DI[0].n} (${pc(DI[0].v / TOT * 100, 0)})؛ بزرگ‌ترین واحد: ${U[0].n} (${pc(U[0].sh)})\n- هشدار: شعبات شمال کارتن ${sgn(r2k)} ولی ریال ${sgn(r2r)}\n- تخفیف شمال ${pc(DISC, 0)} فروش خالص؛ تحقق هدف نمایندگی‌ها ${pc(REAL)}\n**سه تصمیم پیشنهادی من:**\n- بازبینی تخفیف ${fa(heavy.length)} کالای بالای ۸۰٪\n- پاداش بر اساس کارتن و مشتری فعال، نه ریال\n- پیگیری خرید دوم واحدهایی که در مهر جهش داشتند`, Q0.risk, Q0.opp, Q0.disc);
+  return R('برای پاسخ دقیق به این پرسش، داده یا تحلیل آماده‌ای ندارم و حدس نمی‌زنم. در این موضوع‌ها می‌توانم همین حالا کمک کنم:', Q0.rep, Q0.opp, Q0.disc, Q0.mkt);
 }
 let busy = false;
 async function ask(q) {
-  go('ai'); if (busy || !q.trim()) return; busy = true;
-  bubble('u', esc(q)); $('#q').value = ''; fit();
+  if (busy || !q.trim()) return go('ai'); greet(true); go('ai'); busy = true;
+  bubble('u', esc(q.replace(/ \(کد \d+\)/, ''))); $('#q').value = ''; fit();
   const b = bubble('a', '<span class="typing"><i></i><i></i><i></i></span>'), body = b.querySelector('.body');
   chat.push({role: 'user', content: q});
   let text = '';
@@ -1195,15 +1263,14 @@ async function ask(q) {
       const msgs = [{role: 'user', content: SYS + CTX() + '\n\nپرسش: ' + chat[0].content}].concat(chat.slice(1));
       const r = await sample(msgs.length > 12 ? msgs.slice(-11) : msgs, {cache: false, tools: TOOLS, onText: ({text: t}) => { body.innerHTML = mdh(t); }});
       text = r.text;
-      body.innerHTML = mdh(text) + '<div class="src">پاسخ Claude بر پایه داده فروش ۷ ماه ۱۴۰۵ · محاسبات توسط ماشین</div>';
+      body.innerHTML = mdh(text) + '<div class="src">پاسخ هوش مصنوعی بر پایه داده فروش فروردین تا مهر ۱۴۰۵</div>';
     } catch (e) { text = ''; if (e && e.code === 'not_granted') { sample = null; setStatus(false); } }
   }
   if (!text) {
-    text = local(q); await wait(500);
-    for (let i = 0; i <= text.length; i += 6) { body.innerHTML = mdh(text.slice(0, i)); await wait(12); }
-    body.innerHTML = mdh(text) + '<div class="src">پاسخ از موتور قاعده‌محور روی داده واقعی، نه هوش مصنوعی</div>';
+    const r = local(q); text = r.t; await wait(600);
+    body.innerHTML = mdh(text) + '<div class="src">نسخه دمو · تحلیل از پیش طراحی‌شده روی داده واقعی بنیس، فروردین تا مهر ۱۴۰۵</div>' + askChips(r.f.filter(x => x !== q).slice(0, 3));
   }
-  chat.push({role: 'assistant', content: text}); b.scrollIntoView({behavior: 'smooth', block: 'end'}); busy = false;
+  chat.push({role: 'assistant', content: text}); busy = false; b.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 const fit = () => { const t = $('#q'); t.style.height = 'auto'; t.style.height = Math.min(120, t.scrollHeight) + 'px'; };
 $('#q').addEventListener('input', fit);
@@ -1223,7 +1290,7 @@ $('#segList').addEventListener('click', e => { const b = e.target.closest('[data
   <p style="font-size:14.5px">${esc(g.d)}</p>
   <div class="stats">${g.b.map((v, i) => `<div class="stat"><div class="l">${BL[i]}</div><div style="font-size:13.5px;font-weight:700">${esc(v)}</div></div>`).join('')}</div>
   <h3 style="font-size:15px;margin:6px 0 8px">امتیاز تحلیلی (از ۵)</h3><div class="bars">${bars(g.sc.map((v, i) => ({n: CRIT[i], v, c: g.c, l: fa(v)})), 5)}</div>
-  <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="برای سگمنت «${esc(g.n)}» چه پیام، محصول و کانالی پیشنهاد می‌کنی؟">${I('spark')}پیشنهاد AI برای این سگمنت</button></div>`); });
+  <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="برای سگمنت «${esc(g.n)}» چه پیام، محصول و کانالی پیشنهاد می‌کنی؟">${I('spark')}پیشنهاد مشاور برای این سگمنت</button></div>`); });
 
 const GOALS = [['G1', 'افزایش حجم فروش'], ['G2', 'ساخت برند و آگاهی'], ['G3', 'سودآوری و کاهش تخفیف'], ['G4', 'بازگشت مشتری و قفسه'], ['G5', 'معرفی محصول تازه']];
 let goal = 'G1';
@@ -1237,7 +1304,7 @@ $('#campList').addEventListener('click', e => { const b = e.target.closest('[dat
   openSheet(`<div class="hd"><div><span class="botbadge">${I('mega')}کمپین پیشنهادی</span><h2 style="margin-top:8px">${esc(c.n)}</h2><p class="mute" style="margin:2px 0 0;font-size:13px">${esc(c.e)}</p></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div>
   <h3 style="font-size:15px;margin:14px 0 6px">چرا؟ (شواهد داده)</h3><ul style="margin:0;padding-inline-start:18px;font-size:14px">${c.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
   <div class="stats"><div class="stat"><div class="l">پیام</div><div style="font-size:13.5px;font-weight:700">${esc(c.msg)}</div></div><div class="stat"><div class="l">کانال</div><div style="font-size:13.5px;font-weight:700">${esc(c.ch)}</div></div><div class="stat"><div class="l">شاخص موفقیت</div><div style="font-size:13.5px;font-weight:700">${esc(c.kpi)}</div></div><div class="stat"><div class="l">پیش‌نیاز</div><div style="font-size:13.5px;font-weight:700">${esc(c.pre)}</div></div></div>
-  <div class="row"><button class="cta brand" data-ask="برای کمپین «${esc(c.n)}» یک برنامه اجرایی ۶ هفته‌ای با بودجه‌بندی کلی بنویس">${I('spark')}برنامه اجرایی با AI</button></div>`); });
+  <div class="row"><button class="cta brand" data-ask="برای کمپین «${esc(c.n)}» یک برنامه اجرایی ۶ هفته‌ای با بودجه‌بندی کلی بنویس">${I('spark')}برنامه اجرایی کمپین</button></div>`); });
 camps();
 $('#mix4p').innerHTML = [['محصول', '۸ خانواده توصیفی زیر بنیس، حداکثر ۳ زیربرند، برند اقتصادی جدا، تأمین پیوسته قهرمانان مقدم بر کد جدید، هرس ۲۰ تا ۲۵ کد.'], ['قیمت', 'نردبان ۴ پله، سقف تخفیف بر اساس نقش کالا، قیمت فهرست یکسان در کشور، هدف و پاداش بر اساس کارتن و مشتری فعال.'], ['توزیع', 'اولویت با پوشش ویزیتور و بازگشت مشتریان ریزشی (کرج: ۴۴۸)، حداقل ۵ SKU در هر فروشگاه، دو عامل در شهرهای بزرگ، ورود هدفمند به زنجیره‌ای.'], ['ترویج', 'از «جایزه به مغازه‌دار» به «دلیل خرید برای مصرف‌کننده». خانواده: اعتماد و توصیه. جوان: کشف و مشارکت. شبکه: پاداش اجرا.']].map(([h, t]) => `<div><h4>${h}</h4>${t}</div>`).join('');
 $('#promo').innerHTML = [['info', 'coin', 'تخفیف نقدی', 'فقط برای تسویه زودتر · ۲ تا ۳٪'], ['opp', 'box', 'تخفیف حجمی', 'پلکانی ۳ پله برای سفارش بالاتر و پیوسته'], ['crit', 'tag', 'جایزه کالایی', 'فقط لانچ کد جدید (۹۰ روز) · حداکثر ۱۰٪ · هرگز بالای ۵۰٪'], ['imp', 'star', 'مشوق قفسه', 'استند و بلوک برند؛ پرداخت پس از تأیید ویزیتور'], ['opp', 'users', 'مشوق ویزیتور', 'بر اساس مشتری فعال و SKU، نه فقط ریال']].map(([sv, ic, t, p]) => `<div class="al s-${sv}" style="cursor:default"><div class="ic">${I(ic)}</div><div><b>${t}</b><p>${p}</p></div></div>`).join('');
@@ -1377,26 +1444,41 @@ $('#pSort').addEventListener('click', e => { const b = e.target.closest('.chip')
 $('#pq').addEventListener('input', prods);
 
 /* ---------- menu + report viewer ---------- */
-const MENU = [['home', 'home', 'داشبورد مدیرعامل', 'نمای کلی و هشدارها'], ['sales', 'bars', 'فروش', 'واحدها، استان‌ها، روند'], ['prod', 'box', 'محصولات', 'فروش، تخفیف، قیمت و استراتژی هر محصول'], ['calc', 'calc', 'ماشین‌حساب تخفیف', 'تخفیف، حاشیه سود و سربه‌سر'], ['ai', 'spark', 'دستیار هوش مصنوعی', 'پرسش و گزارش هوشمند'], ['mkt', 'mega', 'مارکتینگ', 'سگمنت، کمپین، نقشه راه'], ['brand', 'star', 'برندینگ', 'قفسه، معماری و ستون‌های برند'], ['report', 'file', 'گزارش تحلیل استراتژی', 'سند کامل استراتژی یکپارچه'], ['data', 'upload', 'ورود داده عاملین', 'دریافت فایل اکسل']];
+const MENU = [['home', 'home', 'داشبورد مدیرعامل', 'نمای کلی و هشدارها'], ['sales', 'bars', 'فروش', 'واحدها، استان‌ها، روند'], ['prod', 'box', 'محصولات', 'فروش، تخفیف، قیمت و استراتژی هر محصول'], ['calc', 'calc', 'ماشین‌حساب تخفیف', 'تخفیف، حاشیه سود و سربه‌سر'], ['ai', 'spark', 'مشاور ره‌نگاشت', 'پرسش، تحلیل و قدم بعدی'], ['mkt', 'mega', 'مارکتینگ', 'سگمنت، کمپین، نقشه راه'], ['brand', 'star', 'برندینگ', 'قفسه، معماری و ستون‌های برند'], ['report', 'file', 'گزارش تحلیل استراتژی', 'سند کامل استراتژی یکپارچه'], ['data', 'upload', 'ورود داده عاملین', 'دریافت فایل اکسل']];
 $('#menuBtn').addEventListener('click', () => openSheet(`<div class="hd"><h2>منوی بنیس</h2><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div><div class="alerts" style="margin-top:12px">${MENU.map(([v, ic, t, p]) => `<button class="al s-info" ${v === 'report' ? 'data-report' : `data-go="${v}"`}><div class="ic">${I(ic)}</div><div><b>${t}</b><p>${p}</p></div></button>`).join('')}</div>`));
-function report(ch) { closeSheet(); const f = $('#vframe'), u = window.REPORT_URL + (ch ? '#' + ch : ''); 
-  const jump = () => { try { const d = f.contentWindow.document, t = d.getElementById(ch || 's0'); if (t) t.scrollIntoView({behavior: 'instant', block: 'start'}); } catch (e) {} };
-  if (!f.getAttribute('src')) { f.addEventListener('load', () => [0, 400, 1200].forEach(ms => setTimeout(() => f._jump(), ms)), {once: true}); f.src = window.REPORT_URL; } else setTimeout(jump, 60);
-  f._jump = jump; $('#vfull').href = window.REPORT_URL; $('#viewer').classList.add('on'); }
-document.addEventListener('click', e => { if (e.target.closest('[data-report]')) report(); if (e.target.closest('[data-closev]')) $('#viewer').classList.remove('on'); });
+let stCh = 's1', stList = [];
+const isDark = () => { const h = document.documentElement.dataset.theme; return h ? h === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
+function stShow() {
+  const w = $('#stFrame').contentWindow; if (!w || !w.showCh) return;
+  if (!stList.length) { stList = w.CHAPS; $('#stChips').innerHTML = stList.map(([k, n]) => `<button class="chip" data-chap="${k}">${esc(n)}</button>`).join(''); }
+  let i = stList.findIndex(c => c[0] === stCh); if (i < 0) stCh = stList[i = 1][0];
+  w.showCh(stCh, isDark()); $('#stFrame').classList.add('on');
+  $('#stT').textContent = stList[i][1]; $('#stN').textContent = `تحلیل استراتژی یکپارچه · بخش ${fa(i + 1)} از ${fa(stList.length)}`;
+  $('#stPrev').disabled = !i; $('#stNext').disabled = i === stList.length - 1;
+  $$('#stChips .chip').forEach(c => { const on = c.dataset.chap === stCh; c.classList.toggle('on', on); if (on) c.parentNode.scrollTo({left: c.offsetLeft - c.parentNode.clientWidth / 2 + c.offsetWidth / 2, behavior: 'smooth'}); });
+}
+function report(ch) { stCh = ch || 's1'; if ($('#v-strat').classList.contains('on')) stShow(); else go('strat'); }
+window.openCh = report;
+const stGo = d => { const i = stList.findIndex(c => c[0] === stCh) + d; if (stList[i]) report(stList[i][0]); };
+$('#stPrev').addEventListener('click', () => stGo(-1)); $('#stNext').addEventListener('click', () => stGo(1));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => $('#v-strat').classList.contains('on') && stShow());
+document.addEventListener('click', e => { if (e.target.closest('[data-report]')) report(); });
 
 /* ---------- routing ---------- */
-const VIEWS = ['home', 'sales', 'prod', 'ai', 'mkt', 'brand', 'calc', 'data'];
+const VIEWS = ['home', 'sales', 'prod', 'ai', 'mkt', 'brand', 'calc', 'data', 'strat'];
 function go(v) {
   if (!VIEWS.includes(v)) v = 'home';
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $$('.tb').forEach(b => b.classList.toggle('on', b.dataset.go === v));
-  if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
-  $('#topsub').textContent = {home: 'نمای مدیرعامل · ۷ ماه نخست ۱۴۰۵', sales: 'کاوش فروش', prod: 'محصولات، تخفیف و قیمت', ai: 'دستیار هوش مصنوعی', calc: 'ماشین‌حساب تخفیف و حاشیه سود', data: 'دریافت فایل عاملین', mkt: 'مارکتینگ و استراتژی بازار', brand: 'برندینگ و جایگاه در قفسه'}[v];
-  closeSheet(); $('#viewer').classList.remove('on');
+  $$('.tb').forEach(b => b.classList.toggle('on', b.dataset.go === (v === 'strat' ? 'prod' : v === 'brand' ? 'mkt' : v)));
+  if (location.hash.slice(1) !== v) history[location.hash ? 'pushState' : 'replaceState'](null, '', '#' + v); // back button moves inside the app
+  $('#topsub').textContent = {home: 'نمای مدیرعامل · ۷ ماه نخست ۱۴۰۵', sales: 'کاوش فروش', prod: 'محصولات، تخفیف و قیمت', ai: 'مشاور کسب‌وکار شما', strat: 'تحلیل استراتژی یکپارچه', calc: 'ماشین‌حساب تخفیف و حاشیه سود', data: 'دریافت فایل عاملین', mkt: 'مارکتینگ و استراتژی بازار', brand: 'برندینگ و جایگاه در قفسه'}[v];
+  if (UPS.length) $('#topsub').textContent += ' · با فایل ورودی شما';
+  closeSheet();
   scrollTo({top: 0});
   requestAnimationFrame(() => $$('#v-' + v + ' .ch').forEach(c => c._draw && c._draw()));
   if (v === 'sales') units();
+  if (v === 'ai') greet();
+  if (v === 'strat') { const f = $('#stFrame'); if (f.src) stShow(); else { f.addEventListener('load', stShow, {once: true}); f.src = window.REPORT_URL; } }
 }
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('.tb'); if (b) go(b.dataset.go); });
 addEventListener('hashchange', () => go(location.hash.slice(1)));
