@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بنیس | دستیار هوشمند مدیریت</title>
+<meta name="claude:search" content="اپلیکیشن موبایلی دمو برای مدیرعامل یک شرکت کیک و بیسکویت: داشبورد فروش ماهانه، واحدهای فروش، محصولات و تخفیف‌ها. دستیار هوش مصنوعی برای پرسش و پاسخ و گزارش مدیریتی، ماشین‌حساب سریع تخفیف و حاشیه سود، و بخش دریافت فایل اکسل از عاملین فروش. ظاهر اپ موبایل با نوار پایین، رنگ سرمه‌ای و فیروزه‌ای و نمودارهای تعاملی.">
+<meta name="theme-color" content="#1d1434">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f9,#0c0918);--card:light-dark(#ffffff,#171128);--card2:light-dark(#f6f7fb,#1f1834);
+--ink:light-dark(#17122b,#eeecf7);--mute:light-dark(#6a6780,#a5a1bd);--line:light-dark(#e6e7ef,#2a2343);
+--brand:#16becf;--brand-ink:light-dark(#0a7f8b,#45d8e6);--navy:#1d1434;--navy2:#2a1f4d;
+--c1:#c2185b;--c2:#2563eb;--c3:#f59e0b;--c4:#0d9488;--c5:#7c3aed;--c6:#64748b;--c7:#ea580c;--c8:#0891b2;--c9:#92603a;
+--red:#e11d48;--amber:#d97706;--green:#059669;--blue:#2563eb;
+--r:20px;--sh:0 1px 2px rgb(20 14 50/.05),0 8px 24px -12px rgb(20 14 50/.18);
+--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;font-feature-settings:"ss01"}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;padding:calc(10px + var(--safe-t)) 16px 10px;display:flex;align-items:center;gap:10px}
+.top .logo{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.top .logo img{width:34px;height:34px;object-fit:contain}
+.top h1{margin:0;font-size:16px;font-weight:800;line-height:1.2}
+.top small{display:block;font-size:12px;opacity:.7;font-weight:400}
+.top .sp{flex:1}
+.ibtn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgb(255 255 255/.08);color:#fff;position:relative}
+.ibtn .dot{position:absolute;top:7px;left:8px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--navy)}
+
+main{max-width:1240px;margin:0 auto;padding:0 0 calc(110px + var(--safe-b))}
+.view{display:none;animation:in .35s ease both}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pad{padding:0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));padding:0 16px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;border:1px solid var(--line)}
+.card h3{margin:0 0 2px;font-size:16px;font-weight:800;line-height:1.35}
+.card .sub{margin:0 0 12px;color:var(--mute);font-size:13px}
+.hd{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.sec{margin:22px 16px 10px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.sec a,.link{font-size:13px;font-weight:700;color:var(--brand-ink);text-decoration:none;cursor:pointer}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:6px 16px 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgb(22 190 207/.38),transparent 65%);pointer-events:none}
+.hero-in{max-width:1208px;margin:0 auto;position:relative}
+.hello{font-size:14px;opacity:.75;margin:4px 0 0}
+.big{font-size:clamp(34px,9vw,52px);font-weight:800;line-height:1.05;margin:6px 0 4px;letter-spacing:-.5px}
+.big small{font-size:16px;font-weight:500;opacity:.7;margin-inline-start:6px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700}
+.up{background:rgb(16 185 129/.16);color:#10b981}.dn{background:rgb(225 29 72/.14);color:#f43f5e}
+.hero .pill.up{background:rgb(52 211 153/.18);color:#6ee7b7}
+.herochart{height:170px;margin:4px -8px 0;position:relative}
+.hero-tabs{display:flex;gap:6px;margin-top:10px}
+.htab{padding:6px 12px;border-radius:99px;background:rgb(255 255 255/.08);font-size:13px;color:#fff}
+.htab.on{background:var(--brand);color:var(--navy);font-weight:800}
+.curve{height:22px;background:var(--bg);border-radius:22px 22px 0 0;margin:0 -16px;position:relative}
+
+/* AI brief */
+.brief{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--brand),#7c3aed,var(--c1)) border-box;border:1.5px solid transparent}
+.aibadge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:99px;background:linear-gradient(120deg,var(--brand),#7c3aed);color:#fff;font-size:12px;font-weight:800}
+.aibadge svg.i{width:15px;height:15px}
+.botbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--mute);font-size:12px;font-weight:700}
+.botbadge svg.i{width:15px;height:15px}
+.brief ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.brief li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.brief li b{font-weight:800}
+.brief li i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:9px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:14px}
+.cta.alt{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.cta.brand{background:linear-gradient(120deg,var(--brand),#0b8796);color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* KPI */
+.kpis{display:flex;gap:12px;padding:2px 16px 6px;scroll-snap-type:x mandatory}
+.kpi{flex:0 0 min(72vw,230px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh);cursor:pointer;text-align:start}
+.kpi .l{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.kpi .l svg.i{width:16px;height:16px}
+.kpi .v{font-size:24px;font-weight:800;margin:4px 0 2px;line-height:1.2}
+.kpi .v small{font-size:12.5px;font-weight:500;color:var(--mute)}
+.kpi .spark{height:34px;margin-top:6px}
+
+/* bars */
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;cursor:pointer}
+.bar .t{height:10px;border-radius:6px;background:var(--card2);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .v{font-weight:700;font-size:13px}
+
+/* charts */
+.ch{position:relative;width:100%}
+.ch svg{display:block;width:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.55;box-shadow:0 10px 30px rgb(0 0 0/.25);opacity:0;transition:opacity .15s;z-index:5;white-space:nowrap}
+.tip b{font-weight:800}
+.tip .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.axis{font-size:11px;fill:var(--mute)}
+.donutwrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:380px){.donutwrap{grid-template-columns:1fr;justify-items:center}}
+
+/* alerts */
+.alerts{display:grid;gap:10px}
+.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px;border-radius:16px;background:var(--card2);border:1px solid var(--line);cursor:pointer;text-align:start;width:100%}
+.al .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.al b{font-size:14px;display:block;line-height:1.45}
+.al p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.sev{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:2px}
+.s-crit .ic{background:rgb(225 29 72/.12);color:var(--red)}.s-crit .sev{background:rgb(225 29 72/.12);color:var(--red)}
+.s-imp .ic{background:rgb(217 119 6/.13);color:var(--amber)}.s-imp .sev{background:rgb(217 119 6/.13);color:var(--amber)}
+.s-opp .ic{background:rgb(5 150 105/.13);color:var(--green)}.s-opp .sev{background:rgb(5 150 105/.13);color:var(--green)}
+.s-info .ic{background:rgb(37 99 235/.12);color:var(--blue)}.s-info .sev{background:rgb(37 99 235/.12);color:var(--blue)}
+
+/* segmented + chips */
+.seg{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line);padding:4px;border-radius:14px;margin:14px 16px 4px}
+.seg button{flex:1;min-height:40px;border-radius:11px;font-size:13.5px;font-weight:700;color:var(--mute);white-space:nowrap;padding:0 8px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.chips{display:flex;gap:8px;padding:8px 16px}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip i{width:8px;height:8px;border-radius:50%}
+.search{display:flex;align-items:center;gap:8px;margin:10px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;min-height:46px}
+.search input{flex:1;border:0;background:none;outline:0;font-size:16px;min-height:44px}
+
+/* list */
+.list{display:grid;gap:8px;padding:6px 16px}
+.li{display:grid;grid-template-columns:30px minmax(0,1fr) 70px auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;cursor:pointer;text-align:start;width:100%}
+.li .rk{width:30px;height:30px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--mute)}
+.li .nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .mt{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.li .vv{text-align:end;font-weight:800;font-size:14px;white-space:nowrap}
+.li .vv small{display:block;font-weight:600;font-size:11.5px}
+.li svg.sp{width:70px;height:28px}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:7px;background:var(--card2);border:1px solid var(--line)}
+.tag.A{color:var(--green)}.tag.B{color:var(--amber)}.tag.C{color:var(--red)}
+.tag.warn{color:var(--red);border-color:rgb(225 29 72/.3)}
+
+/* bottom sheet */
+.scrim{position:fixed;inset:0;background:rgb(10 6 25/.45);backdrop-filter:blur(2px);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:61;max-height:88vh;overflow:auto;background:var(--card);border-radius:26px 26px 0 0;padding:8px 16px calc(24px + var(--safe-b));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.2,1);max-width:720px;margin:0 auto;box-shadow:0 -20px 50px rgb(0 0 0/.25)}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.sheet h2{margin:0;font-size:20px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:12px 0}
+.stat{background:var(--card2);border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
+.stat .l{font-size:12px;color:var(--mute)}.stat .v{font-weight:800;font-size:17px}
+
+/* tabbar */
+.tabbar{position:fixed;z-index:40;inset:auto 0 0 0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + var(--safe-b));max-width:620px;margin:0 auto}
+@media(min-width:640px){.tabbar{bottom:14px;border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 40px -10px rgb(20 14 50/.35)}}
+.tb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mute);min-height:52px;justify-content:center;border-radius:14px}
+.tb.on{color:var(--brand-ink)}
+.tb.on svg.i{stroke-width:2.3}
+.tb.ai{position:relative}
+.tb.ai .orb{width:56px;height:56px;margin-top:-26px;border-radius:20px;background:conic-gradient(from 200deg,var(--brand),#7c3aed,var(--c1),var(--brand));display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px -6px rgb(124 58 237/.55);border:4px solid var(--bg);animation:glow 3.5s ease-in-out infinite}
+.tb.ai .orb svg.i{width:26px;height:26px}
+@keyframes glow{50%{box-shadow:0 10px 30px -4px rgb(22 190 207/.7)}}
+
+/* AI chat */
+.aihero{margin:0;background:var(--navy);color:#fff;padding:14px 16px 18px;position:relative;overflow:hidden}
+.aihero::after{content:"";position:absolute;width:300px;height:300px;inset:-120px auto auto -80px;background:radial-gradient(circle,rgb(124 58 237/.45),transparent 65%)}
+.aihero>*{position:relative;z-index:1}
+.aihero h2{margin:8px 0 2px;font-size:22px;font-weight:800}
+.aihero p{margin:0;opacity:.75;font-size:13.5px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgb(255 255 255/.1);padding:3px 10px;border-radius:99px}
+.status i{width:7px;height:7px;border-radius:50%;background:#fbbf24}
+.status.live i{background:#34d399;box-shadow:0 0 0 3px rgb(52 211 153/.25)}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.pst{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.1);border-radius:14px;padding:10px;font-size:12px;line-height:1.5}
+.pst b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px}
+.pst b svg.i{width:17px;height:17px;color:var(--brand)}
+.reports{display:flex;gap:10px;padding:14px 16px 4px}
+.rep{flex:0 0 min(62vw,210px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:start;box-shadow:var(--sh)}
+.rep .ri{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;color:#fff}
+.rep b{display:block;font-size:14.5px}.rep span{font-size:12.5px;color:var(--mute)}
+.thread{display:grid;gap:12px;padding:10px 16px 8px;max-width:820px;margin:0 auto}
+.msg{max-width:92%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.75;word-wrap:break-word}
+.msg.u{justify-self:start;background:var(--navy);color:#fff;border-end-start-radius:6px}
+.msg.a{justify-self:end;background:var(--card);border:1px solid var(--line);border-end-end-radius:6px;box-shadow:var(--sh)}
+.msg.a .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--brand-ink);margin-bottom:4px}
+.msg.a .who svg.i{width:15px;height:15px}
+.msg ul{margin:6px 0;padding-inline-start:18px}
+.msg li{margin:3px 0}
+.msg .src{margin-top:8px;font-size:11.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25;transform:translateY(-3px)}}
+.composer{position:sticky;bottom:calc(76px + var(--safe-b));z-index:20;margin:8px auto 0;max-width:820px;padding:0 12px}
+.cbox{display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 10px 30px -10px rgb(20 14 50/.3)}
+.cbox textarea{flex:1;border:0;outline:0;background:none;resize:none;min-height:44px;max-height:120px;padding:10px 10px;font-size:16px;line-height:1.5}
+.send{width:44px;height:44px;border-radius:14px;background:linear-gradient(120deg,var(--brand),#7c3aed);color:#fff;display:grid;place-items:center;flex:none}
+.send svg.i{transform:scaleX(-1)}
+.sugg{display:flex;gap:8px;padding:8px 16px 4px;max-width:852px;margin:0 auto}
+
+/* calculator */
+.calc{display:grid;gap:14px;padding:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.fld label output{color:var(--brand-ink);font-weight:800}
+.fld .hint{font-size:12px;color:var(--mute)}
+.inp{width:100%;min-height:46px;border-radius:13px;border:1px solid var(--line);background:var(--card2);padding:0 12px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--brand);height:28px}
+.result{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
+.result::before{content:"";position:absolute;width:260px;height:260px;inset:auto -80px -120px auto;background:radial-gradient(circle,rgb(22 190 207/.35),transparent 65%)}
+.result>*{position:relative}
+.gauge{display:grid;place-items:center;margin:4px 0 0}
+.gauge svg{width:min(100%,260px)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.rg{background:rgb(255 255 255/.07);border-radius:14px;padding:10px 12px}
+.rg .l{font-size:12px;opacity:.7}.rg .v{font-weight:800;font-size:16px}
+.ladder{display:grid;gap:6px;margin-top:6px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:13.5px}
+.step.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--card));font-weight:800}
+.note{font-size:12px;color:var(--mute);margin:10px 0 0;line-height:1.7}
+.warnbox{display:flex;gap:10px;padding:12px;border-radius:14px;background:rgb(225 29 72/.08);border:1px solid rgb(225 29 72/.25);font-size:13.5px;margin-top:12px}
+.warnbox svg.i{color:var(--red)}
+.okbox{background:rgb(5 150 105/.08);border-color:rgb(5 150 105/.25)}.okbox svg.i{color:var(--green)}
+
+/* data upload */
+.drop{border:2px dashed color-mix(in srgb,var(--brand) 55%,var(--line));border-radius:var(--r);padding:26px 16px;text-align:center;background:color-mix(in srgb,var(--brand) 5%,var(--card));cursor:pointer;display:block}
+.drop.over{background:color-mix(in srgb,var(--brand) 14%,var(--card))}
+.drop .bi{width:58px;height:58px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;background:var(--navy);color:var(--brand)}
+.drop b{display:block;font-size:16px}
+.steps{display:grid;gap:8px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:center;font-size:13.5px;opacity:.45;transition:opacity .3s}
+.st.on{opacity:1}
+.st .d{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);flex:none}
+.st.done .d{background:var(--green);color:#fff;border-color:var(--green)}
+.st .d svg.i{width:16px;height:16px}
+.st small{color:var(--mute);margin-inline-start:auto;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{color:var(--mute);font-weight:700;font-size:12px}
+.unit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.unit:last-child{border:0}
+.unit .av{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+.badge{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px}
+.b-ok{background:rgb(5 150 105/.12);color:var(--green)}.b-wait{background:rgb(217 119 6/.13);color:var(--amber)}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin:28px 16px 0;line-height:1.8}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 16px 0}
+.qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;text-align:center;line-height:1.35}
+.qa .qi{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:#fff;box-shadow:var(--sh)}
+.qa .qi svg.i{width:25px;height:25px}
+.banner{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:14px;border-radius:var(--r);background:linear-gradient(120deg,var(--navy),#123f55);color:#fff;text-align:start;width:calc(100% - 32px)}
+.banner .bi2{width:46px;height:46px;border-radius:14px;background:rgb(255 255 255/.1);display:grid;place-items:center;color:var(--brand);flex:none}
+.banner b{display:block;font-size:15px}.banner span{font-size:12.5px;opacity:.75}
+.hs{display:flex;gap:12px;padding:2px 16px 8px;scroll-snap-type:x mandatory}
+.segc{flex:0 0 min(78vw,290px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:start;box-shadow:var(--sh);border-top:5px solid var(--sc)}
+.segc b{font-size:14.5px;display:block;line-height:1.45}.segc p{margin:6px 0;font-size:12.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.score{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.score .t{flex:1;height:7px;border-radius:5px;background:var(--card2);overflow:hidden}.score .t i{display:block;height:100%;border-radius:5px}
+.camp{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:start;width:100%}
+.camp .cs{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.camp b{display:block;font-size:14.5px}.camp span{font-size:12.5px;color:var(--mute)}
+.p4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.p4 div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13.5px}
+.p4 h4{margin:0 0 4px;font-size:15px;color:var(--brand-ink)}
+.tl{display:grid;gap:14px}
+.tl h4{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:8px}
+.tl h4 i{width:10px;height:10px;border-radius:50%}
+.rm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 12px;border-inline-start:3px solid var(--line);margin-inline-start:4px;font-size:13.5px}
+.rm small{display:block;color:var(--mute);font-size:12px}
+.imp{display:flex;gap:2px}.imp i{width:6px;height:14px;border-radius:2px;background:var(--line)}.imp i.on{background:var(--c4)}
+.ladder4{display:grid;gap:8px}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-radius:14px;color:#fff;align-items:center}
+.lv b{font-size:15px}.lv span{font-size:12.5px;opacity:.85}.lv em{font-style:normal;font-weight:800;font-size:13px;background:rgb(255 255 255/.18);padding:2px 9px;border-radius:99px}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pl{padding:14px;border-radius:16px;background:var(--card2);border:1px solid var(--line);text-align:center;font-weight:800;font-size:14px}
+.pl svg.i{display:block;margin:0 auto 6px;color:var(--brand-ink);width:26px;height:26px}
+.hero .bar{color:#fff}.hero .bar .t{background:rgb(255 255 255/.1)}
+.viewer{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
+.viewer.on{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:calc(8px + var(--safe-t)) 12px 8px;background:var(--navy);color:#fff}
+.vbar b{flex:1;font-size:14.5px}
+.vbar a{color:var(--brand);font-size:13px;font-weight:700;text-decoration:none}
+.viewer iframe{flex:1;border:0;width:100%;background:#fff}
+.lock{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 80% 0,rgb(22 190 207/.35),transparent 50%),radial-gradient(circle at 0 100%,rgb(124 58 237/.35),transparent 50%),var(--navy);color:#fff;display:grid;place-items:center;padding:24px 16px calc(24px + var(--safe-b));transition:opacity .4s,transform .4s}
+.lock.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.lkin{width:min(100%,320px);text-align:center}
+.lklogo{width:74px;height:74px;border-radius:22px;background:#fff;margin:0 auto 14px;display:grid;place-items:center;box-shadow:0 12px 30px rgb(0 0 0/.3)}
+.lklogo img{width:62px;height:62px;object-fit:contain}
+.lock h1{font-size:20px;margin:0 0 4px;font-weight:800}
+.lock p{margin:0 0 18px;opacity:.75;font-size:14px;min-height:22px}
+.pw{display:grid;gap:12px}
+.pw input{width:100%;min-height:52px;border-radius:14px;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.08);color:#fff;text-align:center;font-size:18px;padding:0 14px}
+.pw .cta{min-height:50px;font-size:16px}
+.pw.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lock small{display:block;margin-top:24px;opacity:.5;font-size:12px}
+/* products */
+.th{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none;font-weight:800;font-size:13px;color:var(--fc,var(--c6));position:relative}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.th.xl{width:84px;height:84px;border-radius:20px}
+.pb{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;text-align:start;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pb:last-child{border:0}.pb .th{grid-row:span 2}.pb .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb .v{font-weight:800}.pb .v small{font-weight:500;color:var(--mute)}
+.pb .t{grid-column:2/-1;height:8px;border-radius:5px;background:var(--card2);overflow:hidden;display:flex}.pb .t i{display:block;height:100%}
+.wide{grid-column:1/-1}
+.mini{display:inline-flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:3px;margin-bottom:10px}
+.mini button{padding:0 12px;min-height:34px;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--mute)}.mini button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.tm [data-p],.bub [data-p]{cursor:pointer}
+.hm{display:grid;grid-template-columns:minmax(0,8.5em) repeat(7,minmax(0,1fr));gap:3px;font-size:11.5px;align-items:center}
+.hm button.n{font-size:12.5px;font-weight:700;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:30px}
+.hm .c{height:30px;border-radius:7px;display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.hm .z{border:1.5px dashed var(--red);color:var(--red)}
+.hm .h{text-align:center;color:var(--mute)}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;border-inline-start:5px solid var(--fc);padding:0 14px}
+.fcard summary{list-style:none;cursor:pointer;padding:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.fcard summary::-webkit-details-marker{display:none}.fcard summary b{display:block;font-size:15px}.fcard summary span.s{font-size:12.5px;color:var(--mute)}
+.fcard dl{margin:0 0 12px;display:grid;gap:8px;font-size:13.5px}.fcard dt{font-weight:800;font-size:12px;color:var(--mute)}.fcard dd{margin:0}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.chap button{min-height:54px;padding:8px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);text-align:start;font-size:13px;font-weight:700}
+.kv{font-size:26px;font-weight:800;line-height:1.3}
+.basis{display:flex;gap:8px;font-size:12.5px;color:var(--mute);margin:12px 16px 0;line-height:1.7}.basis svg.i{width:18px;height:18px;margin-top:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px){.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.kpi{flex:auto}.herochart{height:210px}}
+</style>
+</head>
+<body>
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="ورود با رمز">
+  <div class="lkin">
+    <div class="lklogo"><img id="lkLogo" alt="بنیس"></div>
+    <h1>بنیس · دستیار مدیریت</h1>
+    <p id="lkMsg">رمز ورود را وارد کنید</p>
+    <form class="pw" id="lkForm"><input type="password" id="lkPw" autocomplete="current-password" autocapitalize="none" spellcheck="false" dir="ltr" aria-label="رمز ورود" required><button class="cta brand">ورود</button></form>
+    <small>داده‌ها رمزگذاری شده‌اند · ره‌نگاشت</small>
+  </div>
+</div>
+<header class="top">
+  <div class="logo"><img id="logo" alt="بنیس"></div>
+  <div><h1>بنیس · دستیار مدیریت</h1><small id="topsub">نمای مدیرعامل · ۷ ماه نخست ۱۴۰۵</small></div>
+  <div class="sp"></div>
+  <button class="ibtn" id="menuBtn" aria-label="منو"><svg class="i"><use href="#i-grid"/></svg></button>
+  <button class="ibtn" id="bell" aria-label="هشدارها"><svg class="i"><use href="#i-bell"/></svg><span class="dot" id="bellN"></span></button>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero"><div class="hero-in">
+    <p class="hello" id="hello"></p>
+    <div class="big num" id="heroBig"></div>
+    <div class="row"><span class="pill up" id="heroDelta"></span><span style="font-size:13px;opacity:.7" id="heroNote"></span></div>
+    <div class="hero-tabs" id="heroTabs"></div>
+    <div class="herochart ch" id="heroChart"></div>
+    <div class="curve"></div>
+  </div></div>
+
+  <div class="pad"><div class="card brief">
+    <div class="hd"><div><span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>محاسبه ماشین</span><h3 style="margin-top:8px">خلاصه مدیریتی</h3></div>
+    <button class="link" data-go="ai">گفتگو ←</button></div>
+    <ul id="brief"></ul>
+    <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="یک گزارش مدیریتی کوتاه از وضعیت فروش بده و سه تصمیم کلیدی پیشنهاد کن"><svg class="i"><use href="#i-spark"/></svg>گزارش کامل از دستیار</button></div>
+  </div></div>
+
+  <div class="quick">
+    <button class="qa" data-go="calc"><span class="qi" style="background:var(--c4)"><svg class="i"><use href="#i-calc"/></svg></span>ماشین‌حساب تخفیف</button>
+    <button class="qa" data-go="mkt"><span class="qi" style="background:var(--c2)"><svg class="i"><use href="#i-mega"/></svg></span>مارکتینگ</button>
+    <button class="qa" data-report><span class="qi" style="background:var(--c5)"><svg class="i"><use href="#i-file"/></svg></span>گزارش استراتژی</button>
+    <button class="qa" data-go="data"><span class="qi" style="background:var(--c7)"><svg class="i"><use href="#i-upload"/></svg></span>ورود اکسل</button>
+  </div>
+  <h2 class="sec">شاخص‌های کلیدی <span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>محاسبه ماشین</span></h2>
+  <div class="kpis scroll" id="kpis"></div>
+
+  <h2 class="sec">تصویر فروش</h2>
+  <div class="grid">
+    <div class="card"><h3>فروش ماهانه به تفکیک کانال</h3><p class="sub">کارتن · روی هر ستون بزنید</p><div class="ch" id="chStack"></div><div class="legend" id="lgStack"></div></div>
+    <div class="card"><h3>سهم کانال‌های فروش</h3><p class="sub">۷ ماه ۱۴۰۵</p><div class="donutwrap"><div class="ch" id="chDonut"></div><div class="bars" id="donutBars"></div></div></div>
+    <div class="card"><div class="hd"><div><h3>۱۰ واحد فروش برتر</h3><p class="sub">سهم از کل شرکت</p></div><button class="link" data-go="sales">همه ←</button></div><div class="bars" id="topUnits"></div></div>
+    <div class="card"><div class="hd"><div><h3>هشدارهای ماشین</h3><p class="sub">تشخیص خودکار از داده</p></div><span class="botbadge"><svg class="i"><use href="#i-bot"/></svg>ربات پایش</span></div><div class="alerts" id="alertsHome"></div></div>
+    <div class="card"><h3>هدف در برابر فروش نمایندگی‌ها</h3><p class="sub" id="tgtSub"></p><div class="ch" id="chTarget"></div><div class="legend"><span><i style="background:var(--c6)"></i>هدف</span><span><i style="background:var(--c2)"></i>فروش</span></div></div>
+    <div class="card"><h3>سبد محصول به تفکیک خانواده</h3><p class="sub">سهم کارتن · روی هر ردیف بزنید</p><div class="bars" id="famBars"></div></div>
+  </div>
+  <h2 class="sec">محصولات <button class="link" data-go="prod">بخش محصولات ←</button></h2>
+  <div class="grid">
+    <div class="card"><h3>محصولات پرفروش</h3><p class="sub">کارتن ۷ ماه · نوار = سهم</p><div id="hmTop"></div></div>
+    <div class="card"><div class="hd"><div><h3>محصولات با بیشترین تخفیف</h3><p class="sub">تخفیف به فروش خالص · ۹ شعبه شمال</p></div><button class="link" data-ptab="disc">تحلیل ←</button></div><div id="hmDisc"></div></div>
+  </div>
+  <p class="foot">نسخه نمایشی · داده واقعی فروش فروردین تا مهر ۱۴۰۵ از فایل‌های اکسل شعبات و عاملین<br>طراحی و تحلیل: ره‌نگاشت</p>
+</section>
+
+<!-- SALES -->
+<section class="view" id="v-sales">
+  <div class="seg" id="salesSeg"><button data-s="units" class="on">واحدها</button><button data-s="prods">محصولات</button><button data-s="prov">استان‌ها</button><button data-s="trend">روند ۳ ساله</button></div>
+  <button class="banner" data-go="calc"><span class="bi2"><svg class="i"><use href="#i-calc"/></svg></span><span style="flex:1"><b>ماشین‌حساب سریع تخفیف</b><span>برای این حجم سفارش چقدر تخفیف بدهیم؟</span></span><svg class="i"><use href="#i-chev"/></svg></button>
+  <div id="s-units">
+    <div class="search"><svg class="i mute"><use href="#i-search"/></svg><input id="uq" placeholder="جستجوی شهر یا شعبه…" aria-label="جستجوی واحد"></div>
+    <div class="chips scroll" id="chFilter"></div>
+    <div class="list" id="unitList"></div>
+  </div>
+  <div id="s-prov" hidden><div class="pad" style="margin-top:12px"><div class="card"><h3>فروش به تفکیک استان</h3><p class="sub">کارتن ۷ ماه · ۳۱ استان</p><div class="bars" id="provBars"></div></div></div></div>
+  <div id="s-trend" hidden><div class="grid" style="margin-top:12px">
+    <div class="card"><h3 id="trTitle"></h3><p class="sub">۸ شعبه مشترک شمال و شمال‌غرب (بدون قزوین که در ۱۴۰۴ نبود)</p><div class="seg" id="trSeg" style="margin:0 0 10px"><button data-t="k" class="on">کارتن</button><button data-t="r">ریال</button><button data-t="c">مشتری</button></div><div class="ch" id="chTrend"></div><div class="legend"><span><i style="background:var(--c6)"></i>۱۴۰۳</span><span><i style="background:var(--c3)"></i>۱۴۰۴</span><span><i style="background:var(--c1)"></i>۱۴۰۵</span></div></div>
+    <div class="card"><h3>مقایسه ۷ ماه ۱۴۰۵ با ۱۴۰۴</h3><p class="sub">محاسبه ماشین</p><div class="stats" id="trStats"></div><div class="warnbox" id="trWarn"></div></div>
+  </div></div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="view" id="v-prod">
+  <div class="hero"><div class="hero-in">
+    <p class="hello">فروش محصولات · ۷ ماه ۱۴۰۵</p>
+    <div class="big num" id="prBig"></div>
+    <div class="rgrid" id="prKpi" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:16px"></div>
+    <div class="curve"></div>
+  </div></div>
+  <div class="seg" id="prSeg" style="margin-top:0"><button data-t="over" class="on">فروش</button><button data-t="disc">تخفیف</button><button data-t="price">قیمت</button><button data-t="strat">استراتژی</button><button data-t="list">فهرست</button></div>
+  <div id="p-over">
+    <p class="basis" id="prBasis"></p>
+    <div class="grid" style="margin-top:12px">
+      <div class="card wide"><h3>نقشه سبد محصول</h3><p class="sub">مساحت = کارتن · روی هر محصول بزنید</p><div class="mini" id="tmMode"><button data-m="fam" class="on">رنگ: خانواده</button><button data-m="disc">رنگ: تخفیف</button></div><div class="ch tm" id="chTree"></div><div class="legend" id="lgTree"></div></div>
+      <div class="card"><h3>۱۰ محصول پرفروش</h3><p class="sub">کارتن و سهم از فروش محصولات</p><div id="prTop"></div></div>
+      <div class="card"><h3>چند کالا فروش را می‌سازند؟</h3><p class="sub">سهم تجمعی از پرفروش‌ترین تا کم‌فروش‌ترین</p><div class="ch" id="chPareto"></div><div class="stats" id="abcStats"></div></div>
+      <div class="card"><h3>فروش ماهانه خانواده‌ها</h3><p class="sub">عاملین، تهران و کرج · روی هر ستون بزنید</p><div class="ch" id="chFamM"></div><div class="legend" id="lgFamM"></div></div>
+      <div class="card"><h3>شتاب مهر</h3><p class="sub">مهر نسبت به میانگین ۶ ماه قبل · کالاهای بالای ۵٬۰۰۰ کارتن · عاملین، تهران و کرج</p><div id="prMom"></div></div>
+      <div class="card wide"><h3>نبض ماهانه ۱۵ محصول برتر</h3><p class="sub">هزار کارتن · پررنگ‌تر = نزدیک‌تر به بهترین ماه همان محصول · خط‌چین قرمز = بدون فروش · عاملین، تهران و کرج</p><div class="hm" id="prHeat"></div></div>
+    </div>
+  </div>
+  <div id="p-disc" hidden>
+    <p class="basis"><svg class="i"><use href="#i-alert"/></svg><span>داده تخفیف فقط از ۹ شعبه شمال و شمال‌غرب است. درصدها نسبت به <b>فروش خالص</b>اند؛ یعنی ۱۰۰٪ برابر با نصف قیمت فهرست است.</span></p>
+    <div class="grid" style="margin-top:12px">
+      <div class="card wide"><h3>کدام محصول با تخفیف می‌فروشد؟</h3><p class="sub">راست‌تر = فروش بیشتر · بالاتر = تخفیف بیشتر · اندازه = ریال تخفیف</p><div class="ch bub" id="chBub"></div><div class="legend" id="lgBub"></div></div>
+      <div class="card"><h3>بیشترین مبلغ تخفیف</h3><p class="sub">میلیارد ریال در ۷ ماه</p><div id="prDiscR"></div></div>
+      <div class="card"><h3>ترکیب تخفیف هر خانواده</h3><p class="sub">درصد از فروش خالص همان خانواده</p><div id="prDiscF"></div><div class="legend"><span><i style="background:var(--c2)"></i>نقدی</span><span><i style="background:var(--c3)"></i>حجمی</span><span><i style="background:var(--c1)"></i>جایزه کالایی</span></div></div>
+      <div class="card"><h3>فروش در هر سطح تخفیف</h3><p class="sub">سهم از فروش خالص ریالی</p><div class="bars" id="prBuck"></div></div>
+      <div class="card"><h3>اگر سقف تخفیف بگذاریم؟</h3><p class="sub">با فرض ثابت ماندن حجم فروش؛ سقف بالای صرفه‌جویی است، نه پیش‌بینی</p><div class="fld"><label for="capR">سقف تخفیف (از فروش خالص) <output id="capO"></output></label><input type="range" id="capR" min="5" max="60" step="5" value="15"></div><div class="stats" id="capS"></div><div id="capL"></div></div>
+    </div>
+  </div>
+  <div id="p-price" hidden>
+    <p class="basis"><svg class="i"><use href="#i-alert"/></svg><span>قیمت‌ها از ۹ شعبه شمال و شمال‌غرب است. قیمت فهرست = خالص + تخفیف‌ها (برآوردی). بهای تمام‌شده در داده نیست، پس سود هر محصول هنوز معلوم نیست.</span></p>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><h3>قیمت فهرست تا قیمت خالص</h3><p class="sub">هزار ریال هر کارتن · ۱۲ محصول با بیشترین فروش ریالی · بخش روشن = تخفیف</p><div id="prDumb"></div></div>
+      <div class="card"><h3>ریال خالص هر کیلو در خانواده‌ها</h3><p class="sub">میلیون ریال</p><div class="bars" id="prKg"></div></div>
+      <div class="card"><h3>گران‌ترین‌ها در هر کیلو</h3><p class="sub">میلیون ریال خالص · کالاهای کلاس A و B</p><div id="prKgT"></div></div>
+      <div class="card"><h3>ارزان‌ترین‌ها در هر کیلو</h3><p class="sub">میلیون ریال خالص · کالاهای کلاس A و B</p><div id="prKgB"></div></div>
+    </div>
+  </div>
+  <div id="p-strat" hidden>
+    <div class="grid" style="margin-top:12px">
+      <div class="card wide brief"><div class="hd"><div><h3>تحلیل استراتژی یکپارچه بنیس</h3><p class="sub">گزارش کامل ره‌نگاشت؛ مستقیم به فصل دلخواه بروید</p></div></div><div class="chap" id="chaps"></div><div class="row" style="margin-top:12px"><button class="cta brand" data-report><svg class="i"><use href="#i-file"/></svg>گزارش کامل</button></div></div>
+      <div class="card"><h3>نقش محصولات در سبد</h3><p class="sub">طبقه‌بندی ماشین؛ یک کالا می‌تواند دو نقش داشته باشد · بزنید تا فهرست باز شود</p><div class="bars" id="prRoles"></div></div>
+      <div class="card"><h3>تخفیف و رشد خانواده‌ها</h3><p class="sub">تصمیم سریع: کجا جایزه کم شود، کجا سرمایه‌گذاری</p><div class="scroll"><table id="prFamT"></table></div></div>
+    </div>
+    <h2 class="sec">شناسنامه استراتژیک خانواده‌ها</h2>
+    <div class="grid" id="famCards"></div>
+  </div>
+  <div id="p-list" hidden>
+    <div class="search"><svg class="i mute"><use href="#i-search"/></svg><input id="pq" placeholder="جستجوی محصول…" aria-label="جستجوی محصول"></div>
+    <div class="chips scroll" id="pFilter"></div>
+    <div class="chips scroll" id="pSort" style="padding-top:0"></div>
+    <div class="list" id="prodList"></div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="view" id="v-ai">
+  <div class="aihero">
+    <div class="row" style="justify-content:space-between"><span class="aibadge"><svg class="i"><use href="#i-spark"/></svg>دستیار هوشمند بنیس</span><span class="status" id="aiStatus"><i></i><span>در حال اتصال…</span></span></div>
+    <h2>از داده‌های فروش بپرسید</h2>
+    <p>جمع‌آوری و محاسبه با ربات و ماشین؛ تفسیر، پیش‌بینی و پیشنهاد تصمیم با هوش مصنوعی.</p>
+    <div class="pipe">
+      <div class="pst"><b><svg class="i"><use href="#i-bot"/></svg>ربات</b>دریافت اکسل عاملین، پاک‌سازی، یکپارچه‌سازی</div>
+      <div class="pst"><b><svg class="i"><use href="#i-cpu"/></svg>ماشین</b>محاسبه شاخص، ABC، حاشیه سود، هشدار</div>
+      <div class="pst"><b><svg class="i"><use href="#i-spark"/></svg>هوش مصنوعی</b>تفسیر، ریشه‌یابی، پیشنهاد تصمیم</div>
+    </div>
+  </div>
+  <div class="reports scroll" id="reports"></div>
+  <div class="thread" id="thread" aria-live="polite"></div>
+  <div class="sugg scroll" id="sugg"></div>
+  <div class="composer"><form class="cbox" id="cform"><textarea id="q" rows="1" placeholder="مثلاً: چرا فروش شعبات شمال افت کرده؟" aria-label="پرسش از دستیار"></textarea><button class="send" aria-label="ارسال"><svg class="i"><use href="#i-send"/></svg></button></form></div>
+</section>
+
+<!-- MARKETING -->
+<section class="view" id="v-mkt">
+  <div class="aihero">
+    <div class="row" style="justify-content:space-between"><span class="aibadge" style="background:linear-gradient(120deg,#2563eb,var(--brand))"><svg class="i"><use href="#i-mega"/></svg>مارکتینگ</span><span class="status live"><i></i>بر پایه گزارش استراتژی</span></div>
+    <h2>بازار، مشتری و کمپین</h2>
+    <p>سگمنت‌های هدف، کمپین‌های اولویت‌دار، آمیزه بازاریابی و نقشه راه ۱۲ ماهه بنیس.</p>
+    <div class="row" style="margin-top:14px"><button class="cta brand" data-report><svg class="i"><use href="#i-file"/></svg>گزارش کامل تحلیل استراتژی</button><button class="cta alt" style="background:rgb(255 255 255/.1);color:#fff;border-color:rgb(255 255 255/.15)" data-ask="بر اساس گزارش استراتژی، سه اقدام بازاریابی اولویت‌دار سه ماه آینده بنیس چیست؟"><svg class="i"><use href="#i-spark"/></svg>پیشنهاد AI</button></div>
+  </div>
+  <button class="banner" data-go="brand"><span class="bi2"><svg class="i"><use href="#i-star"/></svg></span><span style="flex:1"><b>برندینگ</b><span>جایگاه در قفسه، معماری و ریسک‌های برند</span></span><svg class="i"><use href="#i-chev"/></svg></button>
+  <h2 class="sec">سگمنت‌های بازار <span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>امتیاز جذابیت</span></h2>
+  <div class="hs scroll" id="segList"></div>
+  <h2 class="sec">کمپین‌های پیشنهادی</h2>
+  <p class="pad mute" style="margin:-6px 0 4px;font-size:13px">هدف را انتخاب کنید؛ ماشین ۱۳ ایده کمپین را با شواهد داده امتیاز می‌دهد.</p>
+  <div class="chips scroll" id="campGoal"></div>
+  <div class="list" id="campList"></div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><h3>آمیزه بازاریابی (4P)</h3><p class="sub">جهت‌گیری پیشنهادی گزارش استراتژی</p><div class="p4" id="mix4p"></div></div>
+    <div class="card"><h3>قواعد تخفیف و پروموشن</h3><p class="sub">از «جایزه به مغازه‌دار» به «دلیل خرید برای مصرف‌کننده»</p><div class="alerts" id="promo"></div></div>
+    <div class="card"><h3>نقشه راه ۱۲ ماهه</h3><p class="sub">میله سبز = اثر · مسئول هر اقدام</p><div class="tl" id="roadmap"></div></div>
+  </div>
+</section>
+
+<!-- BRANDING -->
+<section class="view" id="v-brand">
+  <div class="hero"><div class="hero-in">
+    <span class="aibadge" style="background:linear-gradient(120deg,var(--c1),#7c3aed);margin-top:8px"><svg class="i"><use href="#i-star"/></svg>برندینگ</span>
+    <p class="hello">حضور بنیس در قفسه ۱٬۲۵۹ فروشگاه کرج</p>
+    <div class="big num" id="brBig"></div>
+    <div class="row"><span class="pill dn" id="brDelta"></span></div>
+    <div class="bars" id="brHero" style="margin:16px 0 6px"></div>
+    <div class="curve"></div>
+  </div></div>
+  <div class="grid">
+    <div class="card"><h3>تنوع کالا در قفسه</h3><p class="sub">میانگین SKU هر برند در فروشگاه‌های دارای آن برند</p><div class="bars" id="brSku"></div></div>
+    <div class="card"><h3>مشتریان فروشگاهی کرج</h3><p class="sub">پرسشگری ۱٬۲۵۹ فروشگاه</p><div class="stats" id="krStats"></div><div class="warnbox"><svg class="i"><use href="#i-alert"/></svg><div>علت اول غیرفعال شدن: <b>عدم حضور ویزیتور</b> (۳۲۹ اشاره). مشکل «نخواستن» نیست، «سر نزدن» است.</div></div></div>
+    <div class="card"><h3>معماری برند پیشنهادی</h3><p class="sub">نردبان ۴ پله · شاخص قیمت و سقف تخفیف</p><div class="ladder4" id="ladder4"></div></div>
+    <div class="card"><h3>ستون‌های برند بنیس</h3><p class="sub">آنچه بنیس باید در ذهن مشتری باشد</p><div class="pillars" id="pillars"></div><p class="note"><b>آنچه بنیس نیست:</b> ارزان‌ترین گزینه قفسه (این نقش به برند اقتصادی جدا می‌رسد) و برند لوکس.</p></div>
+    <div class="card"><h3>نقش محصولات در سبد برند</h3><p class="sub">طبقه‌بندی ماشین بر اساس حجم، تخفیف و قیمت هر کیلو</p><div class="bars" id="roles"></div></div>
+    <div class="card"><h3>ریسک‌های برند</h3><p class="sub">از گزارش استراتژی</p><div class="alerts" id="brRisk"></div>
+      <div class="row" style="margin-top:12px"><button class="cta brand" data-ask="استراتژی برند بنیس را تحلیل کن: جایگاه در قفسه، معماری برند و زیربرندها. سه تصمیم برندینگ پیشنهاد بده"><svg class="i"><use href="#i-spark"/></svg>تحلیل برند با AI</button></div></div>
+  </div>
+</section>
+
+<!-- CALC -->
+<section class="view" id="v-calc">
+  <h2 class="sec" style="margin-top:16px">ماشین‌حساب سریع تخفیف <span class="botbadge"><svg class="i"><use href="#i-cpu"/></svg>محاسبه آنی</span></h2>
+  <p class="pad mute" style="margin:-4px 0 12px;font-size:13.5px">کالا و حجم سفارش را بدهید؛ ماشین تخفیف مناسب، حاشیه سود و نقطه سربه‌سر را حساب می‌کند.</p>
+  <div class="calc">
+    <div class="card">
+      <div class="fld"><label for="cp">کالا</label><select class="inp" id="cp"></select><span class="hint" id="cpHint"></span></div>
+      <div class="fld"><label for="cprice">قیمت فهرست هر کارتن، پیش از تخفیف (تومان)</label><input class="inp num" id="cprice" inputmode="numeric"><span class="hint">پیش‌فرض برآوردی: ریال خالص + تخفیف‌های نقدی، حجمی و کالایی همین کالا (شعبات شمال)</span></div>
+      <div class="fld"><label for="cvol">حجم سفارش <output id="ovol"></output></label><input type="range" id="cvol" min="10" max="3000" step="10" value="300"></div>
+      <div class="fld"><label for="ccost">بهای تمام‌شده (درصد قیمت فهرست) <output id="ocost"></output></label><input type="range" id="ccost" min="40" max="95" step="1" value="72"><span class="hint">۷۲٪ فرض است، نه داده؛ عدد واقعی را از مالی بگیرید و اینجا وارد کنید</span></div>
+      <div class="fld"><label for="cmin">حداقل حاشیه سود مجاز <output id="omin"></output></label><input type="range" id="cmin" min="0" max="30" step="1" value="10"></div>
+      <div class="fld" style="margin:0"><label for="cel">اثر تخفیف بر حجم (به ازای هر ۱۰٪ تخفیف) <output id="oel"></output></label><input type="range" id="cel" min="0" max="60" step="5" value="20"></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="result">
+        <div class="row" style="justify-content:space-between"><b>تخفیف پیشنهادی</b><span class="status live" style="background:rgb(255 255 255/.1)"><i></i>به‌روز با هر تغییر</span></div>
+        <div class="gauge" id="gauge"></div>
+        <div class="rgrid" id="rgrid"></div>
+        <div style="margin-top:10px;font-size:13px;opacity:.85" id="giftEq"></div>
+      </div>
+      <div class="card"><h3>پلکان تخفیف بر اساس حجم</h3><p class="sub">برای همین کالا با حاشیه فعلی</p><div class="ladder" id="ladder"></div><div id="cwarn"></div></div>
+      <div class="card"><h3>سود کل در برابر درصد تخفیف</h3><p class="sub">با فرض اثر تخفیف بر حجم · نقطه بهینه مشخص است</p><div class="ch" id="chProfit"></div><div class="legend"><span><i style="background:var(--c4)"></i>سود کل</span><span><i style="background:var(--c1)"></i>تخفیف پیشنهادی</span><span><i style="background:var(--c3)"></i>بیشینه سود</span></div>
+      <div class="row" style="margin-top:12px"><button class="cta alt" id="askCalc"><svg class="i"><use href="#i-spark"/></svg>تحلیل این سناریو با AI</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section class="view" id="v-data">
+  <h2 class="sec" style="margin-top:16px">ورود داده عاملین <span class="botbadge"><svg class="i"><use href="#i-bot"/></svg>ربات دریافت</span></h2>
+  <div class="grid">
+    <div class="card">
+      <label class="drop" id="drop" for="file"><div class="bi"><svg class="i" style="width:28px;height:28px"><use href="#i-upload"/></svg></div><b>فایل اکسل فروش را اینجا بیندازید</b><span class="mute" style="font-size:13px">xlsx، xls یا csv · هر عامل فایل ماهانه خودش را می‌فرستد</span></label>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="cta alt" id="demoFile"><svg class="i"><use href="#i-file"/></svg>آزمایش با فایل نمونه</button></div>
+      <div class="steps" id="steps"></div>
+      <div id="upOut"></div><div id="upErr"></div><div id="upList" style="margin-top:12px"></div>
+      <p class="note">فایل‌های ثبت‌شده به‌صورت رمزگذاری‌شده فقط در همین مرورگر می‌مانند. فروش واحدها، استان‌ها، شاخص‌ها و هشدارها به‌روز می‌شوند؛ جدول محصولات تغییر نمی‌کند.</p>
+    </div>
+    <div class="card"><div class="hd"><div><h3>وضعیت ارسال گزارش مهر</h3><p class="sub" id="subStat"></p></div></div><div id="unitsStat" style="max-height:440px;overflow:auto"></div></div>
+    <div class="card"><h3>این بخش در نسخه نهایی چه می‌کند؟</h3>
+      <div class="alerts" style="margin-top:10px">
+        <div class="al s-info"><div class="ic"><svg class="i"><use href="#i-bot"/></svg></div><div><b>ربات: دریافت خودکار</b><p>فایل‌ها از تلگرام، ایمیل یا همین صفحه می‌رسند؛ ارقام فارسی، سرستون‌های ناهمسان و فایل تکراری خودکار اصلاح می‌شوند.</p></div></div>
+        <div class="al s-opp"><div class="ic"><svg class="i"><use href="#i-cpu"/></svg></div><div><b>ماشین: محاسبه و هشدار</b><p>هر شب شاخص‌ها، تحقق هدف، ABC، حاشیه سود و هشدارها دوباره حساب می‌شوند.</p></div></div>
+        <div class="al s-imp"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><b>هوش مصنوعی: تفسیر و پیشنهاد</b><p>خلاصه هفتگی برای مدیرعامل، ریشه‌یابی افت فروش و پاسخ به پرسش‌ها به زبان فارسی.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tb" data-go="home"><svg class="i"><use href="#i-home"/></svg>خانه</button>
+  <button class="tb" data-go="sales"><svg class="i"><use href="#i-bars"/></svg>فروش</button>
+  <button class="tb ai" data-go="ai"><span class="orb"><svg class="i"><use href="#i-spark"/></svg></span>دستیار AI</button>
+  <button class="tb" data-go="prod"><svg class="i"><use href="#i-box"/></svg>محصولات</button>
+  <button class="tb" data-go="mkt"><svg class="i"><use href="#i-mega"/></svg>مارکتینگ</button>
+</nav>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="گزارش استراتژی"><div class="vbar"><button class="ibtn" data-closev aria-label="بستن"><svg class="i"><use href="#i-x"/></svg></button><b>تحلیل استراتژی یکپارچه بنیس</b><a id="vfull" target="_blank" rel="noopener">تمام‌صفحه ↗</a></div><iframe id="vframe" title="تحلیل استراتژی یکپارچه بنیس"></iframe></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8M4 8h16v12H4zM2 14h2M20 14h2M9 13v2M15 13v2"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M14 17h7v-7"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M21 5H8l-6 7 6 7h13a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM16 9l-6 6M10 9l6 6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+</svg>
+
+<script src="vault.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+window.startApp = () => {
+const D = window.BENIS, UPS = window.UPL.list;
+/* saved agent files: applied to the base data before any aggregate is computed */
+UPS.forEach(e => {
+  const u = D.units.find(x => x.n === e.u); if (!u) return;
+  const dk = e.k - u.m[e.i]; u.m[e.i] = e.k;
+  const inH = D.hb.includes(u.n);
+  if (u.r && e.r != null) { const dr = e.r - u.r[e.i]; u.r[e.i] = e.r; if (inH) D.hist['1405'].r[e.i] += dr; }
+  if (inH) D.hist['1405'].k[e.i] += dk;
+});
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa = (n, d = 0) => Number(n).toLocaleString('fa-IR', {maximumFractionDigits: d, minimumFractionDigits: 0});
+const pc = (n, d = 1) => fa(n, d) + '٪';
+const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fa(Math.abs(n), 0) + '٪';
+const short = n => Math.abs(n) >= 1e6 ? fa(n / 1e6, 2) + ' میلیون' : Math.abs(n) >= 1e3 ? fa(n / 1e3, 0) + ' هزار' : fa(n);
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const I = (id, st = '') => `<svg class="i" style="${st}"><use href="#i-${id}"/></svg>`;
+const MON = D.months, MS = ['فرو', 'ارد', 'خرد', 'تیر', 'مرد', 'شهر', 'مهر'], N = MON.length;
+$('#logo').src = window.BENIS_LOGO || '';
+
+/* ---------- machine layer: aggregates ---------- */
+const CH = {
+  r2: {n: 'شعبات شمال و شمال‌غرب', c: '--c1'}, rz: {n: 'شعبات مرکز، جنوب و شرق', c: '--c2'},
+  mz: {n: 'تهران و کرج', c: '--c3'}, ag: {n: 'نمایندگی‌های استانی', c: '--c4'}};
+const U = D.units.map(u => ({...u, tot: sum(u.m)}));
+const TOT = sum(U.map(u => u.tot));
+const MT = MON.map((_, i) => sum(U.map(u => u.m[i])));
+U.forEach(u => {
+  u.sh = u.tot / TOT * 100;
+  const prev = u.m.slice(0, 6), act = prev.filter(x => x > 0);
+  u.avg6 = act.length ? sum(prev) / 6 : 0;
+  u.mom = u.avg6 ? (u.m[6] / u.avg6 - 1) * 100 : null;
+  u.rt = u.r ? sum(u.r) : null; u.ct = u.c ? sum(u.c) : null;
+  u.tt = u.t ? sum(u.t) : null;
+  u.gaps = u.m.reduce((g, x, i) => g + (x === 0 && u.m.slice(0, i).some(y => y > 0) ? 1 : 0), 0);
+});
+// raw-data anomaly: rial per carton of a month far from the unit's own median
+U.forEach(u => { u.odd = []; if (!u.r) return; const x = u.m.map((k, i) => k > 0 ? u.r[i] / k : 0), y = x.filter(v => v).sort((a, b) => a - b), md = y[y.length >> 1]; x.forEach((v, i) => { if (v && (v > md * 2 || v < md / 2)) u.odd.push(i); }); });
+U.sort((a, b) => b.tot - a.tot); U.forEach((u, i) => u.rank = i + 1);
+const CHT = Object.fromEntries(Object.keys(CH).map(k => [k, sum(U.filter(u => u.ch === k).map(u => u.tot))]));
+const CHM = Object.fromEntries(Object.keys(CH).map(k => [k, MON.map((_, i) => sum(U.filter(u => u.ch === k).map(u => u.m[i])))]));
+const avg6 = sum(MT.slice(0, 6)) / 6, mehrUp = (MT[6] / avg6 - 1) * 100;
+const RIAL = sum(U.filter(u => u.r).map(u => u.rt)); // billion rial
+const RK = sum(U.filter(u => u.r).map(u => u.tot));
+const okM = u => u.m.map((_, i) => i).filter(i => !u.odd.includes(i));
+const RPC = sum(U.filter(u => u.r).map(u => sum(okM(u).map(i => u.r[i])))) / sum(U.filter(u => u.r).map(u => sum(okM(u).map(i => u.m[i])))); // rial per carton without anomalous months
+const PROV = {}; U.forEach(u => PROV[u.p] = (PROV[u.p] || 0) + u.tot);
+const PV = Object.entries(PROV).sort((a, b) => b[1] - a[1]);
+const AG = U.filter(u => u.ch === 'ag'), AGT = MON.map((_, i) => sum(AG.map(u => u.t[i]))), AGS = MON.map((_, i) => sum(AG.map(u => u.m[i])));
+const REAL = sum(AGS) / sum(AGT) * 100;
+const top10 = sum(U.slice(0, 10).map(u => u.tot)) / TOT * 100;
+const tail = U.filter(u => u.sh < 1).length;
+const H = D.hist, h5 = k => sum(H['1405'][k]), h4 = k => sum(H['1404'][k]);
+const r2k = (h5('k') / h4('k') - 1) * 100, r2r = (h5('r') / h4('r') - 1) * 100, r2c = (h5('c') / h4('c') - 1) * 100;
+const P = D.prods.map(p => ({...p})).sort((a, b) => b.tot - a.tot);
+const PT = sum(P.map(p => p.tot));
+P.forEach(p => { p.sh = p.tot / PT * 100; p.list = p.rpk ? p.rpk * (1 + (p.disc || 0) / 100)  : null; p.dr = (p.dc || 0) + (p.dv || 0) + (p.dg || 0); }); // list = net + discounts, rial per carton
+const PD = P.filter(p => p.r);
+const DISC = sum(PD.map(p => p.dc + p.dv + p.dg)) / sum(PD.map(p => p.r)) * 100;
+const GIFTS = sum(PD.map(p => p.dg)) / sum(PD.map(p => p.dc + p.dv + p.dg)) * 100;
+const heavy = PD.filter(p => p.disc >= 80).sort((a, b) => b.disc - a.disc);
+const ABC = {A: P.filter(p => p.abc === 'A'), B: P.filter(p => p.abc === 'B'), C: P.filter(p => p.abc === 'C')};
+const FAM = Object.entries(D.fam).map(([k, f]) => ({k, ...f})).sort((a, b) => b.tot - a.tot);
+const FC = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c7', '--c8', '--c6', '--c9'];
+FAM.forEach((f, i) => f.c = FC[i]);
+const famOf = k => FAM.find(f => f.k === k);
+const leaders = U.filter(u => u.mom !== null && u.tot > 15000).sort((a, b) => b.mom - a.mom);
+
+const ALERTS = [
+  {s: 'crit', ic: 'down', t: `شعبات شمال: حجم ${sgn(r2k)}، ریال ${sgn(r2r)}`, p: `${fa(D.hb.length)} شعبه مشترک، ۷ ماه ۱۴۰۵ نسبت به ۱۴۰۴؛ مشتری فعال ${sgn(r2c)}. رشد ریالی، افت حجم را پنهان کرده است.`, q: 'چرا فروش شعبات شمال از نظر کارتن افت کرده ولی ریالی رشد داشته؟ ریشه‌یابی کن و پیشنهاد بده', go: 'trend'},
+  {s: 'crit', ic: 'tag', t: `${fa(heavy.length)} کالا با تخفیف بیش از ۸۰٪ فروش خالص`, p: `${heavy.slice(0, 3).map(p => p.n).join('، ')}. کل تخفیف = ${pc(DISC)} فروش خالص و ${pc(GIFTS, 0)} آن جایزه کالایی است.`, q: 'وضعیت تخفیف‌ها را تحلیل کن؛ کدام کالاها تخفیف زیان‌ده دارند و چه سقفی پیشنهاد می‌کنی؟', calc: heavy[0] && heavy[0].c},
+  {s: 'imp', ic: 'target', t: `تحقق هدف نمایندگی‌ها فقط ${pc(REAL)}`, p: `هدف ۷ ماه ${short(sum(AGT))} کارتن، فروش ${short(sum(AGS))}. هدف‌گذاری از ظرفیت واقعی بازار فاصله دارد.`, q: 'هدف‌گذاری نمایندگی‌ها را تحلیل کن و روش بهتری برای تعیین هدف پیشنهاد بده'},
+  {s: 'imp', ic: 'pin', t: `۱۰ واحد = ${pc(top10, 0)} فروش کل`, p: `${U.slice(0, 3).map(u => u.n).join('، ')} بزرگ‌ترین‌ها هستند؛ ${fa(tail)} واحد زیر ۱٪ سهم دارند.`, q: 'ریسک تمرکز فروش روی چند واحد بزرگ را تحلیل کن'},
+  {s: 'opp', ic: 'trend', t: `جهش مهر: ${sgn(mehrUp)} نسبت به میانگین`, p: `فروش مهر ${short(MT[6])} کارتن؛ پیشتازها: ${leaders.slice(0, 3).map(u => u.n).join('، ')}.`, q: 'جهش فروش مهر از کجا آمده و چطور می‌شود آن را حفظ کرد؟'},
+  {s: 'info', ic: 'box', t: `${fa(ABC.C.length)} کالا در کلاس C`, p: `${fa(ABC.A.length)} کالا ۸۰٪ فروش را می‌سازند. سبد طولانی، موجودی و تخفیف را پراکنده می‌کند.`, q: 'سبد محصول را با تحلیل ABC بررسی کن؛ کدام کالاها باید تقویت یا بازنگری شوند؟', go: 'prods'}
+];
+$('#bellN').textContent = fa(ALERTS.filter(a => a.s === 'crit' || a.s === 'imp').length);
+
+/* ---------- chart kit ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const RO = new ResizeObserver(es => es.forEach(e => e.target._draw && e.target._draw()));
+function mount(el, draw) { el._draw = () => el.clientWidth > 60 && draw(); RO.observe(el); el._draw(); }
+function smooth(pts) {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+function tipAt(el, x, html) {
+  let t = el.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; el.appendChild(t); }
+  t.style.left = '0px'; t.innerHTML = html; t.style.opacity = 1;
+  const w = t.offsetWidth, W = el.clientWidth;
+  t.style.left = Math.max(4, Math.min(W - w - 4, x - w / 2)) + 'px'; t.style.top = '22px';
+  clearTimeout(el._tt); el._tt = setTimeout(() => t.style.opacity = 0, 3200);
+}
+/* line chart: series [{n,c,d,area,dash}] RTL x axis */
+function line(el, series, o = {}) {
+  mount(el, () => {
+    const W = el.clientWidth, Hh = o.h || 200, pl = 8, pr = 8, pt = 16, pb = 24, n = o.labels.length;
+    const mx = (o.max || Math.max(...series.flatMap(s => s.d))) * 1.12 || 1;
+    const X = i => W - pr - 12 - i * (W - pl - pr - 24) / (n - 1), Y = v => pt + (1 - v / mx) * (Hh - pt - pb);
+    const ink = o.light ? 'rgb(255 255 255/.55)' : 'var(--mute)', grid = o.light ? 'rgb(255 255 255/.1)' : 'var(--line)';
+    let s = `<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}"><defs>`;
+    series.forEach((se, k) => s += `<linearGradient id="g${el.id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${se.c}" stop-opacity=".35"/><stop offset="1" stop-color="${se.c}" stop-opacity="0"/></linearGradient>`);
+    s += '</defs>';
+    for (let g = 1; g <= 3; g++) { const v = mx / 1.12 * g / 3, y = Y(v); s += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="${grid}" stroke-dasharray="3 4"/><text x="${pl}" y="${y - 4}" class="axis" style="fill:${ink}" text-anchor="end">${o.fmt ? o.fmt(v) : short(v)}</text>`; }
+    o.labels.forEach((l, i) => s += `<text x="${X(i)}" y="${Hh - 4}" class="axis" style="fill:${ink}" text-anchor="middle">${esc(W < 420 ? MS[i] || l : l)}</text>`);
+    series.forEach((se, k) => {
+      const pts = se.d.map((v, i) => [X(i), Y(v)]);
+      const d = smooth(pts);
+      if (se.area) s += `<path d="${d}L${pts[pts.length - 1][0]},${Y(0)}L${pts[0][0]},${Y(0)}Z" fill="url(#g${el.id}${k})"/>`;
+      s += `<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.w || 2.6}" stroke-linecap="round" ${se.dash ? 'stroke-dasharray="5 5"' : ''} class="ln"/>`;
+      if (se.dots !== false) pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${o.light ? 'var(--navy)' : 'var(--card)'}" stroke="${se.c}" stroke-width="2"/>`);
+    });
+    s += `<line class="gd" y1="${pt}" y2="${Hh - pb}" stroke="${ink}" stroke-width="1" opacity="0"/><rect x="0" y="0" width="${W}" height="${Hh}" fill="transparent"/></svg>`;
+    el.innerHTML = s;
+    const svg = el.querySelector('svg'), gd = svg.querySelector('.gd');
+    const pick = ev => {
+      const r = svg.getBoundingClientRect(), x = ev.clientX - r.left;
+      let bi = 0, bd = 1e9; for (let i = 0; i < n; i++) { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } }
+      gd.setAttribute('x1', X(bi)); gd.setAttribute('x2', X(bi)); gd.setAttribute('opacity', .5);
+      tipAt(el, X(bi), `<b>${esc(o.labels[bi])}</b><br>` + series.filter(se => !se.hide).map(se => `<span class="sw" style="background:${se.c}"></span>${esc(se.n)}: <b>${o.tfmt ? o.tfmt(se.d[bi]) : fa(se.d[bi])}</b>`).join('<br>'));
+    };
+    svg.addEventListener('pointermove', pick); svg.addEventListener('click', pick);
+  });
+}
+/* stacked columns */
+function stack(el, series, labels, onPick) {
+  mount(el, () => {
+    const W = el.clientWidth, Hh = 220, pt = 16, pb = 24, n = labels.length;
+    const tot = labels.map((_, i) => sum(series.map(s => s.d[i]))), mx = Math.max(...tot) * 1.1;
+    const bw = Math.min(42, (W - 30) / n * .58), X = i => W - 14 - (i + .5) * (W - 28) / n, Y = v => (v / mx) * (Hh - pt - pb);
+    let s = `<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}">`;
+    for (let g = 1; g <= 3; g++) { const y = Hh - pb - Y(mx / 1.1 * g / 3); s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="2" y="${y - 4}" class="axis" text-anchor="end">${short(mx / 1.1 * g / 3)}</text>`; }
+    labels.forEach((l, i) => {
+      let y0 = Hh - pb;
+      s += `<g class="col" data-i="${i}" style="cursor:pointer">`;
+      series.forEach((se, k) => { const h = Y(se.d[i]); y0 -= h; s += `<rect x="${X(i) - bw / 2}" y="${y0}" width="${bw}" height="${Math.max(0, h - 1.5)}" rx="${k === series.length - 1 ? 6 : 2}" fill="${se.c}"><animate attributeName="height" from="0" to="${Math.max(0, h - 1.5)}" dur=".6s" fill="freeze"/></rect>`; });
+      s += `<rect x="${X(i) - bw / 2 - 6}" y="${pt}" width="${bw + 12}" height="${Hh - pt - pb}" fill="transparent"/><text x="${X(i)}" y="${Hh - 4}" class="axis" text-anchor="middle">${esc(W < 420 ? MS[i] : l)}</text></g>`;
+    });
+    el.innerHTML = s + '</svg>';
+    el.querySelectorAll('.col').forEach(g => g.addEventListener('click', () => {
+      const i = +g.dataset.i;
+      tipAt(el, X(i), `<b>${esc(labels[i])} · ${fa(tot[i])} کارتن</b><br>` + series.map(se => `<span class="sw" style="background:${se.c}"></span>${esc(se.n)}: <b>${fa(se.d[i])}</b>`).join('<br>'));
+      onPick && onPick(i);
+    }));
+  });
+}
+function donut(el, items, center) {
+  const T = sum(items.map(i => i.v)), R = 70, C = 2 * Math.PI * R;
+  let off = 0, s = `<svg viewBox="0 0 180 180" style="max-width:150px;margin:auto"><circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--card2)" stroke-width="22"/>`;
+  items.forEach(it => { const L = it.v / T * C; s += `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${it.c}" stroke-width="22" stroke-dasharray="${Math.max(0, L - 2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`; off += L; });
+  s += `<text x="90" y="86" text-anchor="middle" style="font-size:22px;font-weight:800;fill:var(--ink)">${center[0]}</text><text x="90" y="108" text-anchor="middle" class="axis" style="font-size:12px">${center[1]}</text></svg>`;
+  el.innerHTML = s;
+}
+function spark(d, c, w = 70, h = 28) {
+  const mx = Math.max(...d) || 1, n = d.length, pts = d.map((v, i) => [w - 2 - i * (w - 4) / (n - 1), h - 3 - v / mx * (h - 6)]);
+  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px"><path d="${smooth(pts)}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const bars = (items, mx) => items.map(it => `<div class="bar" ${it.a || ''} role="button" tabindex="0"><span class="n">${esc(it.n)}</span><span class="t"><i style="width:${Math.max(1.5, it.v / mx * 100)}%;background:${it.c}"></i></span><span class="v num">${it.l}</span></div>`).join('');
+
+/* ---------- HOME ---------- */
+const hr = new Date().getHours();
+$('#hello').textContent = (hr < 12 ? 'صبح بخیر' : hr < 17 ? 'روز بخیر' : 'عصر بخیر') + '، جناب مدیرعامل · فروش کل ۷ ماه ۱۴۰۵';
+let heroMode = 'k';
+function hero() {
+  const k = heroMode === 'k';
+  $('#heroBig').innerHTML = k ? `${fa(TOT)}<small>کارتن</small>` : `${fa(RIAL, 0)}<small>میلیارد ریال</small>`;
+  $('#heroDelta').innerHTML = k ? I('trend', 'width:15px;height:15px') + ' مهر ' + sgn(mehrUp) : I('coin', 'width:15px;height:15px') + ' ' + fa(RPC * 1e6, 0) + ' هزار ریال هر کارتن';
+  $('#heroNote').textContent = k ? `نسبت به میانگین ۶ ماه قبل · ${fa(U.length)} واحد فروش در ۳۱ استان` : 'ریال گزارش‌شده فقط در شعبات (' + fa(U.filter(u => u.r).length) + ' واحد)';
+  const rs = MON.map((_, i) => sum(U.filter(u => u.r).map(u => u.r[i])));
+  line($('#heroChart'), [{n: k ? 'کل فروش (کارتن)' : 'ریال (میلیارد)', c: '#2fd0df', d: k ? MT : rs, area: true, w: 3}], {labels: MON, h: innerWidth >= 900 ? 210 : 170, light: true, fmt: k ? short : v => fa(v, 0)});
+  $$('#heroTabs .htab').forEach(b => b.classList.toggle('on', b.dataset.m === heroMode));
+}
+$('#heroTabs').innerHTML = `<button class="htab" data-m="k">کارتن</button><button class="htab" data-m="r">ریالی</button>`;
+$('#heroTabs').addEventListener('click', e => { const b = e.target.closest('.htab'); if (b) { heroMode = b.dataset.m; hero(); } });
+
+const BRIEF = [
+  {c: 'var(--green)', h: `فروش مهر <b>${short(MT[6])} کارتن</b> بود؛ <b>${sgn(mehrUp)}</b> بالاتر از میانگین شش ماه قبل. رشد بیشتر از توسعه شبکه آمده تا عمق فروش.`},
+  {c: 'var(--red)', h: `در شعبات شمال، ریال <b>${sgn(r2r)}</b> ولی کارتن <b>${sgn(r2k)}</b>: افزایش قیمت، کاهش حجم و مشتری را پنهان کرده است.`},
+  {c: 'var(--amber)', h: `تخفیف‌ها <b>${pc(DISC, 0)}</b> فروش خالص است و <b>${fa(heavy.length)} کالا</b> بیش از ۸۰٪ تخفیف گرفته‌اند. پیشنهاد: سقف تخفیف کالایی.`}
+];
+$('#brief').innerHTML = BRIEF.map(b => `<li><i style="background:${b.c}"></i><span>${b.h}</span></li>`).join('');
+
+const famDisc = FAM[0];
+const KP = [
+  {l: 'کل فروش ۷ ماه', ic: 'box', v: short(TOT), u: 'کارتن', d: MT, c: '--c4', p: `<span class="pill up">مهر ${sgn(mehrUp)}</span>`, go: 'sales'},
+  {l: 'فروش ریالی شعبات', ic: 'coin', v: fa(RIAL / 1000, 1), u: 'هزار میلیارد ریال', d: MON.map((_, i) => sum(U.filter(u => u.r).map(u => u.r[i]))), c: '--c2', p: `<span class="pill ${r2r > 0 ? 'up' : 'dn'}">شمال ${sgn(r2r)}</span>`, go: 'trend'},
+  {l: 'تحقق هدف نمایندگی‌ها', ic: 'target', v: pc(REAL), u: '', d: AGS.map((v, i) => v / AGT[i] * 100), c: '--c3', p: `<span class="pill dn">مهر ${pc(AGS[6] / AGT[6] * 100, 0)}</span>`, ask: 'هدف‌گذاری نمایندگی‌ها را تحلیل کن و روش بهتری برای تعیین هدف پیشنهاد بده'},
+  {l: 'تخفیف به فروش خالص', ic: 'tag', v: pc(DISC), u: '', d: FAM.map(f => f.disc), c: '--c1', p: `<span class="pill dn">${pc(GIFTS, 0)} جایزه کالایی</span>`, go: 'calc'},
+  {l: 'واحدهای فعال مهر', ic: 'pin', v: fa(U.filter(u => u.m[6] > 0).length), u: 'از ' + fa(U.length), d: MON.map((_, i) => U.filter(u => u.m[i] > 0).length), c: '--c5', p: `<span class="pill up">۳۱ استان</span>`, go: 'data'}
+];
+$('#kpis').innerHTML = KP.map((k, i) => `<button class="kpi" data-k="${i}"><div class="l">${I(k.ic)}${k.l}</div><div class="v num">${k.v} <small>${k.u}</small></div>${k.p}<div class="spark">${spark(k.d, css(k.c), 200, 34)}</div></button>`).join('');
+$('#kpis').addEventListener('click', e => { const b = e.target.closest('.kpi'); if (!b) return; const k = KP[+b.dataset.k]; if (k.ask) ask(k.ask); else if (k.go === 'trend') { go('sales'); seg('trend'); } else go(k.go); });
+
+const CHS = Object.keys(CH).map(k => ({n: CH[k].n, c: css(CH[k].c), d: CHM[k], k}));
+stack($('#chStack'), CHS, MON, i => {});
+$('#lgStack').innerHTML = CHS.map(s => `<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('');
+const DI = Object.keys(CH).map(k => ({n: CH[k].n, v: CHT[k], c: css(CH[k].c), k})).sort((a, b) => b.v - a.v);
+donut($('#chDonut'), DI, [fa(U.length), 'واحد فروش']);
+$('#donutBars').innerHTML = bars(DI.map(d => ({n: d.n, v: d.v, c: d.c, l: pc(d.v / TOT * 100, 0), a: `data-ch="${d.k}"`})), DI[0].v);
+$('#donutBars').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) { go('sales'); seg('units'); chF = b.dataset.ch; units(); } });
+$('#topUnits').innerHTML = bars(U.slice(0, 10).map(u => ({n: u.n, v: u.tot, c: css(CH[u.ch].c), l: pc(u.sh), a: `data-u="${esc(u.n)}"`})), U[0].tot);
+$('#topUnits').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) unitSheet(b.dataset.u); });
+const alertHTML = a => `<button class="al s-${a.s}" data-a="${ALERTS.indexOf(a)}"><div class="ic">${I(a.ic)}</div><div><b>${esc(a.t)}<span class="sev">${{crit: 'بحرانی', imp: 'مهم', opp: 'فرصت', info: 'اطلاع'}[a.s]}</span></b><p>${esc(a.p)}</p></div></button>`;
+$('#alertsHome').innerHTML = ALERTS.slice(0, 4).map(alertHTML).join('');
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) alertSheet(ALERTS[+b.dataset.a]); });
+$('#tgtSub').textContent = `کارتن · تحقق ۷ ماه ${pc(REAL)} · ${fa(AG.length)} واحد`;
+line($('#chTarget'), [{n: 'هدف', c: css('--c6'), d: AGT, dash: true, w: 2}, {n: 'فروش', c: css('--c2'), d: AGS, area: true}], {labels: MON, h: 190});
+$('#famBars').innerHTML = bars(FAM.map(f => ({n: f.n, v: f.tot, c: css(f.c), l: pc(f.sh), a: `data-f="${f.k}"`})), FAM[0].tot);
+$('#famBars').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { go('sales'); seg('prods'); pF = b.dataset.f; prods(); } });
+
+/* ---------- SALES ---------- */
+let chF = 'all', pF = 'all';
+function seg(s) {
+  if (s === 'prods') { go('prod'); return ptab('list'); }
+  $$('#salesSeg button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  ['units', 'prov', 'trend'].forEach(k => $('#s-' + k).hidden = k !== s);
+  if (s === 'trend') trend(); if (s === 'units') units();
+}
+$('#salesSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) seg(b.dataset.s); });
+function units() {
+  $('#chFilter').innerHTML = [['all', 'همه', '']].concat(Object.keys(CH).map(k => [k, CH[k].n, css(CH[k].c)])).map(([k, n, c]) => `<button class="chip ${chF === k ? 'on' : ''}" data-c="${k}">${c ? `<i style="background:${c}"></i>` : ''}${esc(n)}</button>`).join('');
+  const q = $('#uq').value.trim();
+  const L = U.filter(u => (chF === 'all' || u.ch === chF) && (!q || u.n.includes(q) || u.p.includes(q)));
+  $('#unitList').innerHTML = L.map(u => `<button class="li" data-u="${esc(u.n)}"><span class="rk num">${fa(u.rank)}</span><span><span class="nm">${esc(u.n)}</span><span class="mt">${esc(u.p)} · ${esc(CH[u.ch].n)}</span></span>${spark(u.m, css(CH[u.ch].c))}<span class="vv num">${short(u.tot)}<small class="${u.mom === null ? 'mute' : u.mom >= 0 ? 'up' : 'dn'}" style="background:none">${u.mom === null ? 'تازه' : 'مهر ' + sgn(u.mom)}</small></span></button>`).join('') || '<p class="mute pad">موردی پیدا نشد.</p>';
+}
+$('#chFilter').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { chF = b.dataset.c; units(); } });
+$('#uq').addEventListener('input', units);
+$('#unitList').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) unitSheet(b.dataset.u); });
+
+$('#provBars').innerHTML = bars(PV.map(([n, v]) => ({n, v, c: css('--c4'), l: short(v) + ' · ' + pc(v / TOT * 100, 0)})), PV[0][1]);
+let trK = 'k';
+function trend() {
+  const t = {k: ['کارتن', fa], r: ['میلیارد ریال', v => fa(v, 0)], c: ['مشتری', fa]}[trK];
+  $('#trTitle').textContent = 'روند ماهانه سه سال · ' + t[0];
+  line($('#chTrend'), [{n: '۱۴۰۳', c: css('--c6'), d: H['1403'][trK], dash: true, w: 2, dots: false}, {n: '۱۴۰۴', c: css('--c3'), d: H['1404'][trK], w: 2.2}, {n: '۱۴۰۵', c: css('--c1'), d: H['1405'][trK], area: true}], {labels: MON, h: 220, fmt: trK === 'r' ? v => fa(v, 0) : short, tfmt: t[1]});
+  $('#trStats').innerHTML = [['کارتن', r2k], ['ریال', r2r], ['مشتری فعال', r2c], ['ریال هر کارتن', ((h5('r') / h5('k')) / (h4('r') / h4('k')) - 1) * 100]].map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num" style="color:${v >= 0 ? 'var(--green)' : 'var(--red)'}">${sgn(v)}</div></div>`).join('');
+  $('#trWarn').innerHTML = `${I('alert')}<div><b>تشخیص ماشین:</b> رشد ریالی از افزایش قیمت هر کارتن آمده، نه فروش بیشتر. حجم و تعداد مشتری هر دو کم شده‌اند. <button class="link" data-ask="چرا فروش شعبات شمال از نظر کارتن افت کرده ولی ریالی رشد داشته؟ ریشه‌یابی کن و پیشنهاد بده">تحلیل با AI ←</button></div>`;
+}
+$('#trSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; trK = b.dataset.t; $$('#trSeg button').forEach(x => x.classList.toggle('on', x === b)); trend(); });
+
+/* ---------- sheets ---------- */
+function openSheet(html) { $('#sheetBody').innerHTML = html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
+function closeSheet() { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); }
+$('#scrim').addEventListener('click', closeSheet);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+let sy = null; $('#sheet').addEventListener('touchstart', e => sy = $('#sheet').scrollTop === 0 ? e.touches[0].clientY : null, {passive: true});
+$('#sheet').addEventListener('touchend', e => { if (sy !== null && e.changedTouches[0].clientY - sy > 90) closeSheet(); sy = null; });
+function unitSheet(n) {
+  const u = U.find(x => x.n === n); if (!u) return;
+  const st = [['فروش ۷ ماه', fa(u.tot) + ' کارتن'], ['سهم از شرکت', pc(u.sh, 2)], ['رتبه', fa(u.rank) + ' از ' + fa(U.length)], ['مهر نسبت به میانگین', u.mom === null ? 'تازه‌وارد' : sgn(u.mom)]];
+  if (u.rt) st.push(['فروش ریالی', fa(u.rt, 0) + ' میلیارد'], ['ریال هر کارتن', fa(sum(okM(u).map(i => u.r[i])) / sum(okM(u).map(i => u.m[i])) * 1e6, 0) + ' هزار'], ['میانگین مشتری ماهانه', fa(u.ct / u.c.filter(x => x).length)]);
+  if (u.tt) st.push(['تحقق هدف', pc(u.tot / u.tt * 100)]);
+  if (u.gaps) st.push(['ماه بدون خرید', fa(u.gaps)]);
+  openSheet(`<div class="hd"><div><h2>${esc(u.n)}</h2><p class="mute" style="margin:2px 0 0;font-size:13px">${esc(u.p)} · ${esc(CH[u.ch].n)}</p></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div>
+  <div class="stats">${st.map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('')}</div>
+  ${u.odd.length ? `<div class="warnbox">${I('alert')}<div><b>داده خام ${u.odd.map(i => MON[i]).join(' و ')} مشکوک است:</b> ${u.odd.map(i => `${fa(u.m[i])} کارتن با ${fa(u.r[i], 1)} میلیارد ریال`).join('؛ ')}. ریال هر کارتن با ماه‌های دیگر نمی‌خواند؛ احتمالاً خطای ورود. در میانگین قیمت حساب نشده است.</div></div>` : ''}
+  <div class="ch" id="shChart"></div>
+  <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="عملکرد واحد ${esc(u.n)} را تحلیل کن و پیشنهاد بده">${I('spark')}تحلیل این واحد با AI</button></div>`);
+  const ser = [{n: 'فروش', c: css(CH[u.ch].c), d: u.m, area: true}]; if (u.tt) ser.unshift({n: 'هدف', c: css('--c6'), d: u.t, dash: true, w: 2});
+  line($('#shChart'), ser, {labels: MON, h: 190});
+}
+function prodSheet(c) {
+  const p = P.find(x => String(x.c) === String(c)); if (!p) return;
+  const st = [['فروش ۷ ماه', fa(p.tot) + ' کارتن'], ['سهم سبد', pc(p.sh, 2)], ['کلاس ABC', p.abc || '—'], ['رشد مهر', p.mom == null ? '—' : sgn(p.mom)]];
+  const fr = P.filter(x => x.f === p.f);
+  st.push(['رتبه در خانواده', fa(fr.indexOf(p) + 1) + ' از ' + fa(fr.length)]);
+  if (p.rpk) st.push(['قیمت فهرست کارتن', fa(p.list / 1000, 0) + ' هزار ریال'], ['قیمت خالص کارتن', fa(p.rpk / 1000, 0) + ' هزار ریال'], ['تخفیف به فروش خالص', pc(p.disc)], ['معادل از قیمت فهرست', pc(p.disc / (100 + p.disc) * 100)], ['مبلغ تخفیف', fa(p.dr / 1e9, 1) + ' میلیارد ریال'], ['میانگین تخفیف خانواده', pc(famOf(p.f)?.disc || 0)]);
+  const dd = p.r ? [['نقدی', p.dc, '--c2'], ['حجمی', p.dv, '--c3'], ['جایزه کالایی', p.dg, '--c1']] : [];
+  openSheet(`<div class="hd"><div><h2>${esc(p.n)}</h2><p class="mute" style="margin:2px 0 0;font-size:13px">${esc(p.fn)} · ${esc(famOf(p.f)?.n || '')}</p></div>${thumb(p, 'xl')}<button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div>
+  <div class="stats">${st.map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('')}</div>
+  ${p.roles.length ? `<p style="font-size:13px">نقش راهبردی: ${p.roles.map(r => `<span class="tag">${esc(r)}</span>`).join(' ')}</p>` : ''}
+  <h3 style="margin:14px 0 0;font-size:15px">فروش ماهانه (عاملین، تهران و کرج)</h3><div class="ch" id="shChart"></div>
+  ${dd.length ? `<h3 style="margin:14px 0 8px;font-size:15px">ترکیب تخفیف، درصد از خالص (شعبات شمال)</h3><div class="bars">${bars(dd.map(([n, v, cc]) => ({n, v, c: css(cc), l: pc(v / p.r * 100, 0)})), Math.max(...dd.map(d => d[1])))}</div>` : ''}
+  <div class="row" style="margin-top:14px"><button class="cta" data-calc="${esc(p.c)}">${I('calc')}محاسبه تخفیف</button><button class="cta brand" data-ask="کالای ${esc(p.n)} را از نظر فروش، تخفیف و سودآوری تحلیل کن">${I('spark')}تحلیل با AI</button></div>`);
+  line($('#shChart'), [{n: 'فروش', c: css(famOf(p.f)?.c || '--c6'), d: p.m, area: true}], {labels: MON, h: 180});
+}
+function alertSheet(a) {
+  openSheet(`<div class="hd"><div><span class="botbadge">${I('bot')}هشدار ربات پایش</span><h2 style="margin-top:8px">${esc(a.t)}</h2></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div>
+  <p style="font-size:15px">${esc(a.p)}</p>
+  <div class="row"><button class="cta brand" data-ask="${esc(a.q)}">${I('spark')}ریشه‌یابی با AI</button>${a.go ? `<button class="cta alt" data-seg="${a.go}">نمایش داده</button>` : ''}${a.calc ? `<button class="cta alt" data-calc="${esc(a.calc)}">${I('calc')}ماشین‌حساب</button>` : ''}</div>`);
+}
+$('#bell').addEventListener('click', () => openSheet(`<div class="hd"><div><span class="botbadge">${I('bot')}ربات پایش</span><h2 style="margin-top:8px">همه هشدارها</h2></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div><div class="alerts" style="margin-top:12px">${ALERTS.map(alertHTML).join('')}</div>`));
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-close],[data-ask],[data-calc],[data-seg],[data-go]'); if (!t) return;
+  if (t.dataset.close !== undefined) return closeSheet();
+  if (t.dataset.ask) { closeSheet(); ask(t.dataset.ask); }
+  else if (t.dataset.calc) { closeSheet(); go('calc'); $('#cp').value = t.dataset.calc; setProd(); }
+  else if (t.dataset.seg) { closeSheet(); go('sales'); seg(t.dataset.seg); }
+  else if (t.dataset.go && !t.classList.contains('tb')) go(t.dataset.go);
+});
+
+/* ---------- CALCULATOR (machine) ---------- */
+const CP = P.filter(p => p.rpk).slice(0, 80);
+$('#cp').innerHTML = CP.map(p => `<option value="${esc(p.c)}">${esc(p.n)} · ${short(p.tot)} کارتن</option>`).join('');
+const TIERS = [[0, 50, 0], [50, 200, .25], [200, 500, .5], [500, 1000, .75], [1000, 1e9, 1]];
+function setProd() {
+  const p = CP.find(x => String(x.c) === $('#cp').value) || CP[0];
+  $('#cprice').value = fa(Math.round(p.list / 10 / 1000) * 1000);
+  $('#cpHint').textContent = `فروش ۷ ماه ${fa(p.tot)} کارتن · تخفیف فعلی ${pc(p.disc)} فروش خالص · کلاس ${p.abc || '—'}`;
+  calc();
+}
+const num = s => +String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[^\d.]/g, '') || 0;
+let CS = {};
+function calc() {
+  const p = CP.find(x => String(x.c) === $('#cp').value) || CP[0];
+  const price = num($('#cprice').value), V = +$('#cvol').value, cost = +$('#ccost').value / 100, tmin = +$('#cmin').value / 100, el = +$('#cel').value / 100;
+  $('#ovol').textContent = fa(V) + ' کارتن'; $('#ocost').textContent = pc(cost * 100, 0); $('#omin').textContent = pc(tmin * 100, 0); $('#oel').textContent = '+' + pc(el * 100, 0) + ' حجم';
+  const m = 1 - cost, dmax = Math.max(0, m - tmin);
+  const tier = TIERS.find(t => V >= t[0] && V < t[1]), d = +(dmax * tier[2]).toFixed(4);
+  const be = d < m ? d / (m - d) * 100 : Infinity;
+  const pBase = V * price * m, Vn = V * (1 + el * d / .1), pNew = Vn * price * (m - d);
+  CS = {p, price, V, cost, tmin, el, m, dmax, d, be, pBase, pNew, Vn};
+  // gauge
+  const ang = a => [130 + 100 * Math.cos(Math.PI * (1 - a)), 130 - 100 * Math.sin(Math.PI * (1 - a))];
+  const scale = Math.max(.3, dmax * 1.4), fr = Math.min(1, d / scale), fm = Math.min(1, dmax / scale), [x1, y1] = ang(fr), [x2, y2] = ang(fm);
+  $('#gauge').innerHTML = `<svg viewBox="0 0 260 150"><path d="M30 130A100 100 0 0 1 230 130" fill="none" stroke="rgb(255 255 255/.12)" stroke-width="18" stroke-linecap="round"/>
+   <path d="M30 130A100 100 0 0 1 ${x1} ${y1}" fill="none" stroke="#2fd0df" stroke-width="18" stroke-linecap="round"/>
+   <circle cx="${x2}" cy="${y2}" r="6" fill="#f43f5e" stroke="#fff" stroke-width="2"/>
+   <text x="130" y="112" text-anchor="middle" fill="#fff" style="font-size:40px;font-weight:800">${pc(d * 100, 1)}</text>
+   <text x="130" y="138" text-anchor="middle" fill="rgb(255 255 255/.65)" style="font-size:12px">سقف مجاز ${pc(dmax * 100, 1)} · نقطه قرمز</text></svg>`;
+  const unit = price * (1 - d);
+  $('#rgrid').innerHTML = [['قیمت پس از تخفیف', fa(unit, 0) + ' ت'], ['حاشیه سود پس از تخفیف', pc((m - d) / (1 - d) * 100, 1)], ['سود هر کارتن', fa(price * (m - d), 0) + ' ت'], ['سود کل سفارش', short(Vn * price * (m - d)) + ' ت'], ['افزایش حجم لازم برای سربه‌سر', isFinite(be) ? '+' + pc(be, 0) : '—'], ['تغییر سود با اثر حجم', sgn((pNew / pBase - 1) * 100)]].map(([l, v]) => `<div class="rg"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('');
+  $('#giftEq').innerHTML = d > 0 ? `معادل جایزه کالایی: <b>۱ کارتن رایگان به ازای هر ${fa(Math.max(1, Math.round(1 / d - 1)))} کارتن</b>` : 'برای این حجم تخفیف پیشنهاد نمی‌شود؛ قیمت عادی.';
+  $('#ladder').innerHTML = TIERS.map(t => `<div class="step ${t === tier ? 'on' : ''}"><span>${t[1] > 1e8 ? fa(t[0]) + ' کارتن و بیشتر' : fa(t[0]) + ' تا ' + fa(t[1] - 1) + ' کارتن'}</span><span class="num">${pc(dmax * t[2] * 100, 1)}</span></div>`).join('');
+  const act = p.disc / 100 / (1 + p.disc / 100); // share of gross
+  $('#cwarn').innerHTML = act > dmax
+    ? `<div class="warnbox">${I('alert')}<div><b>هشدار ماشین:</b> تخفیف واقعی این کالا در داده فروش حدود <b>${pc(act * 100, 0)} قیمت ناخالص</b> است؛ بیش از سقف مجاز ${pc(dmax * 100, 1)}. با این فرض بهای تمام‌شده، این کالا زیر حاشیه هدف فروخته می‌شود.</div></div>`
+    : `<div class="warnbox okbox">${I('check')}<div>تخفیف فعلی این کالا (${pc(act * 100, 0)} قیمت ناخالص) در محدوده مجاز است.</div></div>`;
+  // profit curve
+  const xs = [...Array(31).keys()].map(i => i / 100 * Math.max(1, Math.ceil(m * 100 / 30)));
+  const prof = xs.map(x => V * (1 + el * x / .1) * price * (m - x));
+  let bi = 0; prof.forEach((v, i) => { if (v > prof[bi]) bi = i; });
+  CS.opt = xs[bi];
+  const ch = $('#chProfit');
+  mount(ch, () => {
+    const W = ch.clientWidth, Hh = 190, pt = 14, pb = 24, mn = Math.min(0, ...prof), mx = Math.max(...prof) * 1.1;
+    const X = x => W - 10 - x / xs[xs.length - 1] * (W - 20), Y = v => pt + (mx - v) / (mx - mn) * (Hh - pt - pb);
+    const pts = xs.map((x, i) => [X(x), Y(prof[i])]);
+    let s = `<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
+    [0, .25, .5, .75, 1].forEach(f => { const x = xs[xs.length - 1] * f; s += `<text x="${X(x)}" y="${Hh - 4}" class="axis" text-anchor="middle">${pc(x * 100, 0)}</text>`; });
+    s += `<path d="${smooth(pts)}" fill="none" stroke="${css('--c4')}" stroke-width="2.6"/>`;
+    s += `<line x1="${X(d)}" x2="${X(d)}" y1="${pt}" y2="${Hh - pb}" stroke="${css('--c1')}" stroke-width="2" stroke-dasharray="4 4"/>`;
+    s += `<circle cx="${X(xs[bi])}" cy="${Y(prof[bi])}" r="6" fill="${css('--c3')}" stroke="var(--card)" stroke-width="2"/><text x="${X(xs[bi])}" y="${Y(prof[bi]) - 12}" text-anchor="middle" class="axis" style="font-weight:700;fill:var(--ink)">بیشینه ${pc(xs[bi] * 100, 0)}</text>`;
+    ch.innerHTML = s + '</svg>';
+  });
+}
+['cvol', 'ccost', 'cmin', 'cel'].forEach(id => $('#' + id).addEventListener('input', calc));
+$('#cprice').addEventListener('input', calc);
+$('#cp').addEventListener('change', setProd);
+$('#askCalc').addEventListener('click', () => ask(`سناریوی تخفیف برای «${CS.p.n}»: سفارش ${fa(CS.V)} کارتن، قیمت ${fa(CS.price)} تومان، بهای تمام‌شده ${pc(CS.cost * 100, 0)}، حداقل حاشیه ${pc(CS.tmin * 100, 0)}. ماشین ${pc(CS.d * 100, 1)} تخفیف پیشنهاد داده. این تصمیم را تحلیل کن.`));
+setProd();
+
+/* ---------- DATA / bot upload ---------- */
+const mehrOK = U.filter(u => u.m[6] > 0);
+$('#subStat').textContent = `${fa(mehrOK.length)} از ${fa(U.length)} واحد گزارش مهر را فرستاده‌اند`;
+$('#unitsStat').innerHTML = [...U].sort((a, b) => (a.m[6] > 0) - (b.m[6] > 0)).map(u => `<div class="unit"><span class="av" style="background:${css(CH[u.ch].c)}">${esc(u.n.replace('استان ', '').slice(0, 2))}</span><span><b style="font-size:14px">${esc(u.n)}</b><br><span class="mute" style="font-size:12px">${esc(CH[u.ch].n)}</span></span>${u.m[6] > 0 ? `<span class="badge b-ok">رسید · ${short(u.m[6])}</span>` : `<span class="badge b-wait">در انتظار</span>`}</div>`).join('');
+const STEPS = [['file', 'خواندن فایل'], ['search', 'شناسایی ستون‌ها و ماه'], ['cpu', 'تبدیل ارقام فارسی و پاک‌سازی'], ['check', 'کنترل ردیف تکراری'], ['box', 'آماده ادغام پس از تأیید شما']];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const toN = v => typeof v === 'number' ? v : /^\s*[-−(]/.test(String(v ?? '')) ? -num(v) : num(v ?? '');
+const normF = t => String(t ?? '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c_\-]+/g, ' ');
+async function runBot(name, rows, demo) {
+  $('#steps').innerHTML = STEPS.map(([ic, t], i) => `<div class="st" id="st${i}"><span class="d">${I(ic)}</span><span>${t}</span><small id="sm${i}"></small></div>`).join('');
+  $('#upOut').innerHTML = '';
+  const head = rows[0] || [], all = rows.slice(1).filter(r => r.some(c => String(c ?? '').trim() !== ''));
+  const isSum = r => r.some(c => typeof c === 'string' && /^\s*(جمع|مجموع)/.test(c));
+  const body = all.filter(r => !isSum(r)), dup = body.length - new Set(body.map(r => JSON.stringify(r))).size;
+  const numCols = head.map((_, j) => j).filter(j => body.filter(r => toN(r[j]) !== 0).length > body.length * .3);
+  const info = [name, fa(head.length) + ' ستون', fa(body.length) + ' ردیف' + (all.length > body.length ? ' · ردیف جمع حذف شد' : ''), dup ? fa(dup) + ' ردیف تکراری' : 'بدون تکرار', demo ? 'نمونه؛ ادغام نمی‌شود' : 'در انتظار تأیید'];
+  for (let i = 0; i < STEPS.length; i++) { $('#st' + i).classList.add('on'); await wait(250); $('#st' + i).classList.add('done'); $('#sm' + i).textContent = info[i]; }
+  if (!body.length || !numCols.length) { $('#upOut').innerHTML = `<div class="warnbox">${I('alert')}<div>ستون عددی قابل استفاده در این فایل پیدا نشد.</div></div>`; return; }
+  const H1 = head.map(normF), find = re => numCols.find(j => re.test(H1[j]) && !/جایزه|کد|ردیف/.test(H1[j]));
+  const kc = find(/کارتن/), rc = find(/ریال|مبلغ/), tot = j => sum(body.map(r => toN(r[j])));
+  const fn = normF(name), mi = MON.findIndex(m => fn.includes(m)), late = ['آبان', 'آذر', 'بهمن', 'اسفند'].find(m => fn.includes(m));
+  const gu = U.find(u => fn.includes(normF(u.n).replace('استان ', '')));
+  const opt = (v, t, on) => `<option value="${esc(v)}" ${on ? 'selected' : ''}>${esc(t)}</option>`;
+  const cols = sel => opt('', 'انتخاب کنید…', sel === undefined) + numCols.map(j => opt(j, `${head[j] || 'ستون ' + (j + 1)} · جمع ${fa(tot(j))}`, j === sel)).join('');
+  $('#upOut').innerHTML = `<div class="scroll" style="margin-top:10px"><table><thead><tr>${head.slice(0, 6).map(h => `<th>${esc(h ?? '')}</th>`).join('')}</tr></thead><tbody>${body.slice(0, 5).map(r => `<tr>${head.slice(0, 6).map((_, j) => `<td>${esc(typeof r[j] === 'number' ? fa(r[j]) : (r[j] ?? ''))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${dup ? `<div class="warnbox">${I('alert')}<div>${fa(dup)} ردیف کاملاً تکراری است و در جمع حساب شده؛ پیش از ثبت فایل را کنترل کنید.</div></div>` : ''}
+  ${demo ? `<div class="warnbox okbox">${I('check')}<div>این فایل فقط نمونه است و وارد داده شرکت نمی‌شود.</div></div>` : `
+  ${late ? `<div class="warnbox">${I('alert')}<div>نام فایل به «${late}» اشاره دارد. این نسخه فقط فروردین تا مهر ۱۴۰۵ را می‌پذیرد.</div></div>` : ''}
+  <div style="margin-top:14px">
+    <div class="fld"><label for="upU">واحد فروش</label><select class="inp" id="upU">${opt('', 'انتخاب کنید…', !gu)}${[...U].sort((a, b) => a.n.localeCompare(b.n, 'fa')).map(u => opt(u.n, u.n, u === gu)).join('')}</select></div>
+    <div class="fld"><label for="upM">ماه (۱۴۰۵)</label><select class="inp" id="upM">${opt('', 'انتخاب کنید…', mi < 0)}${MON.map((m, i) => opt(i, m, i === mi)).join('')}</select></div>
+    <div class="fld"><label for="upK">ستون فروش (کارتن)</label><select class="inp" id="upK">${cols(kc)}</select></div>
+    <div class="fld" id="upRw"><label for="upR">ستون فروش خالص (ریال)</label><select class="inp" id="upR">${cols(rc)}</select></div>
+    <div class="fld" id="upAw"><label for="upA">این ماه قبلاً عدد دارد</label><select class="inp" id="upA"><option value="set">جایگزین عدد قبلی شود</option><option value="add">به عدد قبلی اضافه شود (عامل دوم همان شهر)</option></select></div>
+    <div id="upMsg" aria-live="polite"></div>
+    <button class="cta brand" id="upSave" style="margin-top:12px">${I('check')}ثبت در داده شرکت</button>
+  </div>`}`;
+  if (demo) return;
+  const plan = () => {
+    const u = U.find(x => x.n === $('#upU').value), i = $('#upM').value, k = $('#upK').value, r = $('#upR').value;
+    const old = u && i !== '' ? u.m[+i] : 0;
+    $('#upRw').hidden = !(u && u.r); $('#upAw').hidden = !old;
+    if (!u || i === '' || k === '' || (u.r && r === '')) return {err: 'واحد، ماه و ستون‌ها را انتخاب کنید.'};
+    const t = Math.round(tot(+k)), add = old && $('#upA').value === 'add';
+    if (t <= 0) return {err: 'جمع ستون کارتن باید بیشتر از صفر باشد.'};
+    const prev = UPS.find(e => e.u === u.n && e.i === +i);
+    if (prev && prev.f === name && prev.t === t) return {err: 'همین فایل قبلاً برای این واحد و ماه ثبت شده است.'};
+    const rt = u.r ? tot(+r) / 1e9 : null;
+    if (u.r && rt <= 0) return {err: 'جمع ستون ریال باید بیشتر از صفر باشد.'};
+    return {old, e: {u: u.n, i: +i, k: (add ? old : 0) + t, r: u.r ? +((add ? u.r[+i] : 0) + rt).toFixed(2) : null, f: name, t, at: new Date().toLocaleDateString('fa-IR')}};
+  };
+  const show = () => { const p = plan(); $('#upSave').disabled = !!p.err; $('#upSave').style.opacity = p.err ? .45 : 1;
+    $('#upMsg').innerHTML = p.err ? `<p class="note">${p.err}</p>` : `<div class="warnbox okbox">${I('check')}<div><b>${esc(p.e.u)}، ${MON[p.e.i]}:</b> از ${fa(p.old)} به <b>${fa(p.e.k)} کارتن</b>${p.e.r != null ? ` و ${fa(p.e.r, 1)} میلیارد ریال` : ''}</div></div>`; };
+  ['upU', 'upM', 'upK', 'upR', 'upA'].forEach(id => $('#' + id).addEventListener('change', show)); show();
+  $('#upSave').addEventListener('click', () => { const p = plan(); if (!p.err) saveUps([...UPS.filter(x => !(x.u === p.e.u && x.i === p.e.i)), p.e]); });
+}
+async function saveUps(list) {
+  try { await window.UPL.save(list); location.reload(); }
+  catch (e) { $('#upErr').innerHTML = `<div class="warnbox">${I('alert')}<div>ذخیره نشد: ${esc(e.message || e)}</div></div>`; }
+}
+$('#upList').innerHTML = (window.UPL.locked ? `<div class="warnbox">${I('alert')}<div>فایل‌های ثبت‌شده قبلی با رمز دیگری ذخیره شده‌اند و باز نشدند. تا پاک نشوند، ثبت تازه ممکن نیست.<br><button class="link" id="upClear">پاک کردن فایل‌های قبلی</button></div></div>` : '')
+  + UPS.map((e, i) => `<div class="unit"><span class="badge b-ok">${MON[e.i]}</span><span><b>${esc(e.u)}</b> · ${fa(e.k)} کارتن<br><span class="mute" style="font-size:12px">${esc(e.f)} · ${esc(e.at)}</span></span><button class="link" data-updel="${i}">حذف</button></div>`).join('');
+$('#upList').addEventListener('click', e => {
+  const d = e.target.closest('[data-updel]');
+  if (d && confirm('این فایل از داده حذف شود و عدد پایه برگردد؟')) saveUps(UPS.filter((_, i) => i !== +d.dataset.updel));
+  if (e.target.id === 'upClear' && confirm('فایل‌های ثبت‌شده قبلی در این مرورگر برای همیشه پاک شوند؟')) { window.UPL.clear(); location.reload(); }
+});
+async function readFile(f) {
+  try {
+    if (/\.csv$/i.test(f.name) || !window.XLSX) {
+      if (!/\.csv$/i.test(f.name)) { $('#upOut').innerHTML = `<div class="warnbox">${I('alert')}<div>کتابخانه خواندن اکسل بارگذاری نشد (اینترنت لازم است). فایل CSV را امتحان کنید یا «فایل نمونه» را بزنید.</div></div>`; return; }
+      const t = await f.text(); return runBot(f.name, t.split(/\r?\n/).map(l => l.split(/[,;\t]/)));
+    }
+    const wb = XLSX.read(await f.arrayBuffer(), {type: 'array'});
+    const ws = wb.Sheets[wb.SheetNames.find(n => XLSX.utils.sheet_to_json(wb.Sheets[n], {header: 1}).length > 3) || wb.SheetNames[0]];
+    let rows = XLSX.utils.sheet_to_json(ws, {header: 1, defval: ''});
+    const hi = rows.findIndex(r => r.filter(c => String(c).trim()).length >= 3); rows = rows.slice(Math.max(0, hi));
+    runBot(f.name, rows);
+  } catch (e) { $('#upOut').innerHTML = `<div class="warnbox">${I('alert')}<div>خواندن فایل ممکن نشد: ${esc(e.message || e)}</div></div>`; }
+}
+$('#file').addEventListener('change', e => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; });
+const dz = $('#drop');
+['dragover', 'dragenter'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]));
+$('#demoFile').addEventListener('click', () => {
+  const p = P.slice(0, 12);
+  runBot('فروش مهر - نمایندگی نمونه.xlsx', [['کد کالا', 'نام کالا', 'گروه', 'فروش کارتن', 'جایزه کارتن'], ...p.map(x => [x.c, x.n, famOf(x.f)?.n || '', Math.round(x.m[6] / 40), Math.round(x.m[6] / 400)])], true);
+});
+
+/* ---------- AI assistant ---------- */
+let sample = null, chat = [];
+const st = $('#aiStatus');
+const setStatus = live => { st.classList.toggle('live', live); st.querySelector('span').textContent = live ? 'متصل به Claude' : 'پاسخ قاعده‌محور · بدون AI'; };
+setStatus(false);
+(async () => { try { const s = await window.claude?.use?.('sample'); if (s) { sample = s; setStatus(true); } } catch (e) {} })();
+
+const REPS = [
+  {t: 'خلاصه مدیریتی', s: 'وضعیت کل در یک نگاه', c: '--c4', ic: 'spark', q: 'یک گزارش مدیریتی کوتاه از وضعیت فروش بده و سه تصمیم کلیدی پیشنهاد کن'},
+  {t: 'ریسک‌ها', s: 'آنچه باید نگرانش بود', c: '--c1', ic: 'alert', q: 'مهم‌ترین ریسک‌های فروش بنیس چیست؟ به ترتیب اولویت'},
+  {t: 'فرصت‌ها', s: 'کجا رشد کنیم', c: '--c2', ic: 'trend', q: 'بزرگ‌ترین فرصت‌های رشد فروش کجاست؟'},
+  {t: 'سیاست تخفیف', s: 'سود را کجا از دست می‌دهیم', c: '--c3', ic: 'tag', q: 'وضعیت تخفیف‌ها را تحلیل کن؛ کدام کالاها تخفیف زیان‌ده دارند و چه سقفی پیشنهاد می‌کنی؟'},
+  {t: 'سبد محصول', s: 'تحلیل ABC', c: '--c5', ic: 'box', q: 'سبد محصول را با تحلیل ABC بررسی کن؛ کدام کالاها باید تقویت یا بازنگری شوند؟'}
+];
+$('#reports').innerHTML = REPS.map((r, i) => `<button class="rep" data-ask="${esc(r.q)}"><div class="ri" style="background:${css(r.c)}">${I(r.ic)}</div><b>${r.t}</b><span>${r.s}</span></button>`).join('');
+const SUG = ['کدام شهرها بیشترین رشد را داشتند؟', 'وضعیت تهران چطور است؟', 'برای ۵۰۰ کارتن کروسان چقدر تخفیف بدهیم؟', 'پیش‌بینی فروش آبان چقدر است؟'];
+$('#sugg').innerHTML = SUG.map(s => `<button class="chip" data-ask="${esc(s)}">${esc(s)}</button>`).join('');
+
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split('\n').reduce((a, l) => {
+  if (/^\s*[-•]\s+/.test(l)) { a.inL ? 0 : (a.h += '<ul>', a.inL = 1); a.h += '<li>' + l.replace(/^\s*[-•]\s+/, '') + '</li>'; }
+  else { if (a.inL) { a.h += '</ul>'; a.inL = 0; } a.h += l.trim() ? (/^#+\s/.test(l) ? '<b>' + l.replace(/^#+\s/, '') + '</b><br>' : l + '<br>') : ''; }
+  return a;
+}, {h: '', inL: 0});
+const mdh = t => { const r = md(t); return r.h + (r.inL ? '</ul>' : ''); };
+function bubble(role, html) {
+  const d = document.createElement('div'); d.className = 'msg ' + role;
+  d.innerHTML = role === 'a' ? `<div class="who">${sample ? I('spark') + 'دستیار هوشمند بنیس' : I('cpu') + 'پاسخ ماشین (قاعده‌محور)'}</div><div class="body">${html}</div>` : html;
+  $('#thread').appendChild(d); d.scrollIntoView({behavior: 'smooth', block: 'end'}); return d;
+}
+if (!$('#thread').children.length) bubble('a', mdh(`سلام! من دستیار هوشمند بنیس هستم. به داده فروش **${fa(U.length)} واحد** در ۷ ماه ۱۴۰۵ (**${fa(TOT)} کارتن**) و **${fa(P.length)} کالا** دسترسی دارم.\nهر سؤالی درباره فروش، شهرها، محصولات، تخفیف یا تصمیم‌های پیش رو دارید بپرسید.`));
+
+/* compact context for the model */
+const CTX = () => JSON.stringify({
+  دوره: 'فروردین تا مهر ۱۴۰۵، واحد کارتن', کل: TOT, ماهانه: Object.fromEntries(MON.map((m, i) => [m, MT[i]])),
+  کانال‌ها: Object.fromEntries(Object.keys(CH).map(k => [CH[k].n, {کارتن: CHT[k], سهم: +(CHT[k] / TOT * 100).toFixed(1)}])),
+  واحدها: U.map(u => ({نام: u.n, استان: u.p, کانال: CH[u.ch].n, کارتن: u.tot, ماهانه: u.m, رشد_مهر_درصد: u.mom == null ? null : Math.round(u.mom), ریال_میلیارد: u.rt && Math.round(u.rt), تحقق_هدف: u.tt ? Math.round(u.tot / u.tt * 100) : undefined})),
+  شعبات_شمال_۷ماه_۸شعبه_مشترک: {کارتن_۱۴۰۴: h4('k'), کارتن_۱۴۰۵: h5('k'), ریال_میلیارد_۱۴۰۴: Math.round(h4('r')), ریال_میلیارد_۱۴۰۵: Math.round(h5('r')), مشتری_۱۴۰۴: h4('c'), مشتری_۱۴۰۵: h5('c')},
+  نمایندگی‌ها: {هدف: sum(AGT), فروش: sum(AGS), تحقق: +REAL.toFixed(1)},
+  تخفیف: {درصد_از_فروش_خالص: +DISC.toFixed(1), سهم_جایزه_کالایی: +GIFTS.toFixed(0), کالاهای_بالای_۸۰درصد: heavy.map(p => ({نام: p.n, تخفیف: p.disc}))},
+  خانواده‌ها: FAM.map(f => ({نام: f.n, کارتن: f.tot, سهم: f.sh, تخفیف: f.disc, رشد_مهر: f.mom})),
+  کالاهای_برتر: P.slice(0, 25).map(p => ({کد: p.c, نام: p.n, کارتن: p.tot, ABC: p.abc, تخفیف: p.disc, ریال_خالص_هر_کارتن: p.rpk, ریال_فهرست_هر_کارتن: p.list && Math.round(p.list), ریال_هر_کیلو: p.rkg, رشد_مهر: p.mom})),
+  ABC: {A: ABC.A.length, B: ABC.B.length, C: ABC.C.length},
+  برند_حضور_در_قفسه_کرج: Object.fromEntries(ST.BR.map(b => [b[0], {حضور: b[1], SKU: b[2]}])),
+  سگمنت‌ها: ST.SEG.map(g => ({نام: g.n, گروه: g.g, امتیاز: +g.score.toFixed(2)})),
+  کمپین‌ها: ST.CAMP.map(c => ({نام: c.n, هدف: c.e, پیام: c.msg})),
+  نقشه_راه: ST.RM.map(r => ({اقدام: r[0], افق: r[1], مسئول: r[5]})),
+  معماری_برند: 'نردبان ۴ پله: اقتصادی (برند جدا)، هسته (بنیس)، ممتاز (بنیس + حداکثر ۳ زیربرند: بارکیک، بومبا، سوملی)، تجربه/فصلی. ستون‌ها: تازگی و کیفیت ثابت، لذت خوش‌خوراک، خانواده و روزمره، دسترس‌پذیری.'
+});
+const SYS = `تو «دستیار هوشمند بنیس» هستی؛ مشاور تحلیلی مدیرعامل شرکت بنیس (کیک و بیسکویت). همیشه فارسی، کوتاه، مدیریتی و عدد-محور پاسخ بده (حداکثر حدود ۱۸۰ کلمه مگر گزارش خواسته شود). از تیتر کوتاه، فهرست با «- » و **پررنگ** استفاده کن. هر عدد باید از داده زیر یا ابزارها بیاید؛ اگر برداشت یا فرض است بگو «برداشت». بهای تمام‌شده در داده نیست؛ برای سود از ابزار discount_calc با فرض اعلام‌شده استفاده کن. در پایان یک «اقدام پیشنهادی» مشخص بده. داده‌ها:\n`;
+const TOOLS = [
+  {name: 'discount_calc', description: 'محاسبه تخفیف پیشنهادی، حاشیه و سربه‌سر برای یک کالا و حجم سفارش. قیمت به تومان.', inputSchema: {type: 'object', properties: {product: {type: 'string'}, volume: {type: 'number'}, cost_pct: {type: 'number', description: 'بهای تمام‌شده درصد قیمت فهرست (پیش از تخفیف)، پیش‌فرض ۷۲'}, min_margin_pct: {type: 'number', description: 'پیش‌فرض ۱۰'}}, required: ['product', 'volume']},
+    execute: i => discountFor(i.product, i.volume, i.cost_pct, i.min_margin_pct)},
+  {name: 'product_lookup', description: 'جزئیات یک کالا با نام یا کد', inputSchema: {type: 'object', properties: {q: {type: 'string'}}, required: ['q']},
+    execute: i => { const p = findProd(i.q); return p ? {نام: p.fn, کارتن: p.tot, ماهانه: p.m, ABC: p.abc, تخفیف: p.disc, جایزه: p.gift, ریال_خالص_هر_کارتن: p.rpk, ریال_فهرست_هر_کارتن: p.list && Math.round(p.list), نقش: p.roles} : 'یافت نشد'; }}
+];
+function findProd(q) { q = String(q).replace(/ي/g, 'ی'); return P.find(p => String(p.c) === q) || P.find(p => p.fn.includes(q)) || P.find(p => q.split(/\s+/).filter(w => w.length > 2).some(w => p.n.includes(w))); }
+function discountFor(q, V, cost = 72, tmin = 10) {
+  const p = findProd(q); if (!p || !p.rpk) return 'کالا یا قیمت آن یافت نشد';
+  const price = Math.round(p.list / 10), m = 1 - cost / 100, dmax = Math.max(0, m - tmin / 100), t = TIERS.find(t => V >= t[0] && V < t[1]), d = dmax * t[2];
+  return {کالا: p.n, قیمت_فهرست_تومان: price, حجم: V, تخفیف_پیشنهادی_درصد: +(d * 100).toFixed(1), سقف_مجاز_درصد: +(dmax * 100).toFixed(1), افزایش_حجم_لازم_سربه‌سر_درصد: d ? Math.round(d / (m - d) * 100) : 0, سود_هر_کارتن_تومان: Math.round(price * (m - d)), جایزه_معادل: d ? `۱ کارتن به ازای ${Math.round(1 / d - 1)}` : '—', تخفیف_فعلی_در_داده: p.disc, فرض: `بهای تمام‌شده ${cost}٪`};
+}
+
+/* offline demo brain (rule-based over the same data) */
+function local(q) {
+  const has = (...w) => w.some(x => q.includes(x));
+  const pq = q.startsWith('کالای ') && P.find(p => q.includes(p.n));
+  if (pq) { const f = famOf(pq.f); return `**${pq.n}**\n- فروش ۷ ماه: **${fa(pq.tot)} کارتن** (${pc(pq.sh)} محصولات، کلاس ${pq.abc})${pq.mom == null ? '' : `\n- مهر نسبت به میانگین ۶ ماه قبل: **${sgn(pq.mom)}**`}${pq.rpk ? `\n- تخفیف: **${pc(pq.disc)}** فروش خالص، ${fa(pq.dr / 1e9, 1)} میلیارد ریال؛ میانگین خانواده ${pc(f.disc)}\n- قیمت خالص هر کارتن: ${fa(pq.rpk / 1000)} هزار ریال از فهرست ${fa(pq.list / 1000)}` : '\n- داده قیمت و تخفیف ندارد'}\n**اقدام پیشنهادی:** ${pq.disc >= 50 ? 'جایزه کالایی این کالا مرحله‌ای کم شود و اثرش روی حجم سنجیده شود.' : pq.gap ? 'علت ماه‌های بدون فروش و وضعیت تأمین بررسی شود.' : 'تخفیف در محدوده فعلی بماند و پوشش آن در واحدها بیشتر شود.'} سودآوری بدون بهای تمام‌شده قابل قضاوت نیست.`; }
+  const u = U.find(x => q.includes(x.n.replace('استان ', ''))) || (q.includes('تهران') ? null : null);
+  if (has('تخفیف') && /\d|[۰-۹]/.test(q)) {
+    const V = num((q.match(/[\d۰-۹٬,]+/) || ['300'])[0]) || 300, pn = P.find(p => q.includes(p.n.split(' ')[0]) && p.rpk) || P.find(p => p.rpk);
+    const r = discountFor(pn.n, V);
+    return `**پیشنهاد برای ${V.toLocaleString('fa-IR')} کارتن ${pn.n}**\n- تخفیف پیشنهادی: **${fa(r.تخفیف_پیشنهادی_درصد, 1)}٪** (سقف مجاز ${fa(r.سقف_مجاز_درصد, 1)}٪)\n- معادل جایزه: **${r.جایزه_معادل}**\n- سود هر کارتن پس از تخفیف: ${fa(r.سود_هر_کارتن_تومان)} تومان\n- برای سربه‌سر، حجم باید **${fa(r.افزایش_حجم_لازم_سربه‌سر_درصد)}٪** بیشتر از حالت بدون تخفیف باشد.\n- تخفیف فعلی این کالا در داده: ${fa(pn.disc, 1)}٪ فروش خالص${pn.disc > 50 ? ' ← **بسیار بالاتر از سقف**' : ''}.\n**اقدام پیشنهادی:** تخفیف را پلکانی و فقط از ۲۰۰ کارتن به بالا بدهید. (فرض: بهای تمام‌شده ۷۲٪)`;
+  }
+  if (u || has('تهران')) {
+    const L = u ? [u] : U.filter(x => x.n.startsWith('تهران'));
+    const t = sum(L.map(x => x.tot));
+    return `**${u ? u.n : 'تهران (۴ ناحیه)'}**\n- فروش ۷ ماه: **${fa(t)} کارتن** (${pc(t / TOT * 100)} شرکت)\n` + L.map(x => `- ${x.n}: ${fa(x.tot)} کارتن، مهر ${x.mom == null ? 'تازه' : sgn(x.mom)}${x.tt ? '، تحقق هدف ' + pc(x.tot / x.tt * 100, 0) : ''}${x.rt ? '، ' + fa(x.rt, 0) + ' میلیارد ریال' : ''}`).join('\n') + `\n**اقدام پیشنهادی:** ${L.some(x => x.mom < 0) ? 'علت افت مهر در ناحیه‌های منفی بررسی شود؛ مسیر ویزیتورها و موجودی کالاهای کلاس A کنترل شود.' : 'روند مثبت است؛ سهم کالاهای کلاس A در این واحد را بالا ببرید.'}`;
+  }
+  if (has('پیش‌بینی', 'پیش بینی', 'آبان', 'آینده')) {
+    const tr = (MT[6] + MT[5]) / 2, f = Math.round((tr * .6 + avg6 * .4) / 1000) * 1000;
+    return `**پیش‌بینی آبان ۱۴۰۵ (برآورد ساده ماشین)**\n- میانگین دو ماه اخیر: ${short(tr)} کارتن؛ میانگین ۶ ماه اول: ${short(avg6)}\n- برآورد آبان: حدود **${short(f)} کارتن** (بازه ${short(f * .85)} تا ${short(f * 1.12)})\n- عامل بالابر: ادامه فعال شدن نمایندگی‌های تازه؛ عامل پایین‌بر: خرید یک‌ماه‌درمیان و انبار شدن مهر\n**اقدام پیشنهادی:** برای ۱۰ واحد بزرگ سفارش آبان را تا هفته دوم ماه پیگیری کنید. (برداشت؛ مدل ساده روند)`;
+  }
+  if (has('رشد', 'بهترین', 'شهر')) {
+    return `**بیشترین شتاب مهر (واحدهای بالای ۱۵ هزار کارتن)**\n` + leaders.slice(0, 5).map(x => `- ${x.n}: مهر **${sgn(x.mom)}** نسبت به میانگین، ${short(x.tot)} کارتن`).join('\n') + `\n**عقب‌مانده‌ها:** ${leaders.slice(-3).map(x => x.n + ' (' + sgn(x.mom) + ')').join('، ')}\n**اقدام پیشنهادی:** الگوی پیشتازها (سبد کلاس A و سیکل خرید ثابت) را به عقب‌مانده‌ها منتقل کنید.`;
+  }
+  if (has('شمال', 'ریالی', 'افت')) {
+    return `**ریشه‌یابی افت حجم در شعبات شمال**\n- ۷ ماه ۱۴۰۵ نسبت به ۱۴۰۴: کارتن **${sgn(r2k)}**، ریال **${sgn(r2r)}**، مشتری فعال **${sgn(r2c)}**\n- یعنی رشد ریالی از **افزایش قیمت** آمده، نه فروش بیشتر؛ با گران شدن، بخشی از مشتریان خرید را کم کرده‌اند.\n- تخفیف این شعبات ${pc(DISC, 0)} فروش خالص است و ${pc(GIFTS, 0)} آن جایزه کالایی؛ پس قیمت واقعی پایین‌تر از فاکتور است.\n**اقدام پیشنهادی:**\n- هدف و پاداش را بر اساس **کارتن و تعداد مشتری** بگذارید نه ریال\n- برای اردبیل، بابل و ارومیه جلسه ریشه‌یابی بگذارید\n- اثر هر افزایش قیمت را ۶۰ روز روی تعداد مشتری پایش کنید`;
+  }
+  if (has('تخفیف', 'حاشیه', 'سود')) {
+    return `**تخفیف، بزرگ‌ترین نشتی سود**\n- کل تخفیف: **${pc(DISC)} فروش خالص**؛ ${pc(GIFTS, 0)} آن جایزه کالایی است.\n` + heavy.slice(0, 4).map(p => `- ${p.n}: تخفیف **${pc(p.disc, 0)}** فروش خالص`).join('\n') + `\n- این کالاها بیش از ارزش فروش خالص‌شان تخفیف گرفته‌اند؛ با هر بهای تمام‌شده معقولی زیان‌ده‌اند.\n**اقدام پیشنهادی:** سقف تخفیف کالایی ۱۰ تا ۱۵٪ و تخفیف پلکانی بر اساس حجم (ماشین‌حساب تخفیف). روش ارزش‌گذاری جایزه با مالی تأیید شود.`;
+  }
+  if (has('برند', 'قفسه')) {
+    return `**جایگاه برند بنیس**\n- حضور در قفسه کرج: **${pc(bn[1])}** در برابر شیرین عسل ${pc(BRS[0][1])} و درنا ${pc(BRS[1][1])}\n- تنوع کالا در هر فروشگاه: **${fa(bn[2], 1)} SKU** در برابر ${fa(BSK[0][2], 1)} برای ${BSK[0][0]}\n- ${fa(heavy.length)} کالا با تخفیف بالای ۸۰٪ یک «برند اقتصادی پنهان» ساخته‌اند\n- حدود ۲۰ نام فرعی بدون پشتوانه؛ نیلو و بنیس روی یک محصول\n**سه تصمیم برندینگ:**\n- معماری ۴ پله: برند اقتصادی جدا، بنیس هسته، حداکثر ۳ زیربرند ممتاز\n- «بلوک بنیس» با حداقل ۵ SKU در هر فروشگاه\n- پایان مهاجرت نیلو و یکسان‌سازی بسته‌بندی با کد رنگ خانواده`;
+  }
+  if (has('مارکتینگ', 'بازاریابی', 'کمپین', 'سگمنت')) {
+    const top = [...ST.CAMP].sort((a, b) => b.ev - a.ev).slice(0, 3);
+    return `**اولویت‌های بازاریابی ۳ ماه آینده**\n` + top.map(c => `- **${c.n}**: ${c.msg}`).join('\n') + `\n- سگمنت‌های اولویت ۱: ${SEGS.filter(g => g.pr === 'اولویت ۱').map(g => g.n.replace(/\s*\(.*\)/, '')).join('، ')}\n**اقدام پیشنهادی:** از کمپین بازگشت ۴۴۸ فروشگاه کرج شروع کنید؛ کم‌هزینه‌ترین و پرشواهدترین است.`;
+  }
+  if (has('ریسک')) {
+    return `**ریسک‌ها به ترتیب اولویت**\n- **افت حجم پنهان** در شعبات شمال (کارتن ${sgn(r2k)}، مشتری ${sgn(r2c)})\n- **تخفیف سنگین**: ${pc(DISC, 0)} فروش خالص؛ ${fa(heavy.length)} کالا بالای ۸۰٪\n- **تمرکز**: ۱۰ واحد = ${pc(top10, 0)} فروش\n- **هدف‌گذاری غیرواقعی**: تحقق نمایندگی‌ها ${pc(REAL)}\n- **خرید نامنظم**: فروش ثبت‌شده فروش به عامل است، نه فروش به مغازه\n**اقدام پیشنهادی:** داشبورد ریسک هفتگی برای ۱۰ واحد بزرگ و سقف تخفیف از ماه آینده.`;
+  }
+  if (has('فرصت')) {
+    return `**بزرگ‌ترین فرصت‌ها**\n- **جهش مهر** (${sgn(mehrUp)}): واحدهای تازه شبکه را بزرگ کرده‌اند؛ تضمین خرید دوم آن‌ها مهم‌ترین اهرم است.\n- **تهران و کرج**: ${pc(CHT.mz / TOT * 100, 0)} فروش؛ در کرج ۷۵٪ فروشگاه‌ها مشتری سابق‌اند و ۴۴۸ فروشگاه مایل به بازگشت.\n- **کالاهای کلاس A** (${fa(ABC.A.length)} کالا = ۸۰٪ فروش): حضور کامل آن‌ها در همه واحدها\n- **${fa(tail)} واحد کوچک** زیر ۱٪: بسته ورود به بازار برای رشد\n**اقدام پیشنهادی:** کمپین بازگشت مشتری کرج (۶ هفته) و برنامه ۹۰ روزه نمایندگی جدید.`;
+  }
+  if (has('ABC', 'سبد', 'محصول', 'کالا')) {
+    return `**سبد محصول (تحلیل ABC)**\n- **${fa(ABC.A.length)} کالا** (کلاس A) = ۸۰٪ فروش؛ **${fa(ABC.C.length)} کالا** کلاس C\n- ستون‌ها: ${P.slice(0, 4).map(p => p.n + ' (' + short(p.tot) + ')').join('، ')}\n- بزرگ‌ترین خانواده‌ها: ${FAM.slice(0, 3).map(f => f.n + ' ' + pc(f.sh, 0)).join('، ')}\n**اقدام پیشنهادی:** سبد حداقل ۲۰ کالای کلاس A برای همه واحدها؛ بازبینی کلاس C بر اساس سودآوری، نه فقط حجم.`;
+  }
+  if (!has('گزارش', 'خلاصه', 'وضعیت', 'تصمیم')) return `**برای این پرسش پاسخ آماده ندارم.**\nدر این حالت (بدون هوش مصنوعی) فقط به این موضوع‌ها پاسخ می‌دهم:\n- گزارش مدیریتی، ریسک‌ها و فرصت‌ها\n- فروش یک شهر یا شعبه، رشد مهر، پیش‌بینی آبان\n- تخفیف یک کالا با حجم مشخص، سبد محصول\n- برند، سگمنت و کمپین`;
+  return `**گزارش مدیریتی کوتاه**\n- فروش ۷ ماه: **${fa(TOT)} کارتن** در ${fa(U.length)} واحد؛ مهر **${sgn(mehrUp)}** بالاتر از میانگین\n- بزرگ‌ترین کانال: ${DI[0].n} (${pc(DI[0].v / TOT * 100, 0)})؛ بزرگ‌ترین واحد: ${U[0].n}\n- هشدار: شعبات شمال کارتن ${sgn(r2k)} ولی ریال ${sgn(r2r)}\n- تخفیف ${pc(DISC, 0)} فروش خالص؛ تحقق هدف نمایندگی‌ها ${pc(REAL)}\n**سه تصمیم کلیدی:**\n- سقف تخفیف کالایی و تخفیف پلکانی حجمی\n- هدف و پاداش بر اساس کارتن و مشتری فعال\n- تثبیت نمایندگی‌های تازه با تضمین خرید دوم`;
+}
+let busy = false;
+async function ask(q) {
+  go('ai'); if (busy || !q.trim()) return; busy = true;
+  bubble('u', esc(q)); $('#q').value = ''; fit();
+  const b = bubble('a', '<span class="typing"><i></i><i></i><i></i></span>'), body = b.querySelector('.body');
+  chat.push({role: 'user', content: q});
+  let text = '';
+  if (sample) {
+    try {
+      const msgs = [{role: 'user', content: SYS + CTX() + '\n\nپرسش: ' + chat[0].content}].concat(chat.slice(1));
+      const r = await sample(msgs.length > 12 ? msgs.slice(-11) : msgs, {cache: false, tools: TOOLS, onText: ({text: t}) => { body.innerHTML = mdh(t); }});
+      text = r.text;
+      body.innerHTML = mdh(text) + '<div class="src">پاسخ Claude بر پایه داده فروش ۷ ماه ۱۴۰۵ · محاسبات توسط ماشین</div>';
+    } catch (e) { text = ''; if (e && e.code === 'not_granted') { sample = null; setStatus(false); } }
+  }
+  if (!text) {
+    text = local(q); await wait(500);
+    for (let i = 0; i <= text.length; i += 6) { body.innerHTML = mdh(text.slice(0, i)); await wait(12); }
+    body.innerHTML = mdh(text) + '<div class="src">پاسخ از موتور قاعده‌محور روی داده واقعی، نه هوش مصنوعی</div>';
+  }
+  chat.push({role: 'assistant', content: text}); b.scrollIntoView({behavior: 'smooth', block: 'end'}); busy = false;
+}
+const fit = () => { const t = $('#q'); t.style.height = 'auto'; t.style.height = Math.min(120, t.scrollHeight) + 'px'; };
+$('#q').addEventListener('input', fit);
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask($('#q').value); } });
+$('#cform').addEventListener('submit', e => { e.preventDefault(); ask($('#q').value); });
+
+/* ---------- MARKETING ---------- */
+const ST = window.STRAT || {SEG: [], CAMP: [], RM: [], BR: []};
+const SW = [.25, .15, .2, .2, .1, .1];
+ST.SEG.forEach(g => { g.score = g.sc.reduce((a, v, i) => a + v * SW[i], 0); g.pr = g.score >= 3.4 ? 'اولویت ۱' : g.score >= 2.9 ? 'اولویت ۲' : 'اولویت ۳'; });
+const SEGS = [...ST.SEG].sort((a, b) => b.score - a.score);
+$('#segList').innerHTML = SEGS.map(g => `<button class="segc" style="--sc:${esc(g.c)}" data-seg-k="${esc(g.k)}"><div class="row" style="justify-content:space-between"><span class="tag">${esc(g.g)}</span><span class="tag" style="color:${esc(g.c)}">${g.pr}</span></div><b style="margin-top:6px">${esc(g.n)}</b><p>${esc(g.d)}</p><div class="score">جذابیت<span class="t"><i style="width:${g.score / 5 * 100}%;background:${esc(g.c)}"></i></span>${fa(g.score, 1)}</div></button>`).join('');
+const BL = ['خریدار', 'مصرف‌کننده', 'تصمیم‌گیر و اثرگذار', 'نیاز اصلی', 'حساسیت قیمتی', 'معیار انتخاب'];
+const CRIT = ['اندازه', 'رشد', 'دسترس‌پذیری', 'تناسب با بنیس', 'رقابت (معکوس)', 'حاشیه'];
+$('#segList').addEventListener('click', e => { const b = e.target.closest('[data-seg-k]'); if (!b) return; const g = ST.SEG.find(x => x.k === b.dataset.segK);
+  openSheet(`<div class="hd"><div><span class="tag">${esc(g.g)} · ${g.pr}</span><h2 style="margin-top:6px">${esc(g.n)}</h2></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div>
+  <p style="font-size:14.5px">${esc(g.d)}</p>
+  <div class="stats">${g.b.map((v, i) => `<div class="stat"><div class="l">${BL[i]}</div><div style="font-size:13.5px;font-weight:700">${esc(v)}</div></div>`).join('')}</div>
+  <h3 style="font-size:15px;margin:6px 0 8px">امتیاز تحلیلی (از ۵)</h3><div class="bars">${bars(g.sc.map((v, i) => ({n: CRIT[i], v, c: g.c, l: fa(v)})), 5)}</div>
+  <div class="row" style="margin-top:14px"><button class="cta brand" data-ask="برای سگمنت «${esc(g.n)}» چه پیام، محصول و کانالی پیشنهاد می‌کنی؟">${I('spark')}پیشنهاد AI برای این سگمنت</button></div>`); });
+
+const GOALS = [['G1', 'افزایش حجم فروش'], ['G2', 'ساخت برند و آگاهی'], ['G3', 'سودآوری و کاهش تخفیف'], ['G4', 'بازگشت مشتری و قفسه'], ['G5', 'معرفی محصول تازه']];
+let goal = 'G1';
+function camps() {
+  $('#campGoal').innerHTML = GOALS.map(([k, n]) => `<button class="chip ${goal === k ? 'on' : ''}" data-g="${k}">${n}</button>`).join('');
+  const L = ST.CAMP.map(c => ({...c, sc: Math.round(((c.g[goal] || 0) / 5 * .5 + c.ev / 5 * .3 + (c.b <= 2 ? .1 : .05) + (c.t <= 2 ? .1 : .05)) * 100)})).sort((a, b) => b.sc - a.sc);
+  $('#campList').innerHTML = L.slice(0, 8).map((c, i) => `<button class="camp" data-camp="${esc(c.n)}"><span class="cs" style="background:${i < 3 ? 'linear-gradient(120deg,var(--brand),#7c3aed)' : 'var(--c6)'}">${fa(c.sc)}</span><span><b>${esc(c.n)}</b><span>${esc(c.e)}</span></span>${I('chev', 'color:var(--mute)')}</button>`).join('');
+}
+$('#campGoal').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { goal = b.dataset.g; camps(); } });
+$('#campList').addEventListener('click', e => { const b = e.target.closest('[data-camp]'); if (!b) return; const c = ST.CAMP.find(x => x.n === b.dataset.camp);
+  openSheet(`<div class="hd"><div><span class="botbadge">${I('mega')}کمپین پیشنهادی</span><h2 style="margin-top:8px">${esc(c.n)}</h2><p class="mute" style="margin:2px 0 0;font-size:13px">${esc(c.e)}</p></div><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div>
+  <h3 style="font-size:15px;margin:14px 0 6px">چرا؟ (شواهد داده)</h3><ul style="margin:0;padding-inline-start:18px;font-size:14px">${c.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+  <div class="stats"><div class="stat"><div class="l">پیام</div><div style="font-size:13.5px;font-weight:700">${esc(c.msg)}</div></div><div class="stat"><div class="l">کانال</div><div style="font-size:13.5px;font-weight:700">${esc(c.ch)}</div></div><div class="stat"><div class="l">شاخص موفقیت</div><div style="font-size:13.5px;font-weight:700">${esc(c.kpi)}</div></div><div class="stat"><div class="l">پیش‌نیاز</div><div style="font-size:13.5px;font-weight:700">${esc(c.pre)}</div></div></div>
+  <div class="row"><button class="cta brand" data-ask="برای کمپین «${esc(c.n)}» یک برنامه اجرایی ۶ هفته‌ای با بودجه‌بندی کلی بنویس">${I('spark')}برنامه اجرایی با AI</button></div>`); });
+camps();
+$('#mix4p').innerHTML = [['محصول', '۸ خانواده توصیفی زیر بنیس، حداکثر ۳ زیربرند، برند اقتصادی جدا، تأمین پیوسته قهرمانان مقدم بر کد جدید، هرس ۲۰ تا ۲۵ کد.'], ['قیمت', 'نردبان ۴ پله، سقف تخفیف بر اساس نقش کالا، قیمت فهرست یکسان در کشور، هدف و پاداش بر اساس کارتن و مشتری فعال.'], ['توزیع', 'اولویت با پوشش ویزیتور و بازگشت مشتریان ریزشی (کرج: ۴۴۸)، حداقل ۵ SKU در هر فروشگاه، دو عامل در شهرهای بزرگ، ورود هدفمند به زنجیره‌ای.'], ['ترویج', 'از «جایزه به مغازه‌دار» به «دلیل خرید برای مصرف‌کننده». خانواده: اعتماد و توصیه. جوان: کشف و مشارکت. شبکه: پاداش اجرا.']].map(([h, t]) => `<div><h4>${h}</h4>${t}</div>`).join('');
+$('#promo').innerHTML = [['info', 'coin', 'تخفیف نقدی', 'فقط برای تسویه زودتر · ۲ تا ۳٪'], ['opp', 'box', 'تخفیف حجمی', 'پلکانی ۳ پله برای سفارش بالاتر و پیوسته'], ['crit', 'tag', 'جایزه کالایی', 'فقط لانچ کد جدید (۹۰ روز) · حداکثر ۱۰٪ · هرگز بالای ۵۰٪'], ['imp', 'star', 'مشوق قفسه', 'استند و بلوک برند؛ پرداخت پس از تأیید ویزیتور'], ['opp', 'users', 'مشوق ویزیتور', 'بر اساس مشتری فعال و SKU، نه فقط ریال']].map(([sv, ic, t, p]) => `<div class="al s-${sv}" style="cursor:default"><div class="ic">${I(ic)}</div><div><b>${t}</b><p>${p}</p></div></div>`).join('');
+const HZ = [['۰ تا ۳ ماه', '--c1'], ['۳ تا ۶ ماه', '--c3'], ['۶ تا ۱۲ ماه', '--c2']];
+$('#roadmap').innerHTML = HZ.map(([h, c]) => `<div><h4><i style="background:${css(c)}"></i>${h}</h4>${ST.RM.filter(r => r[1] === h).sort((a, b) => b[2] - a[2]).map(r => `<div class="rm" style="border-color:${css(c)}"><span>${esc(r[0])}<small>${esc(r[5])}</small></span><span class="imp" title="اثر">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= r[2] ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}</div>`).join('');
+
+/* ---------- BRANDING ---------- */
+const BRS = [...ST.BR].sort((a, b) => b[1] - a[1]), bn = BRS.find(b => b[0] === 'بنیس') || ['بنیس', 0, 0];
+$('#brBig').innerHTML = `${pc(bn[1])}<small>حضور در فروشگاه‌ها</small>`;
+$('#brDelta').textContent = `رتبه ${fa(BRS.indexOf(bn) + 1)} در ${fa(BRS.length)} برند منتخب · شیرین عسل ${pc(BRS[0][1])}`;
+$('#brHero').innerHTML = bars(BRS.map(b => ({n: b[0], v: b[1], c: b[0] === 'بنیس' ? css('--c1') : 'rgb(255 255 255/.45)', l: pc(b[1], 0)})), 100);
+const BSK = [...ST.BR].sort((a, b) => b[2] - a[2]);
+$('#brSku').innerHTML = bars(BSK.map(b => ({n: b[0], v: b[2], c: b[0] === 'بنیس' ? css('--c1') : css('--c6'), l: fa(b[2], 1)})), BSK[0][2]);
+$('#krStats').innerHTML = [['قبلاً با بنیس کار کرده‌اند', '۷۴٫۷٪'], ['فعال فعلی', '۲۳٫۷٪'], ['مشتری از دست‌رفته', '۶۴۴'], ['مایل به بازگشت', '۴۴۸']].map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('');
+$('#ladder4').innerHTML = [['تجربه و فصلی', 'بنیس (سری محدود): طعم محدود، بسته تست، هدیه', '۱۲۵+', '۰ تا ۳٪', '#7c3aed'], ['ممتاز', 'بنیس + زیربرند: بارکیک، بومبا، سوملی، تورتا، براونی', '۱۱۰ تا ۱۲۵', '۶٪', '#c2185b'], ['هسته', 'بنیس: قهرمانان و سودآورهای ۷ خانواده', '۹۵ تا ۱۰۵', '۱۰ تا ۱۵٪', '#0d9488'], ['اقتصادی', 'برند مستقل جدید؛ جایگزین بخش جایزه‌محور', '۸۰ تا ۹۰', '۱۰٪', '#ea580c']].map(([n, d, pi, dc, c], i) => `<div class="lv" style="background:${c};margin-inline-end:${i * 6}%"><b>${n}</b><em>شاخص قیمت ${pi}</em><span>${d}</span><span>سقف تخفیف ${dc}</span></div>`).join('');
+$('#pillars').innerHTML = [['spark', 'تازگی و کیفیت ثابت'], ['heart', 'لذت خوش‌خوراک'], ['users', 'خانواده و روزمره'], ['pin', 'دسترس‌پذیری']].map(([ic, t]) => `<div class="pl">${I(ic)}${t}</div>`).join('');
+const RC = {'قهرمان': '--c1', 'اقتصادیِ تخفیف‌محور': '--c7', 'سودآور اصلی': '--c4', 'ممتاز': '--c5', 'رشد': '--c2', 'اصلی': '--c6', 'دم بلند': '--c3'};
+const RL = Object.keys(RC).map(r => ({n: r, v: P.filter(p => p.roles.includes(r)).length, c: css(RC[r])}));
+$('#roles').innerHTML = bars(RL.map(r => ({...r, l: fa(r.v) + ' کالا'})), Math.max(...RL.map(r => r.v)));
+$('#brRisk').innerHTML = [['crit', 'tag', 'برند اقتصادی پنهان', `${fa(heavy.length)} کالا با تخفیف بالای ۸۰٪؛ بنیس روی قفسه «ارزان» دیده می‌شود.`], ['imp', 'star', 'زیربرندهای زیاد', 'حدود ۲۰ نام فرعی بدون پشتوانه تبلیغی؛ پیشنهاد: حداکثر ۳ زیربرند.'], ['imp', 'box', 'دو برند برای یک محصول', 'دوقلو و کروسان هم با نام نیلو و هم بنیس در یک شبکه فروخته می‌شوند.'], ['info', 'pin', 'حضور کم در زنجیره‌ای‌ها', 'ضعف ویترین فروشگاه‌های مدرن؛ ورود هدفمند با صبحانه و بارکیک.']].map(([sv, ic, t, p]) => `<div class="al s-${sv}" style="cursor:default"><div class="ic">${I(ic)}</div><div><b>${t}</b><p>${p}</p></div></div>`).join('');
+
+/* ---------- PRODUCTS ---------- */
+const thumb = (p, c = '') => `<span class="th ${c}" style="--fc:${css(famOf(p.f)?.c || '--c6')}">${esc(p.n.slice(0, 2))}${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+const DC = d => d == null ? '--c6' : d >= 50 ? '--red' : d >= 25 ? '--c7' : d >= 10 ? '--c3' : '--c4';
+const DCL = [['زیر ۱۰٪', '--c4'], ['۱۰ تا ۲۵٪', '--c3'], ['۲۵ تا ۵۰٪', '--c7'], ['۵۰٪ و بیشتر', '--red'], ['بدون داده', '--c6']];
+const lg = a => a.map(([n, c]) => `<span><i style="background:${css(c)}"></i>${esc(n)}</span>`).join('');
+/* product rows: v = bar value, l = label, seg = optional [[value,color]] */
+const prow = (L, f) => { const X = L.map(f), mx = Math.max(...X.map(x => Math.abs(x.v))) || 1; return L.map((p, i) => { const x = X[i]; return `<button class="pb" data-p="${esc(p.c)}">${thumb(p)}<span class="n">${esc(p.n)}</span><span class="v num">${x.l}</span><span class="t">${(x.seg || [[Math.abs(x.v), x.c]]).map(([v, c]) => `<i style="width:${v / mx * 100}%;background:${c}"></i>`).join('')}</span></button>`; }).join(''); };
+const PCOV = PT / TOT * 100, DTOT = sum(PD.map(p => p.dr)), NET = sum(PD.map(p => p.r));
+$('#prBig').innerHTML = `${fa(PT)}<small>کارتن · ${fa(P.length)} کالا</small>`;
+$('#prKpi').innerHTML = [['۱۰ کالای برتر', pc(sum(P.slice(0, 10).map(p => p.sh)), 0) + ' فروش'], ['تخفیف به خالص', pc(DISC)], ['مبلغ تخفیف (شمال)', fa(DTOT / 1e9, 0) + ' میلیارد ریال'], ['با وقفه فروش', fa(P.filter(p => p.gap).length) + ' کالا']].map(([l, v]) => `<div class="rg"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('');
+$('#prBasis').innerHTML = `${I('alert')}<span>${pc(PCOV, 0)} فروش شرکت تفکیک محصول دارد. ۱۰ شعبه مرکز، جنوب و شرق (مثل اصفهان و شیراز) فقط جمع کل فرستاده‌اند؛ سهم‌ها بدون آن‌هاست.</span>`;
+const TABS = ['over', 'disc', 'price', 'strat', 'list'];
+function ptab(t) {
+  $$('#prSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  TABS.forEach(k => $('#p-' + k).hidden = k !== t);
+  if (t === 'list') prods();
+  $$('#p-' + t + ' .ch').forEach(c => c._draw && c._draw());
+}
+$('#prSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ptab(b.dataset.t); });
+document.addEventListener('click', e => { const t = e.target.closest('[data-p],[data-ptab],[data-chap],[data-role]'); if (!t) return;
+  if (t.dataset.p) prodSheet(t.dataset.p);
+  else if (t.dataset.ptab) { go('prod'); ptab(t.dataset.ptab); }
+  else if (t.dataset.chap) report(t.dataset.chap);
+  else if (t.dataset.role) { pF = 'role:' + t.dataset.role; ptab('list'); scrollTo({top: 0}); } });
+/* treemap: recursive halving along the longer side */
+function split(it, x, y, w, h, out) {
+  if (!it.length || w <= 0 || h <= 0) return out;
+  if (it.length === 1) { out.push({...it[0], x, y, w, h}); return out; }
+  const T = sum(it.map(i => i.v)); let a = 0, k = 0;
+  while (k < it.length - 1 && (k === 0 || a + it[k].v / 2 < T / 2)) a += it[k++].v;
+  const f = a / T;
+  if (w >= h) { split(it.slice(0, k), x + w * (1 - f), y, w * f, h, out); split(it.slice(k), x, y, w * (1 - f), h, out); }
+  else { split(it.slice(0, k), x, y, w, h * f, out); split(it.slice(k), x, y + h * f, w, h * (1 - f), out); }
+  return out;
+}
+let tmM = 'fam';
+mount($('#chTree'), () => {
+  const el = $('#chTree'), W = el.clientWidth, Hh = W < 600 ? 430 : 400; let s = `<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}">`;
+  split(FAM.map(f => ({f, v: f.tot})), 0, 0, W, Hh, []).forEach(g => split(P.filter(p => p.f === g.f.k).map(p => ({p, v: p.tot})), g.x + 1.5, g.y + 1.5, g.w - 3, g.h - 3, []).forEach(r => {
+    const p = r.p, c = tmM === 'fam' ? g.f.c : DC(p.disc), n = Math.floor(r.w / 6.4), big = r.w > 46 && r.h > 34;
+    s += `<g data-p="${esc(p.c)}"><title>${esc(p.n)} · ${fa(p.tot)} کارتن${p.disc != null ? ' · تخفیف ' + pc(p.disc) : ''}</title><rect x="${r.x}" y="${r.y}" width="${Math.max(0, r.w - 1)}" height="${Math.max(0, r.h - 1)}" rx="4" fill="${css(c)}"/>${big ? `<text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 - 2}" text-anchor="middle" fill="#fff" style="font-size:11.5px;font-weight:700">${esc(p.n.length > n ? p.n.slice(0, Math.max(3, n - 1)) + '…' : p.n)}</text><text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 13}" text-anchor="middle" fill="#fff" style="font-size:11px">${tmM === 'fam' ? pc(p.sh) : p.disc == null ? '—' : pc(p.disc, 0)}</text>` : ''}</g>`;
+  }));
+  el.innerHTML = s + '</svg>';
+  $('#lgTree').innerHTML = tmM === 'fam' ? lg(FAM.map(f => [f.n, f.c])) : lg(DCL);
+});
+$('#tmMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tmM = b.dataset.m; $$('#tmMode button').forEach(x => x.classList.toggle('on', x === b)); $('#chTree')._draw(); });
+const topRow = p => ({v: p.tot, c: css(famOf(p.f)?.c || '--c6'), l: `${fa(p.tot)} <small>${pc(p.sh)}</small>`});
+$('#prTop').innerHTML = prow(P.slice(0, 10), topRow); $('#hmTop').innerHTML = prow(P.slice(0, 5), topRow);
+const dRank = [...PD].sort((a, b) => b.disc - a.disc);
+$('#hmDisc').innerHTML = prow(dRank.slice(0, 5), p => ({v: p.disc, c: css(DC(p.disc)), l: pc(p.disc, 0)}));
+$('#abcStats').innerHTML = ['A', 'B', 'C'].map(k => `<div class="stat"><div class="l">کلاس ${k}</div><div class="v num">${fa(ABC[k].length)} <small class="mute" style="font-size:12px">کالا</small></div><div class="l">${pc(sum(ABC[k].map(p => p.tot)) / PT * 100, 0)} فروش</div></div>`).join('');
+mount($('#chPareto'), () => {
+  const el = $('#chPareto'), W = el.clientWidth, Hh = 190, pb = 22, pt = 12; let a = 0; const cu = [0, ...P.map(p => a += p.sh)], n = P.length;
+  const X = i => W - 6 - i / n * (W - 12), Y = v => pt + (1 - v / 100) * (Hh - pt - pb), pts = cu.map((v, i) => `${X(i)},${Y(v)}`), nA = ABC.A.length, nB = nA + ABC.B.length;
+  const area = (i, j, c) => `<polygon points="${X(i)},${Y(0)} ${pts.slice(i, j + 1).join(' ')} ${X(j)},${Y(0)}" fill="${css(c)}" opacity=".28"/>`;
+  el.innerHTML = `<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}">${area(0, nA, '--c4')}${area(nA, nB, '--c3')}${area(nB, n, '--red')}<polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>${[[0, nA, 'A'], [nA, nB, 'B'], [nB, n, 'C']].map(([i, j, t]) => `<text x="${(X(i) + X(j)) / 2}" y="${Hh - pb - 10}" text-anchor="middle" style="font-weight:800;font-size:15px;fill:var(--ink)">${t}</text>`).join('')}<circle cx="${X(nA)}" cy="${Y(cu[nA])}" r="5" fill="${css('--c4')}"/><text x="${X(nA) - 9}" y="${Y(cu[nA]) + 18}" text-anchor="start" class="axis" style="fill:var(--ink);font-weight:700">${fa(nA)} کالا = ${pc(cu[nA], 0)}</text><text x="${X(0)}" y="${Hh - 4}" class="axis" text-anchor="start">پرفروش‌ترین</text><text x="${X(n)}" y="${Hh - 4}" class="axis" text-anchor="end">کم‌فروش‌ترین</text></svg>`;
+});
+const FMS = FAM.map(f => ({n: f.n, c: css(f.c), d: f.m}));
+stack($('#chFamM'), FMS, MON); $('#lgFamM').innerHTML = lg(FAM.map(f => [f.n, f.c]));
+const MOM = P.filter(p => p.mom != null && p.tot >= 5000 && sum(p.m) > 1000).sort((a, b) => b.mom - a.mom), momRow = p => ({v: Math.min(400, Math.abs(p.mom)), c: css(p.mom >= 0 ? '--c4' : '--red'), l: sgn(p.mom)});
+const mUp = MOM.filter(p => p.mom > 0).slice(0, 5), mDn = MOM.slice(-4).reverse();
+$('#prMom').innerHTML = `<b style="font-size:13px">بیشترین رشد</b>${prow(mUp, momRow)}<b style="font-size:13px;display:block;margin-top:12px">کمترین رشد</b>${prow(mDn, momRow)}`;
+const HP = [...P].sort((a, b) => sum(b.m) - sum(a.m)).slice(0, 15);
+$('#prHeat').innerHTML = `<span></span>${MS.map(m => `<span class="h">${m}</span>`).join('')}` + HP.map(p => { const mx = Math.max(...p.m); return `<button class="n" data-p="${esc(p.c)}">${esc(p.n)}</button>` + p.m.map(v => v > 0 ? `<span class="c num" style="background:color-mix(in srgb,var(--c4) ${Math.round(12 + v / mx * 88)}%,var(--card2));color:${v / mx > .55 ? '#fff' : 'var(--ink)'}">${fa(v / 1000, 1)}</span>` : '<span class="c z">۰</span>').join(''); }).join('');
+/* discount */
+mount($('#chBub'), () => {
+  const el = $('#chBub'), W = el.clientWidth, Hh = 340, pl = 34, pr = 14, pt = 16, pb = 30, L = PD.filter(p => p.k2 >= 50);
+  const lx = v => Math.log10(v), x0 = lx(50), x1 = lx(Math.max(...L.map(p => p.k2)) * 1.25), my = 160, md = Math.max(...L.map(p => p.dr));
+  const X = v => pl + (lx(v) - x0) / (x1 - x0) * (W - pl - pr), Y = d => pt + (1 - Math.sqrt(Math.min(d, my) / my)) * (Hh - pt - pb);
+  let s = `<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}"><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${Y(50) - pt}" fill="var(--red)" opacity=".07"/>`;
+  [5, 15, 50, 100, 150].forEach(d => s += `<line x1="${pl}" x2="${W - pr}" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${pl - 4}" y="${Y(d) + 4}" class="axis" style="direction:ltr" text-anchor="end">${pc(d, 0)}</text>`);
+  [100, 1000, 10000, 30000].forEach(v => s += `<text x="${X(v)}" y="${Hh - 10}" class="axis" text-anchor="middle">${short(v)}</text>`);
+  [...L].sort((a, b) => b.dr - a.dr).forEach(p => s += `<circle data-p="${esc(p.c)}" cx="${X(p.k2)}" cy="${Y(p.disc)}" r="${4 + Math.sqrt(p.dr / md) * (W < 600 ? 18 : 26)}" fill="${css(famOf(p.f)?.c || '--c6')}" fill-opacity=".72" stroke="var(--card)" stroke-width="1.5"><title>${esc(p.n)} · تخفیف ${pc(p.disc)} · ${fa(p.dr / 1e9, 1)} میلیارد ریال</title></circle>`);
+  const used = [];
+  [...L].sort((a, b) => b.dr - a.dr).slice(0, W < 600 ? 4 : 8).forEach(p => { const x = Math.min(W - 50, X(p.k2)); let y = Y(p.disc) + 4; while (used.some(u => Math.abs(u[0] - x) < 95 && Math.abs(u[1] - y) < 15)) y += 15; used.push([x, y]); s += `<text x="${x}" y="${y}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;pointer-events:none">${esc(p.n.split(' ').slice(0, 3).join(' '))}</text>`; });
+  el.innerHTML = s + `</svg>`;
+});
+$('#lgBub').innerHTML = lg(FAM.map(f => [f.n, f.c])) + '<span>محور افقی: کارتن (لگاریتمی)</span>';
+$('#prDiscR').innerHTML = prow([...PD].sort((a, b) => b.dr - a.dr).slice(0, 8), p => ({v: p.dr, seg: [[p.dc, css('--c2')], [p.dv, css('--c3')], [p.dg, css('--c1')]], l: `${fa(p.dr / 1e9, 0)} <small>${pc(p.disc, 0)}</small>`}));
+const FD = FAM.map(f => { const L = PD.filter(p => p.f === f.k), r = sum(L.map(p => p.r)); return {f, r, dc: sum(L.map(p => p.dc)) / r * 100, dv: sum(L.map(p => p.dv)) / r * 100, dg: sum(L.map(p => p.dg)) / r * 100}; }).filter(x => x.r > 0).sort((a, b) => (b.dc + b.dv + b.dg) - (a.dc + a.dv + a.dg)), fdm = FD[0].dc + FD[0].dv + FD[0].dg;
+$('#prDiscF').innerHTML = FD.map(x => `<button class="pb" style="grid-template-columns:minmax(0,1fr) auto" data-fam="${x.f.k}"><span class="n">${esc(x.f.n)}</span><span class="v num">${pc(x.dc + x.dv + x.dg)}</span><span class="t" style="grid-column:1/-1;height:12px">${[[x.dc, '--c2'], [x.dv, '--c3'], [x.dg, '--c1']].map(([v, c]) => `<i style="width:${v / fdm * 100}%;background:${css(c)}"></i>`).join('')}</span></button>`).join('');
+$('#prDiscF').addEventListener('click', e => { const b = e.target.closest('[data-fam]'); if (b) { pF = b.dataset.fam; pS = 'disc'; ptab('list'); scrollTo({top: 0}); } });
+const BK = [[0, 10], [10, 25], [25, 50], [50, 1e9]].map(([a, b], i) => { const L = PD.filter(p => p.disc >= a && p.disc < b); return {n: DCL[i][0], v: sum(L.map(p => p.r)) / NET * 100, c: css(DCL[i][1]), k: L.length}; });
+$('#prBuck').innerHTML = bars(BK.map(b => ({...b, l: `${pc(b.v, 0)} · ${fa(b.k)} کالا`})), Math.max(...BK.map(b => b.v)));
+function cap() {
+  const c = +$('#capR').value, L = PD.map(p => ({p, s: Math.max(0, p.dr - p.r * c / 100)})).filter(x => x.s > 0).sort((a, b) => b.s - a.s), S = sum(L.map(x => x.s)), m = new Map(L.map(x => [x.p, x.s]));
+  $('#capO').textContent = pc(c, 0);
+  $('#capS').innerHTML = [['تخفیف کمتر در ۷ ماه', fa(S / 1e9, 0) + ' میلیارد ریال'], ['از کل تخفیف', pc(S / DTOT * 100, 0)], ['کالاهای بالای سقف', fa(L.length)]].map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('');
+  $('#capL').innerHTML = prow(L.slice(0, 4).map(x => x.p), p => ({v: m.get(p), c: css('--c4'), l: fa(m.get(p) / 1e9, 0) + ' <small>میلیارد</small>'}));
+}
+$('#capR').addEventListener('input', cap); cap();
+/* price */
+$('#prDumb').innerHTML = prow([...PD].sort((a, b) => b.r - a.r).slice(0, 12), p => ({v: p.list, seg: [[p.rpk, css('--c4')], [p.list - p.rpk, 'color-mix(in srgb,var(--c1) 45%,transparent)']], l: `${fa(p.rpk / 1000, 0)} <small>از ${fa(p.list / 1000, 0)}</small>`}));
+const FK = FAM.filter(f => f.rkg).sort((a, b) => b.rkg - a.rkg);
+$('#prKg').innerHTML = bars(FK.map(f => ({n: f.n, v: f.rkg, c: css(f.c), l: fa(f.rkg / 1e6, 1)})), FK[0].rkg);
+const KG = P.filter(p => p.rkg && p.abc !== 'C').sort((a, b) => b.rkg - a.rkg), kgRow = p => ({v: p.rkg, c: css(famOf(p.f)?.c || '--c6'), l: `${fa(p.rkg / 1e6, 1)} <small>تخفیف ${pc(p.disc, 0)}</small>`});
+$('#prKgT').innerHTML = prow(KG.slice(0, 6), kgRow); $('#prKgB').innerHTML = prow(KG.slice(-6).reverse(), kgRow);
+/* strategy */
+$('#chaps').innerHTML = [['s1', 'خلاصه مدیریتی'], ['s2', 'هرم محصول'], ['s4', 'ماتریس محصول و بازار'], ['s5', 'معماری برند'], ['s6', 'جایگاه محصولات و رقبا'], ['s7', 'نردبان قیمت‌گذاری'], ['s9', 'شناسنامه خانواده‌ها'], ['s12', 'نقشه راه']].map(([k, n]) => `<button data-chap="${k}">${n}</button>`).join('');
+$('#prRoles').innerHTML = bars(RL.map(r => ({...r, l: fa(r.v) + ' کالا', a: `data-role="${esc(r.n)}"`})), Math.max(...RL.map(r => r.v)));
+$('#prFamT').innerHTML = `<thead><tr><th>خانواده</th><th>سهم</th><th>کالا</th><th>تخفیف</th><th>مهر</th></tr></thead><tbody>${FAM.map(f => `<tr><td><b>${esc(f.n)}</b></td><td>${pc(f.sh)}</td><td>${fa(f.sku)}</td><td style="color:${css(DC(f.disc))};font-weight:800">${f.disc == null ? '—' : pc(f.disc)}</td><td>${f.mom == null ? '—' : sgn(f.mom)}</td></tr>`).join('')}</tbody>`;
+$('#famCards').innerHTML = FAM.filter(f => ST.CARD?.[f.k]).map(f => { const c = ST.CARD[f.k], t = P.filter(p => p.f === f.k); return `<details class="fcard" style="--fc:${css(f.c)}"><summary>${thumb(t[0])}<span><b>${esc(f.n)}</b><span class="s">${esc(c.role)}</span></span>${I('chev', 'color:var(--mute);transform:rotate(-90deg)')}</summary><div class="stats"><div class="stat"><div class="l">سهم فروش</div><div class="v">${pc(f.sh)}</div></div><div class="stat"><div class="l">تخفیف</div><div class="v">${pc(f.disc)}</div></div><div class="stat"><div class="l">کالا</div><div class="v">${fa(f.sku)}</div></div></div><dl>${[['ریسک', c.risk], ['فرصت رشد', c.grow], ['اقدام پیشنهادی', c.act], ['شاخص موفقیت', c.kpi], ['موقعیت مصرف', c.occ]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${prow(t.slice(0, 3), topRow)}</details>`; }).join('');
+/* list */
+let pS = 'tot';
+function prods() {
+  const RN = pF.startsWith('role:') ? pF.slice(5) : null;
+  $('#pFilter').innerHTML = (RN ? [[pF, 'نقش: ' + RN]] : []).concat([['all', 'همه']], FAM.map(f => [f.k, f.n]), [['disc', 'تخفیف ۵۰٪ و بیشتر'], ['gap', 'با وقفه فروش']]).map(([k, n]) => `<button class="chip ${pF === k ? 'on' : ''}" data-f="${esc(k)}">${esc(n)}</button>`).join('');
+  $('#pSort').innerHTML = [['tot', 'فروش'], ['disc', 'درصد تخفیف'], ['dr', 'مبلغ تخفیف'], ['mom', 'رشد مهر'], ['rkg', 'قیمت کیلو']].map(([k, n]) => `<button class="chip ${pS === k ? 'on' : ''}" data-s="${k}">مرتب: ${n}</button>`).join('');
+  const q = $('#pq').value.trim().replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+  const L = P.filter(p => (pF === 'all' || p.f === pF || (pF === 'disc' && p.disc >= 50) || (pF === 'gap' && p.gap) || (RN && p.roles.includes(RN))) && (!q || p.fn.includes(q) || String(p.c) === q)).sort((a, b) => (b[pS] ?? -1e9) - (a[pS] ?? -1e9));
+  const val = p => ({tot: [short(p.tot), pc(p.sh)], disc: [p.disc == null ? '—' : pc(p.disc, 0), 'از خالص'], dr: [p.dr ? fa(p.dr / 1e9, 1) : '—', 'میلیارد ریال'], mom: [p.mom == null ? '—' : sgn(p.mom), 'مهر'], rkg: [p.rkg ? fa(p.rkg / 1e6, 1) : '—', 'م ریال/کیلو']})[pS];
+  $('#prodList').innerHTML = L.map(p => `<button class="li" style="grid-template-columns:40px minmax(0,1fr) 60px auto" data-p="${esc(p.c)}">${thumb(p)}<span><span class="nm" style="display:block">${esc(p.n)}</span><span class="mt"><span class="tag ${p.abc || ''}">${p.abc || '—'}</span>${esc(famOf(p.f)?.n || '')}${p.disc >= 50 ? `<span class="tag warn">تخفیف ${pc(p.disc, 0)}</span>` : ''}</span></span>${spark(p.m, css(famOf(p.f)?.c || '--c6'))}<span class="vv num">${val(p)[0]}<small class="mute">${val(p)[1]}</small></span></button>`).join('') || '<p class="mute pad">موردی پیدا نشد.</p>';
+}
+$('#pFilter').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pF = b.dataset.f; prods(); } });
+$('#pSort').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pS = b.dataset.s; prods(); } });
+$('#pq').addEventListener('input', prods);
+
+/* ---------- menu + report viewer ---------- */
+const MENU = [['home', 'home', 'داشبورد مدیرعامل', 'نمای کلی و هشدارها'], ['sales', 'bars', 'فروش', 'واحدها، استان‌ها، روند'], ['prod', 'box', 'محصولات', 'فروش، تخفیف، قیمت و استراتژی هر محصول'], ['calc', 'calc', 'ماشین‌حساب تخفیف', 'تخفیف، حاشیه سود و سربه‌سر'], ['ai', 'spark', 'دستیار هوش مصنوعی', 'پرسش و گزارش هوشمند'], ['mkt', 'mega', 'مارکتینگ', 'سگمنت، کمپین، نقشه راه'], ['brand', 'star', 'برندینگ', 'قفسه، معماری و ستون‌های برند'], ['report', 'file', 'گزارش تحلیل استراتژی', 'سند کامل استراتژی یکپارچه'], ['data', 'upload', 'ورود داده عاملین', 'دریافت فایل اکسل']];
+$('#menuBtn').addEventListener('click', () => openSheet(`<div class="hd"><h2>منوی بنیس</h2><button class="ibtn" style="background:var(--card2);color:var(--ink)" data-close aria-label="بستن">${I('x')}</button></div><div class="alerts" style="margin-top:12px">${MENU.map(([v, ic, t, p]) => `<button class="al s-info" ${v === 'report' ? 'data-report' : `data-go="${v}"`}><div class="ic">${I(ic)}</div><div><b>${t}</b><p>${p}</p></div></button>`).join('')}</div>`));
+function report(ch) { closeSheet(); const f = $('#vframe'), u = window.REPORT_URL + (ch ? '#' + ch : ''); 
+  const jump = () => { try { const d = f.contentWindow.document, t = d.getElementById(ch || 's0'); if (t) t.scrollIntoView({behavior: 'instant', block: 'start'}); } catch (e) {} };
+  if (!f.getAttribute('src')) { f.addEventListener('load', () => [0, 400, 1200].forEach(ms => setTimeout(() => f._jump(), ms)), {once: true}); f.src = window.REPORT_URL; } else setTimeout(jump, 60);
+  f._jump = jump; $('#vfull').href = window.REPORT_URL; $('#viewer').classList.add('on'); }
+document.addEventListener('click', e => { if (e.target.closest('[data-report]')) report(); if (e.target.closest('[data-closev]')) $('#viewer').classList.remove('on'); });
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'sales', 'prod', 'ai', 'mkt', 'brand', 'calc', 'data'];
+function go(v) {
+  if (!VIEWS.includes(v)) v = 'home';
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('.tb').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+  if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
+  $('#topsub').textContent = {home: 'نمای مدیرعامل · ۷ ماه نخست ۱۴۰۵', sales: 'کاوش فروش', prod: 'محصولات، تخفیف و قیمت', ai: 'دستیار هوش مصنوعی', calc: 'ماشین‌حساب تخفیف و حاشیه سود', data: 'دریافت فایل عاملین', mkt: 'مارکتینگ و استراتژی بازار', brand: 'برندینگ و جایگاه در قفسه'}[v];
+  closeSheet(); $('#viewer').classList.remove('on');
+  scrollTo({top: 0});
+  requestAnimationFrame(() => $$('#v-' + v + ' .ch').forEach(c => c._draw && c._draw()));
+  if (v === 'sales') units();
+}
+$('#tabbar').addEventListener('click', e => { const b = e.target.closest('.tb'); if (b) go(b.dataset.go); });
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+hero(); go(location.hash.slice(1) || 'home');
+};
+/* ---------- lock screen: password decrypts the data vault ---------- */
+{
+  const lk = document.getElementById('lock'), form = document.getElementById('lkForm'), inp = document.getElementById('lkPw'), msg = document.getElementById('lkMsg');
+  document.getElementById('lkLogo').src = window.BENIS_LOGO || '';
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), to64 = u => { let s = ''; u.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+  const enc = new TextEncoder(), dec = new TextDecoder(), KEY = 'benis-uploads', IT = window.VAULT.n || 250000;
+  const norm = p => p.trim().normalize('NFC').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); // same rule as encrypt.js
+  async function keyOf(p, salt) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(p), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: IT, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+  }
+  const open = async (p, V) => JSON.parse(dec.decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(V.i)}, await keyOf(p, b64(V.s)), b64(V.c))));
+  async function uploads(p) {
+    const U = window.UPL = {list: [], locked: false, clear: () => localStorage.removeItem(KEY), save: async list => {
+      if (U.locked) throw new Error('ابتدا فایل‌های قبلی را پاک کنید.');
+      const s = crypto.getRandomValues(new Uint8Array(16)), i = crypto.getRandomValues(new Uint8Array(12));
+      const c = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv: i}, await keyOf(p, s), enc.encode(JSON.stringify(list))));
+      localStorage.setItem(KEY, JSON.stringify({s: to64(s), i: to64(i), c: to64(c)}));
+    }};
+    let raw = null; try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (raw) try { U.list = await open(p, JSON.parse(raw)); } catch (e) { U.locked = true; }
+  }
+  let busy = false;
+  async function login(p) {
+    if (busy) return; busy = true; msg.textContent = 'در حال بررسی…';
+    let d = null; try { d = await open(p, window.VAULT); } catch (e) {}
+    if (!d) {
+      form.classList.remove('shake'); void lk.offsetWidth; form.classList.add('shake');
+      msg.textContent = 'رمز اشتباه است'; inp.value = ''; inp.focus(); busy = false; return;
+    }
+    window.BENIS = d.BENIS; window.STRAT = d.STRAT; window.REPORT_URL = URL.createObjectURL(new Blob([d.report], {type: 'text/html'}));
+    await uploads(p);
+    try { sessionStorage.setItem('benis-pin', p); } catch (e) {}
+    lk.classList.add('out'); setTimeout(() => lk.remove(), 450); window.startApp();
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); login(norm(inp.value)); });
+  let saved = null; try { saved = sessionStorage.getItem('benis-pin'); } catch (e) {}
+  if (saved) login(saved); else inp.focus();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
